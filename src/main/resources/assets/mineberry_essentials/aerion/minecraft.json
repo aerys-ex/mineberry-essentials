@@ -1,0 +1,1409 @@
+{
+ "entries": [
+  {
+   "keywords": [
+    "crafting table",
+    "how to make a crafting table",
+    "craft a crafting table",
+    "how to craft a crafting table",
+    "workbench",
+    "what is a crafting table"
+   ],
+   "answer": "4 planks (any wood) in a 2x2 square in your inventory crafting grid. Right-click the table to use the full 3x3 grid, which most recipes need. (General Minecraft, not MineBerry-specific.)",
+   "title": "crafting table"
+  },
+  {
+   "keywords": [
+    "how to make planks",
+    "how to craft planks",
+    "how to make sticks",
+    "how to craft sticks",
+    "planks",
+    "sticks",
+    "how do i get sticks",
+    "how to get planks"
+   ],
+   "answer": "Planks: put 1 log in the crafting grid for 4 planks. Sticks: stack 2 planks one above the other for 4 sticks. (General Minecraft, not MineBerry-specific.)",
+   "title": "planks and sticks"
+  },
+  {
+   "keywords": [
+    "how to make a furnace",
+    "furnace",
+    "craft a furnace",
+    "how to smelt",
+    "how to smelt iron",
+    "how to cook food",
+    "how to cook meat",
+    "smelt ore",
+    "how do i smelt",
+    "blast furnace",
+    "smoker",
+    "how to make charcoal"
+   ],
+   "answer": "Furnace: 8 cobblestone in a ring with the middle empty. Put what you want to smelt in the top slot and fuel (coal, charcoal, planks, a lava bucket) in the bottom slot. Smelt raw iron and other ores for ingots, raw meat for cooked food, sand for glass and logs for charcoal. A blast furnace (furnace + 5 iron ingots + 3 smooth stone) does ores twice as fast, and a smoker (furnace + 4 logs) cooks food twice as fast. (General Minecraft, not MineBerry-specific.)",
+   "title": "furnace and smelting"
+  },
+  {
+   "keywords": [
+    "how to make torches",
+    "how to craft torches",
+    "how to make a torch",
+    "torch",
+    "torches",
+    "craft a torch"
+   ],
+   "answer": "Coal or charcoal on top of a stick makes 4 torches. No coal? Smelt logs in a furnace for charcoal. (General Minecraft, not MineBerry-specific.)",
+   "title": "torches"
+  },
+  {
+   "keywords": [
+    "how to make a chest",
+    "craft a chest",
+    "chest recipe",
+    "double chest",
+    "how to make a barrel",
+    "barrel recipe",
+    "how to make an ender chest",
+    "ender chest recipe"
+   ],
+   "answer": "Chest: 8 planks in a ring with the middle empty. Two chests side by side join into a double chest. Barrel: 6 planks and 2 slabs. Ender chest: 8 obsidian around an eye of ender, and you need Silk Touch to pick it up (otherwise it drops obsidian). (General Minecraft, not MineBerry-specific.)",
+   "title": "chests and barrels"
+  },
+  {
+   "keywords": [
+    "how to make a bed",
+    "bed recipe",
+    "craft a bed",
+    "how to craft a bed",
+    "bed crafting",
+    "how to get a bed",
+    "how to sleep",
+    "how to skip the night",
+    "skip night",
+    "how to skip night"
+   ],
+   "answer": "3 wool of the same color in a row with 3 planks under them. Wool comes from sheep (4 string also make 1 wool). Right-click a bed at night to skip it and set your spawn point, but you can't sleep with monsters nearby. On multiplayer enough players have to be in bed to skip the night. Beds explode in the Nether and the End. (General Minecraft, not MineBerry-specific.)",
+   "title": "bed and sleeping"
+  },
+  {
+   "keywords": [
+    "how to make a boat",
+    "boat recipe",
+    "craft a boat",
+    "how to craft a boat",
+    "boat",
+    "how to make a chest boat",
+    "how do i get a boat"
+   ],
+   "answer": "5 planks in a U shape. Right-click water to place it. A boat plus a chest makes a chest boat. Boats are also a handy way to move animals and villagers. (General Minecraft, not MineBerry-specific.)",
+   "title": "boats"
+  },
+  {
+   "keywords": [
+    "how to make a bucket",
+    "bucket recipe",
+    "craft a bucket",
+    "bucket"
+   ],
+   "answer": "3 iron ingots in a V shape. Use it on water or lava to pick it up, on a cow for milk, or on a fish or axolotl to carry it. Drinking milk removes all potion effects. (General Minecraft, not MineBerry-specific.)",
+   "title": "bucket"
+  },
+  {
+   "keywords": [
+    "how to make a shield",
+    "shield recipe",
+    "craft a shield",
+    "shield"
+   ],
+   "answer": "6 planks and 1 iron ingot in a shield shape (planks along the top, down the sides and the bottom middle, iron in the center). Hold right-click to block most hits and arrows. Axes can knock a shield out for a few seconds. (General Minecraft, not MineBerry-specific.)",
+   "title": "shield"
+  },
+  {
+   "keywords": [
+    "how to make rails",
+    "rail recipe",
+    "how to make a minecart",
+    "minecart recipe",
+    "craft a minecart",
+    "powered rail",
+    "how to make powered rails",
+    "minecart",
+    "rails"
+   ],
+   "answer": "Minecart: 5 iron ingots in a U shape. Rails: 6 iron ingots around a stick makes 16. Powered rails: 6 gold ingots, 1 stick and 1 redstone dust makes 6, and they need a redstone signal (a torch or lever next to them) to push a cart. (General Minecraft, not MineBerry-specific.)",
+   "title": "rails and minecarts"
+  },
+  {
+   "keywords": [
+    "how to make a map",
+    "map recipe",
+    "how to make a compass",
+    "compass recipe",
+    "craft a compass",
+    "how to craft a map",
+    "empty map",
+    "recovery compass",
+    "how to find my death location",
+    "how to find where i died",
+    "where i died",
+    "where did i die",
+    "find my death location",
+    "death location",
+    "death coordinates",
+    "how do i see where i died",
+    "lodestone",
+    "how does a compass work",
+    "what does a compass point to"
+   ],
+   "answer": "Compass: 4 iron ingots around 1 redstone dust. It points to the world spawn, not your bed. Map: 8 paper around a compass (paper is 3 sugar cane in a row), and a map with 8 more paper around it zooms out. A recovery compass (8 echo shards around a compass) points to where you last died, and a lodestone (8 chiseled stone bricks around a netherite ingot) makes a compass point to it. (General Minecraft, not MineBerry-specific.)",
+   "title": "maps and compasses"
+  },
+  {
+   "keywords": [
+    "how to make a pickaxe",
+    "how to craft a pickaxe",
+    "pickaxe recipe",
+    "how to make a sword",
+    "sword recipe",
+    "how to make an axe",
+    "axe recipe",
+    "how to make a shovel",
+    "shovel recipe",
+    "how to make a hoe",
+    "hoe recipe",
+    "how to make tools",
+    "tool recipes",
+    "how to craft tools"
+   ],
+   "answer": "Material goes on top, sticks below. Pickaxe: 3 material across the top and 2 sticks down the middle. Axe: 3 material in a corner and 2 sticks. Sword: 2 material in a column with a stick below. Shovel: 1 material over 2 sticks. Hoe: 2 material on top and 2 sticks. Material can be planks, cobblestone, iron, gold or diamond, and netherite comes from upgrading diamond gear at a smithing table. (General Minecraft, not MineBerry-specific.)",
+   "title": "tool recipes"
+  },
+  {
+   "keywords": [
+    "how to make armor",
+    "armor recipe",
+    "craft armor",
+    "how to craft armor",
+    "how to make a helmet",
+    "helmet recipe",
+    "chestplate recipe",
+    "leggings recipe",
+    "boots recipe",
+    "iron armor recipe",
+    "diamond armor recipe",
+    "how to make a chestplate"
+   ],
+   "answer": "A helmet takes 5 material, a chestplate 8, leggings 7 and boots 4. Material can be leather, iron, gold or diamond (chainmail can't be crafted). Netherite armor comes from upgrading diamond armor at a smithing table with a netherite upgrade template and a netherite ingot. A turtle helmet takes 5 turtle scutes. (General Minecraft, not MineBerry-specific.)",
+   "title": "armor recipes"
+  },
+  {
+   "keywords": [
+    "how to make a bow",
+    "bow recipe",
+    "how to make arrows",
+    "arrow recipe",
+    "how to make a crossbow",
+    "crossbow recipe",
+    "how to make a fishing rod",
+    "fishing rod recipe",
+    "craft a bow"
+   ],
+   "answer": "Bow: 3 sticks and 3 string. Arrows: a flint over a stick over a feather makes 4. Crossbow: 3 sticks, 2 string, 1 iron ingot and 1 tripwire hook (iron ingot + stick + plank). Fishing rod: 3 sticks in a diagonal and 2 string. (General Minecraft, not MineBerry-specific.)",
+   "title": "bows, arrows and fishing rods"
+  },
+  {
+   "keywords": [
+    "how to make bread",
+    "bread recipe",
+    "how to make a cake",
+    "cake recipe",
+    "golden apple recipe",
+    "how to make a golden apple",
+    "golden carrot recipe",
+    "cookie recipe",
+    "how to make cookies",
+    "pumpkin pie recipe",
+    "how to make pumpkin pie",
+    "how to make food"
+   ],
+   "answer": "Bread: 3 wheat in a row. Cake: 3 buckets of milk, 2 sugar, 1 egg and 3 wheat. Cookies: 2 wheat and 1 cocoa bean make 8. Pumpkin pie: a pumpkin, sugar and an egg. Golden apple: an apple surrounded by 8 gold ingots. Golden carrot: a carrot surrounded by 8 gold nuggets. The enchanted golden apple can't be crafted, only found in rare loot chests. (General Minecraft, not MineBerry-specific.)",
+   "title": "food recipes"
+  },
+  {
+   "keywords": [
+    "how to make an anvil",
+    "anvil recipe",
+    "craft an anvil",
+    "how to use an anvil",
+    "anvil",
+    "too expensive",
+    "how to rename an item",
+    "how to combine enchantments",
+    "how to combine enchanted books",
+    "how to repair items",
+    "how to repair tools",
+    "how to repair armor",
+    "repair my sword"
+   ],
+   "answer": "Anvil: 3 iron blocks on top, 1 iron ingot in the middle and 3 iron ingots along the bottom. In it you can rename an item, repair it with its material, and combine two items or an enchanted book to merge their enchantments. Every use costs XP levels and gets pricier each time, and in survival anything over 39 levels says Too Expensive. You can also repair by putting two damaged items of the same kind in the crafting grid, and Mending repairs with XP. (General Minecraft, not MineBerry-specific.)",
+   "title": "anvil and repairing"
+  },
+  {
+   "keywords": [
+    "how to disenchant",
+    "remove enchantments",
+    "grindstone",
+    "how to remove an enchantment",
+    "how to get xp back from enchanting",
+    "how to remove curse of binding"
+   ],
+   "answer": "Use a grindstone (2 sticks, 1 stone slab and 2 planks). Put an enchanted item in it and you get the item back without its enchantments, plus some XP. Curses stay on. (General Minecraft, not MineBerry-specific.)",
+   "title": "grindstone and disenchanting"
+  },
+  {
+   "keywords": [
+    "how to make an enchanting table",
+    "enchanting table recipe",
+    "craft an enchanting table",
+    "how to make a bookshelf",
+    "bookshelf recipe",
+    "how to make a book",
+    "book recipe"
+   ],
+   "answer": "Enchanting table: 4 obsidian, 2 diamonds and 1 book. Book: 3 paper and 1 leather. Bookshelf: 6 planks and 3 books. Surround the table with bookshelves (leave a one-block gap) to unlock higher enchant levels. (General Minecraft, not MineBerry-specific.)",
+   "title": "enchanting table recipe"
+  },
+  {
+   "keywords": [
+    "how to make a brewing stand",
+    "brewing stand recipe",
+    "how to brew potions",
+    "how to make potions",
+    "potion recipes",
+    "brewing",
+    "how to make a healing potion",
+    "how to make a strength potion",
+    "how to make a speed potion",
+    "awkward potion",
+    "how to make splash potions",
+    "glass bottle"
+   ],
+   "answer": "Brewing stand: 1 blaze rod and 3 cobblestone, fueled with blaze powder. Fill glass bottles with water, add nether wart for an awkward potion, then the effect ingredient: sugar for Swiftness, golden carrot for Night Vision, magma cream for Fire Resistance, rabbit's foot for Leaping, ghast tear for Regeneration, blaze powder for Strength, glistering melon for Healing, pufferfish for Water Breathing, phantom membrane for Slow Falling. Redstone dust makes an effect last longer, glowstone dust makes it stronger and gunpowder makes it a splash potion. (General Minecraft, not MineBerry-specific.)",
+   "title": "brewing and potions"
+  },
+  {
+   "keywords": [
+    "how to make a repeater",
+    "repeater recipe",
+    "how to make a comparator",
+    "comparator recipe",
+    "how to make a piston",
+    "piston recipe",
+    "how to make a sticky piston",
+    "how to make an observer",
+    "observer recipe",
+    "how to make a hopper",
+    "hopper recipe",
+    "how to make a dispenser",
+    "dispenser recipe",
+    "how to make tnt",
+    "tnt recipe",
+    "redstone torch recipe",
+    "how to make a lever",
+    "redstone recipes"
+   ],
+   "answer": "Redstone torch: redstone dust over a stick. Lever: a stick over a cobblestone. Piston: 3 planks, 4 cobblestone, 1 iron ingot and 1 redstone dust (add a slime ball for a sticky piston). Repeater: 2 redstone torches, 1 redstone dust and 3 stone. Comparator: 3 stone, 3 redstone torches and 1 nether quartz. Observer: 6 cobblestone, 2 redstone dust and 1 nether quartz. Hopper: 5 iron ingots around a chest. Dispenser: 7 cobblestone, 1 bow and 1 redstone dust (a dropper is the same without the bow). TNT: 5 gunpowder and 4 sand. (General Minecraft, not MineBerry-specific.)",
+   "title": "redstone item recipes"
+  },
+  {
+   "keywords": [
+    "how does redstone work",
+    "redstone basics",
+    "what is redstone",
+    "how to use redstone",
+    "redstone for beginners",
+    "redstone tutorial",
+    "what does a repeater do",
+    "what does a comparator do",
+    "redstone"
+   ],
+   "answer": "Redstone dust (mined from redstone ore) carries a signal up to 15 blocks. Power comes from a lever, button, pressure plate, torch or similar, and it ends at things like doors, pistons, dispensers and lamps. A repeater boosts the signal back to full and adds a delay, a torch flips a signal off, an observer pulses when the block it watches changes, and a comparator reads how full a chest or furnace is. Hoppers move items between containers. Start small with a door and a button, and ask me for recipes like \"piston recipe\". (General Minecraft, not MineBerry-specific.)",
+   "title": "redstone basics"
+  },
+  {
+   "keywords": [
+    "how to make a door",
+    "door recipe",
+    "how to make a fence",
+    "fence recipe",
+    "how to make a ladder",
+    "ladder recipe",
+    "how to make stairs",
+    "stairs recipe",
+    "how to make slabs",
+    "slab recipe",
+    "how to make a trapdoor",
+    "trapdoor recipe",
+    "how to make a sign",
+    "how to make a fence gate",
+    "how to make a wall"
+   ],
+   "answer": "Door: 6 planks in a 2x3 block makes 3 (an iron door takes 6 iron ingots). Trapdoor: 6 planks in two rows of 3 makes 2. Fence: 4 planks and 2 sticks makes 3. Fence gate: 4 sticks and 2 planks. Ladder: 7 sticks in an H shape makes 3. Stairs: 6 blocks in a staircase shape makes 4. Slabs: 3 blocks in a row makes 6. Walls: 6 blocks in two rows makes 6. Sign: 6 planks and 1 stick makes 3. (General Minecraft, not MineBerry-specific.)",
+   "title": "doors, fences, ladders and stairs"
+  },
+  {
+   "keywords": [
+    "how to make shears",
+    "shears recipe",
+    "how to make flint and steel",
+    "flint and steel recipe",
+    "how to make a lead",
+    "lead recipe",
+    "how to make a leash"
+   ],
+   "answer": "Shears: 2 iron ingots placed diagonally. Flint and steel: 1 iron ingot and 1 flint. Lead: 4 string and 1 slime ball. Shears take wool, leaves, cobwebs and honeycomb, and flint and steel lights fires, TNT and nether portals. (General Minecraft, not MineBerry-specific.)",
+   "title": "shears, flint and steel, lead"
+  },
+  {
+   "keywords": [
+    "how to get a saddle",
+    "how to make a saddle",
+    "saddle recipe",
+    "can you craft a saddle",
+    "how to get a name tag",
+    "how to make a name tag",
+    "name tag recipe",
+    "can you craft a name tag"
+   ],
+   "answer": "Neither can be crafted. Saddles and name tags turn up in loot chests (dungeons and other structures) and can be fished up. Rename a name tag in an anvil first, then right-click a mob with it. A saddle lets you ride horses, pigs and striders. (General Minecraft, not MineBerry-specific.)",
+   "title": "saddle and name tag"
+  },
+  {
+   "keywords": [
+    "what can i smelt",
+    "how to make glass",
+    "how to make bricks",
+    "how to make terracotta",
+    "how to get stone",
+    "how to make smooth stone",
+    "how to make glass panes"
+   ],
+   "answer": "In a furnace: sand makes glass, cobblestone makes stone, stone makes smooth stone, clay balls make bricks, a clay block makes terracotta, logs make charcoal, raw iron, gold and copper make ingots, and raw food gets cooked. Glass panes: 6 glass in a 2x3 makes 16. (General Minecraft, not MineBerry-specific.)",
+   "title": "smelting list"
+  },
+  {
+   "keywords": [
+    "how to make concrete",
+    "concrete powder",
+    "how to dye",
+    "how to make dye",
+    "how to get dye",
+    "how to dye wool",
+    "how to make white dye"
+   ],
+   "answer": "Concrete powder: 1 dye, 4 sand and 4 gravel make 8. Put it in or next to water and it hardens into concrete. Dyes: poppy gives red, dandelion yellow, lapis blue, cocoa beans brown, bone meal white and an ink sac black, and mixing two dyes in the crafting grid makes more colors (red + yellow = orange). Use dye on a sheep, or craft it with wool, glass, terracotta or leather armor to color them. (General Minecraft, not MineBerry-specific.)",
+   "title": "concrete and dyes"
+  },
+  {
+   "keywords": [
+    "how to make fireworks",
+    "firework recipe",
+    "firework rocket recipe",
+    "how to use fireworks with elytra",
+    "firework star"
+   ],
+   "answer": "Firework rocket: 1 paper and 1 gunpowder (up to 3 gunpowder for a longer, stronger boost). Add a firework star for an explosion effect. Fire one while gliding with elytra for a speed boost. (General Minecraft, not MineBerry-specific.)",
+   "title": "firework rockets"
+  },
+  {
+   "keywords": [
+    "how to make a lantern",
+    "lantern recipe",
+    "how to make a campfire",
+    "jack o lantern",
+    "sea lantern recipe",
+    "glowstone block",
+    "how to make light"
+   ],
+   "answer": "Lantern: 1 torch surrounded by 8 iron nuggets. Campfire: 3 sticks, 1 coal or charcoal and 3 logs. Jack o'lantern: a carved pumpkin (use shears) with a torch. Glowstone: 4 glowstone dust. Sea lantern: 4 prismarine shards and 5 prismarine crystals. (General Minecraft, not MineBerry-specific.)",
+   "title": "light sources"
+  },
+  {
+   "keywords": [
+    "how to get bone meal",
+    "bone meal",
+    "composter",
+    "how to make a composter",
+    "how to compost"
+   ],
+   "answer": "A bone in the crafting grid makes 3 bone meal, or use a composter (7 wooden slabs): fill it with scraps like seeds, leaves, crops and plants, and when it's full take the bone meal out. Bone meal speeds up crops, saplings and grass. (General Minecraft, not MineBerry-specific.)",
+   "title": "composter and bone meal"
+  },
+  {
+   "keywords": [
+    "villager",
+    "villagers",
+    "what does a villager do",
+    "what do villagers do",
+    "what are villagers",
+    "how do villagers work"
+   ],
+   "answer": "Villagers live in villages, sleep in beds, farm and take a job at a workstation (ask me \"villager professions\"). You trade with them for emeralds and useful items. Cure a zombie villager or win a raid for big discounts, and keep them safe from zombies at night. (General Minecraft, not MineBerry-specific.)",
+   "title": "villagers"
+  },
+  {
+   "keywords": [
+    "villager professions",
+    "how to make a villager a librarian",
+    "how do villagers get jobs",
+    "job blocks",
+    "villager job",
+    "workstation",
+    "job site block",
+    "how to change villager profession",
+    "how to get a villager job"
+   ],
+   "answer": "A villager takes a job when there's a free workstation: Librarian - lectern, Farmer - composter, Cleric - brewing stand, Armorer - blast furnace, Weaponsmith - grindstone, Toolsmith - smithing table, Butcher - smoker, Fletcher - fletching table, Cartographer - cartography table, Leatherworker - cauldron, Mason - stonecutter, Shepherd - loom, Fisherman - barrel. Place one next to a villager that has no job. Once you trade with it the profession is locked. (General Minecraft, not MineBerry-specific.)",
+   "title": "villager workstations"
+  },
+  {
+   "keywords": [
+    "where to find iron",
+    "get iron",
+    "mine iron",
+    "iron",
+    "where is iron",
+    "how to get iron",
+    "iron ore",
+    "best level for iron",
+    "y level for iron",
+    "iron level",
+    "find iron"
+   ],
+   "answer": "Iron is common: most of it is around Y 16 underground, and there's a lot up in mountains around Y 232, plus plenty in caves. Mine it with a stone pickaxe or better and smelt the raw iron in a furnace. (General Minecraft, not MineBerry-specific.)",
+   "title": "iron"
+  },
+  {
+   "keywords": [
+    "where to find coal",
+    "get coal",
+    "mine coal",
+    "where is coal",
+    "how to get coal",
+    "coal ore",
+    "best level for coal",
+    "y level for coal",
+    "find coal"
+   ],
+   "answer": "Coal is the most common ore, found from the surface down, with the most around Y 96. A wooden pickaxe is enough. No coal? Smelt logs for charcoal, it works the same for torches and fuel. (General Minecraft, not MineBerry-specific.)",
+   "title": "coal"
+  },
+  {
+   "keywords": [
+    "where to find copper",
+    "get copper",
+    "mine copper",
+    "where is copper",
+    "how to get copper",
+    "copper ore",
+    "best level for copper",
+    "y level for copper",
+    "find copper"
+   ],
+   "answer": "Copper ore is most common around Y 48 (anywhere from about Y -16 to 112), and there's extra in dripstone caves. Mine it with a stone pickaxe or better and smelt it for ingots. Copper is used for lightning rods, spyglasses and building blocks that turn green as they age; honeycomb stops that. (General Minecraft, not MineBerry-specific.)",
+   "title": "copper"
+  },
+  {
+   "keywords": [
+    "where to find gold",
+    "get gold",
+    "mine gold",
+    "where is gold",
+    "how to get gold",
+    "gold ore",
+    "best level for gold",
+    "y level for gold",
+    "find gold"
+   ],
+   "answer": "Gold is rarer: underground it's best around Y -16, and in badlands biomes it shows up near the surface. In the Nether, nether gold ore is everywhere and drops nuggets. Use an iron pickaxe or better, and smelt raw gold for ingots. (General Minecraft, not MineBerry-specific.)",
+   "title": "gold"
+  },
+  {
+   "keywords": [
+    "where to find redstone",
+    "get redstone",
+    "mine redstone",
+    "where is redstone",
+    "how to get redstone",
+    "redstone ore",
+    "best level for redstone",
+    "y level for redstone",
+    "find redstone"
+   ],
+   "answer": "Redstone ore is most common near the bottom of the world, around Y -59, often right by diamonds. It needs an iron pickaxe or better and drops 4 or 5 dust (more with Fortune). (General Minecraft, not MineBerry-specific.)",
+   "title": "redstone ore"
+  },
+  {
+   "keywords": [
+    "where to find lapis",
+    "get lapis",
+    "mine lapis",
+    "where is lapis",
+    "how to get lapis",
+    "lapis lazuli",
+    "lapis ore",
+    "what do i do with lapis",
+    "what is lapis for",
+    "what is lapis used for",
+    "best level for lapis",
+    "y level for lapis",
+    "find lapis"
+   ],
+   "answer": "Lapis lazuli ore is most common around Y 0 (anywhere from Y -64 to 64). A stone pickaxe or better mines it. You use it for enchanting and for blue dye. (General Minecraft, not MineBerry-specific.)",
+   "title": "lapis lazuli"
+  },
+  {
+   "keywords": [
+    "where to find emeralds",
+    "how to get emeralds",
+    "emerald ore",
+    "find emeralds",
+    "emerald",
+    "emeralds"
+   ],
+   "answer": "Emerald ore only generates in mountain biomes (windswept hills, peaks, meadows, groves) as single blocks, and it needs an iron pickaxe or better. The easier way is trading: farm crops like wheat or carrots and sell them to villagers for emeralds. (General Minecraft, not MineBerry-specific.)",
+   "title": "emeralds"
+  },
+  {
+   "keywords": [
+    "best y level for ores",
+    "ore levels",
+    "where to find ores",
+    "ore y levels",
+    "ore guide",
+    "what y level for ores",
+    "ore spawn levels"
+   ],
+   "answer": "Best Y levels: diamonds -59, redstone -59, gold -16 (and badlands), lapis 0, iron 16 (and 232 in mountains), copper 48, coal 96, emeralds in mountain biomes, ancient debris about 15 in the Nether. Ask me about any one, like \"where to find gold\". (General Minecraft, not MineBerry-specific.)",
+   "title": "best ore levels"
+  },
+  {
+   "keywords": [
+    "amethyst",
+    "how to find amethyst",
+    "amethyst geode",
+    "geode",
+    "how to get amethyst shards",
+    "spyglass recipe",
+    "how to make a spyglass"
+   ],
+   "answer": "Amethyst geodes are hollow rocks buried underground, lined with amethyst. Break the clusters with any pickaxe for shards. Shards make tinted glass and, with 2 copper ingots, a spyglass. (General Minecraft, not MineBerry-specific.)",
+   "title": "amethyst"
+  },
+  {
+   "keywords": [
+    "where to find glowstone",
+    "how to get glowstone",
+    "where to get quartz",
+    "how to get nether quartz",
+    "nether quartz",
+    "glowstone",
+    "magma cream",
+    "how to get magma cream",
+    "ghast tear",
+    "how to get nether materials"
+   ],
+   "answer": "In the Nether: glowstone hangs in clusters from ceilings (drops dust), nether quartz ore is all over netherrack, magma cream drops from magma cubes, and ghasts drop ghast tears. Blaze rods and nether wart are in nether fortresses. (General Minecraft, not MineBerry-specific.)",
+   "title": "nether materials"
+  },
+  {
+   "keywords": [
+    "how to get clay",
+    "where to find clay",
+    "clay",
+    "how to get clay balls"
+   ],
+   "answer": "Clay is found in shallow water in rivers, lakes and swamps (and in lush caves). Dig it up with a shovel: 4 clay balls make a clay block, and smelting a ball gives a brick. (General Minecraft, not MineBerry-specific.)",
+   "title": "clay"
+  },
+  {
+   "keywords": [
+    "how to get saplings",
+    "how to get a sapling",
+    "how to grow a tree",
+    "how to plant a tree",
+    "how to get apples",
+    "saplings"
+   ],
+   "answer": "Leaves drop saplings (and sometimes sticks, and apples from oak and dark oak). Plant a sapling on dirt or grass with room above it, and bone meal speeds it up. Dark oak and jungle trees can grow big from four saplings in a 2x2 square. (General Minecraft, not MineBerry-specific.)",
+   "title": "trees and saplings"
+  },
+  {
+   "keywords": [
+    "how to find a village",
+    "where to find a village",
+    "village",
+    "villages",
+    "find a village"
+   ],
+   "answer": "Villages generate in plains, desert, savanna, taiga and snowy plains biomes. Explore those biomes and look for houses from a hill. Pillager outposts sometimes stand near villages, so be ready for crossbows. (General Minecraft, not MineBerry-specific.)",
+   "title": "villages"
+  },
+  {
+   "keywords": [
+    "how to find a woodland mansion",
+    "woodland mansion",
+    "mansion",
+    "find a mansion"
+   ],
+   "answer": "Woodland mansions only generate in dark forests, very far from spawn. The easy way is to buy a woodland explorer map from a cartographer villager. Inside are vindicators, evokers and vexes, so bring good armor, a shield and golden apples. Evokers drop totems of undying. (General Minecraft, not MineBerry-specific.)",
+   "title": "woodland mansion"
+  },
+  {
+   "keywords": [
+    "how to find an ocean monument",
+    "ocean monument",
+    "monument",
+    "guardian",
+    "elder guardian",
+    "how to get sponges",
+    "how to find sponges",
+    "sponge"
+   ],
+   "answer": "Ocean monuments generate in deep ocean, and an ocean explorer map from a cartographer finds one. Guardians and elder guardians protect it (elder guardians give Mining Fatigue, milk cures it), so bring Water Breathing and Night Vision potions. Elder guardians drop wet sponges, and the monument has prismarine, sea lanterns and 8 gold blocks in the middle. (General Minecraft, not MineBerry-specific.)",
+   "title": "ocean monument"
+  },
+  {
+   "keywords": [
+    "explorer map",
+    "how to get an explorer map",
+    "cartographer",
+    "cartographer map"
+   ],
+   "answer": "Cartographer villagers sell explorer maps for emeralds and a compass: ocean maps (to an ocean monument), woodland maps (to a mansion) and others. Right-click the map and follow it. (General Minecraft, not MineBerry-specific.)",
+   "title": "explorer maps"
+  },
+  {
+   "keywords": [
+    "ancient city",
+    "how to find an ancient city",
+    "deep dark",
+    "how to find the deep dark",
+    "echo shards",
+    "swift sneak",
+    "sculk"
+   ],
+   "answer": "Ancient cities are in the deep dark biome, deep underground (around Y -52). The warden and sculk shriekers guard them, so sneak, put wool over sculk sensors and avoid noise. Loot includes echo shards, Swift Sneak books, music disc fragments and enchanted golden apples. (General Minecraft, not MineBerry-specific.)",
+   "title": "ancient city and deep dark"
+  },
+  {
+   "keywords": [
+    "nether fortress",
+    "how to find a nether fortress",
+    "how to get nether wart",
+    "where to find nether wart",
+    "where to find blaze rods",
+    "wither skeleton",
+    "wither skeleton skull"
+   ],
+   "answer": "Nether fortresses are long dark-brick structures in the Nether. Nether wart grows there on soul sand (you can farm it), blaze spawners are in the cages, and wither skeletons roam the corridors (they rarely drop the skulls for a Wither). Chests inside hold gold, diamonds and horse armor. Bring fire resistance, a shield, blocks and a bow. (General Minecraft, not MineBerry-specific.)",
+   "title": "nether fortress"
+  },
+  {
+   "keywords": [
+    "bastion",
+    "bastion remnant",
+    "how to find a bastion",
+    "netherite upgrade template",
+    "how to get a netherite upgrade template",
+    "netherite upgrade",
+    "how do i get netherite upgrade",
+    "piglin brute"
+   ],
+   "answer": "Bastion remnants are blackstone fortresses in the Nether full of piglins and piglin brutes. Their chests hold gold and gear, and they're the only place to find the netherite upgrade template. You can copy a template with 7 diamonds and a block of netherrack. Gold armor calms piglins, but brutes always attack. (General Minecraft, not MineBerry-specific.)",
+   "title": "bastion remnant"
+  },
+  {
+   "keywords": [
+    "piglin",
+    "piglins",
+    "how to barter with piglins",
+    "piglin bartering",
+    "how do piglins work",
+    "gold armor piglin"
+   ],
+   "answer": "Throw a gold ingot to a piglin in the Nether and it gives you a random item: ender pearls, obsidian, fire resistance potions, iron nuggets and more. Wearing a piece of gold armor stops them attacking you, but they still get angry if you open chests or break gold blocks near them. (General Minecraft, not MineBerry-specific.)",
+   "title": "piglin bartering"
+  },
+  {
+   "keywords": [
+    "shulker",
+    "shulker box",
+    "how to make a shulker box",
+    "how to get shulker shells",
+    "shulker shell"
+   ],
+   "answer": "Shulkers live in End cities and sometimes drop a shulker shell. 2 shells and a chest make a shulker box, which keeps its items when you break it and can be placed anywhere. You can dye it. Shulker bullets make you float, so don't fall from a height. (General Minecraft, not MineBerry-specific.)",
+   "title": "shulker boxes"
+  },
+  {
+   "keywords": [
+    "desert temple",
+    "desert pyramid",
+    "jungle temple",
+    "how to find a desert temple",
+    "temple traps",
+    "how to avoid the tnt trap",
+    "pyramid tnt"
+   ],
+   "answer": "Desert pyramid: don't step on the pressure plate in the middle of the floor, it sets off TNT under the room. The loot chests are in the chamber below. Jungle temple: tripwires fire arrows, so cut the wires with shears, and a lever puzzle opens a hidden room. (General Minecraft, not MineBerry-specific.)",
+   "title": "temples and traps"
+  },
+  {
+   "keywords": [
+    "trial chamber",
+    "trial chambers",
+    "how to find a trial chamber",
+    "trial key",
+    "trial spawner",
+    "vault",
+    "how to get a mace",
+    "mace",
+    "breeze rod",
+    "heavy core",
+    "wind charge"
+   ],
+   "answer": "Trial chambers are big copper and tuff structures underground. Trial spawners summon waves of mobs (including breezes) and drop trial keys that open vaults of loot. Ominous trial keys open ominous vaults, which can give a heavy core. A mace is crafted from a heavy core and a breeze rod, and wind charges come from breezes. (General Minecraft, not MineBerry-specific.)",
+   "title": "trial chambers"
+  },
+  {
+   "keywords": [
+    "how to find buried treasure",
+    "buried treasure",
+    "treasure map",
+    "how to use a treasure map",
+    "how to read a treasure map"
+   ],
+   "answer": "Buried treasure maps are found in shipwreck and ocean ruin chests. The X on the map marks the spot: walk there and dig down around it, the chest is buried in that area. It holds a heart of the sea plus iron, gold, diamonds and food. (General Minecraft, not MineBerry-specific.)",
+   "title": "buried treasure"
+  },
+  {
+   "keywords": [
+    "how to make a conduit",
+    "conduit recipe",
+    "conduit",
+    "heart of the sea",
+    "how to get a heart of the sea",
+    "nautilus shell",
+    "how to get a nautilus shell"
+   ],
+   "answer": "Conduit: 1 heart of the sea and 8 nautilus shells. The heart is in buried treasure, and nautilus shells come from drowned and fishing. Place it in a frame of at least 16 prismarine blocks and you get Conduit Power underwater: water breathing, night vision and faster mining. (General Minecraft, not MineBerry-specific.)",
+   "title": "conduit"
+  },
+  {
+   "keywords": [
+    "how high can i build",
+    "build height",
+    "world height",
+    "max build height",
+    "what is the bedrock level",
+    "where is bedrock",
+    "what y level is bedrock",
+    "how deep can i dig",
+    "build limit",
+    "nether roof",
+    "nether ceiling height"
+   ],
+   "answer": "The Overworld goes from Y -64 (bedrock floor) up to a build limit of Y 319, and sea level is Y 63. The Nether has a bedrock floor at Y 0 and a bedrock roof at Y 127. The End is Y 0 to 255. (General Minecraft, not MineBerry-specific.)",
+   "title": "world heights"
+  },
+  {
+   "keywords": [
+    "nether travel",
+    "nether highway",
+    "nether portal linking",
+    "why does my portal go to the wrong place",
+    "portal wrong place",
+    "nether ratio",
+    "how do nether portals link"
+   ],
+   "answer": "1 block in the Nether is 8 in the Overworld (X and Z), so a long trip is quicker there. A portal links to the nearest portal at the matching coordinates, and the game builds a new one if there's none in range. Build your portals at the right ratio and keep two portals well apart, or they may link to the wrong one. I can convert coordinates: ask \"convert 800 64 -1600 to nether\". (General Minecraft, not MineBerry-specific.)",
+   "title": "nether portal linking"
+  },
+  {
+   "keywords": [
+    "how to set my spawn point",
+    "set spawn point",
+    "respawn point",
+    "how to change my respawn point",
+    "bed spawn",
+    "where do i respawn",
+    "respawn anchor",
+    "how to make a respawn anchor"
+   ],
+   "answer": "Sleeping in a bed sets your spawn point (it says Respawn point set). If the bed is missing or blocked you go back to the world spawn. In the Nether use a respawn anchor: 6 crying obsidian and 3 glowstone, charged by right-clicking glowstone on it. Beds explode in the Nether and the End. (General Minecraft, not MineBerry-specific.)",
+   "title": "spawn point"
+  },
+  {
+   "keywords": [
+    "what do creepers drop",
+    "creeper drop",
+    "creeper drops",
+    "how to get gunpowder",
+    "where to get gunpowder",
+    "gunpowder"
+   ],
+   "answer": "Creepers drop gunpowder (0 to 2, more with Looting). Witches and ghasts drop it too. A creeper killed by a skeleton's arrow drops a music disc. (General Minecraft, not MineBerry-specific.)",
+   "title": "creeper drops"
+  },
+  {
+   "keywords": [
+    "what do zombies drop",
+    "zombie drop",
+    "zombie drops",
+    "zombie",
+    "zombies",
+    "rotten flesh"
+   ],
+   "answer": "Zombies drop rotten flesh, and rarely an iron ingot, a carrot or a potato. They burn in sunlight, and a zombie villager can be cured (ask me \"cure zombie villager\"). (General Minecraft, not MineBerry-specific.)",
+   "title": "zombie drops"
+  },
+  {
+   "keywords": [
+    "what do skeletons drop",
+    "skeleton drop",
+    "skeleton drops",
+    "skeleton",
+    "skeletons"
+   ],
+   "answer": "Skeletons drop bones and arrows, and sometimes their bow. They burn in sunlight. Strafe sideways or hold a shield to dodge their arrows. (General Minecraft, not MineBerry-specific.)",
+   "title": "skeleton drops"
+  },
+  {
+   "keywords": [
+    "what do spiders drop",
+    "spider drop",
+    "spider drops",
+    "spider",
+    "spiders",
+    "cave spider"
+   ],
+   "answer": "Spiders drop string and sometimes a spider eye. They only attack at night or in the dark. Cave spiders (poisonous) live in mineshafts. String also comes from cobwebs, which you break with a sword or shears. (General Minecraft, not MineBerry-specific.)",
+   "title": "spider drops"
+  },
+  {
+   "keywords": [
+    "enderman",
+    "endermen",
+    "what do endermen drop",
+    "how to get ender pearls",
+    "ender pearl",
+    "ender pearls",
+    "how to kill an enderman"
+   ],
+   "answer": "Endermen drop ender pearls (more with Looting). Don't look at their face or they attack: look at their legs, or wear a carved pumpkin on your head. They take damage from water and rain. Piglin bartering also gives pearls. (General Minecraft, not MineBerry-specific.)",
+   "title": "endermen and ender pearls"
+  },
+  {
+   "keywords": [
+    "witch",
+    "witches",
+    "what do witches drop",
+    "witch hut",
+    "swamp hut"
+   ],
+   "answer": "Witches live in swamp huts and raids. They drop glass bottles, glowstone dust, gunpowder, redstone, spider eyes, sugar and sticks. They throw harmful potions, so kill them quickly and carry milk. (General Minecraft, not MineBerry-specific.)",
+   "title": "witches"
+  },
+  {
+   "keywords": [
+    "blaze",
+    "blazes",
+    "what do blazes drop",
+    "how to get blaze rods",
+    "blaze rod",
+    "blaze powder"
+   ],
+   "answer": "Blazes spawn from the spawners in nether fortresses and drop blaze rods (Looting helps). They fly and shoot fireballs, so bring fire resistance, a shield and snowballs, which hurt them. Blaze rods make blaze powder, used in eyes of ender and brewing. (General Minecraft, not MineBerry-specific.)",
+   "title": "blazes"
+  },
+  {
+   "keywords": [
+    "ghast",
+    "ghasts",
+    "what do ghasts drop",
+    "how to kill a ghast"
+   ],
+   "answer": "Ghasts float in the Nether and drop ghast tears and gunpowder. Hit their fireballs back with a swing or an arrow to kill them. Ghast tears are needed for regeneration potions and end crystals. (General Minecraft, not MineBerry-specific.)",
+   "title": "ghasts"
+  },
+  {
+   "keywords": [
+    "slime",
+    "slimes",
+    "slimeball",
+    "slimeballs",
+    "how to get slimeballs",
+    "slime chunk",
+    "where to find slimes"
+   ],
+   "answer": "Slimes drop slimeballs. They spawn in swamps at night (more on a full moon) and in slime chunks underground below Y 40, and big ones split into smaller ones. Slimeballs make sticky pistons, leads and slime blocks. (General Minecraft, not MineBerry-specific.)",
+   "title": "slimes"
+  },
+  {
+   "keywords": [
+    "phantom",
+    "phantoms",
+    "how to stop phantoms",
+    "phantom membrane",
+    "how to get phantom membrane",
+    "how to get rid of phantoms"
+   ],
+   "answer": "Phantoms attack when you haven't slept for 3 in-game days, so sleep in a bed and they stop. They drop phantom membranes, used to repair elytra and brew Slow Falling. Staying under a roof helps against them. (General Minecraft, not MineBerry-specific.)",
+   "title": "phantoms"
+  },
+  {
+   "keywords": [
+    "what do cows drop",
+    "cow drops",
+    "what do pigs drop",
+    "what do chickens drop",
+    "chicken drops",
+    "sheep drops",
+    "how to get leather",
+    "where to get leather",
+    "leather",
+    "i need leather",
+    "how to get feathers",
+    "where to get feathers",
+    "feather",
+    "feathers",
+    "how to get wool",
+    "how to get eggs"
+   ],
+   "answer": "Cows drop leather and beef, pigs porkchops, sheep wool and mutton (shear them instead to keep them alive), chickens feathers and raw chicken (and lay eggs), rabbits hide and meat, and squid ink sacs. Cook meat in a furnace for more hunger back. Looting gives more. (General Minecraft, not MineBerry-specific.)",
+   "title": "farm animal drops"
+  },
+  {
+   "keywords": [
+    "how to get string",
+    "where to get string",
+    "string"
+   ],
+   "answer": "Spiders drop string, and you can also break cobwebs with a sword or shears. 4 string make a block of wool. Mineshafts are full of cobwebs and cave spiders. (General Minecraft, not MineBerry-specific.)",
+   "title": "string"
+  },
+  {
+   "keywords": [
+    "how to get flint",
+    "where to get flint",
+    "flint"
+   ],
+   "answer": "Break gravel: it drops flint about 1 time in 10 (more with Fortune), otherwise the gravel itself. Flint plus a stick and a feather makes arrows, and flint with an iron ingot makes flint and steel. (General Minecraft, not MineBerry-specific.)",
+   "title": "flint"
+  },
+  {
+   "keywords": [
+    "how to get a trident",
+    "trident",
+    "can you craft a trident",
+    "how to get riptide",
+    "trident enchantments",
+    "loyalty trident",
+    "channeling"
+   ],
+   "answer": "Tridents can't be crafted. Drowned that spawn holding one can drop it (a small chance, better with Looting), so hunt drowned in oceans, rivers and swamps. Loyalty brings it back after a throw, Riptide launches you when it's raining or you're in water, and Channeling calls lightning in a thunderstorm. (General Minecraft, not MineBerry-specific.)",
+   "title": "trident"
+  },
+  {
+   "keywords": [
+    "totem of undying",
+    "how to get a totem of undying",
+    "totem",
+    "how to get a totem",
+    "how does the totem work"
+   ],
+   "answer": "Totems only come from evokers, which appear in woodland mansions and raids. Hold it in either hand: if you would die it saves you with a little health and gives you short Regeneration and Absorption, then it's used up. (General Minecraft, not MineBerry-specific.)",
+   "title": "totem of undying"
+  },
+  {
+   "keywords": [
+    "how to summon the wither",
+    "how to make the wither",
+    "how to spawn the wither",
+    "how to beat the wither",
+    "wither boss",
+    "how to kill the wither",
+    "nether star",
+    "how to get a nether star"
+   ],
+   "answer": "Wither: place 4 soul sand (or soul soil) in a T shape, then 3 wither skeleton skulls on top, and the last one starts it. Skulls are a rare drop (about 2.5%) from wither skeletons in nether fortresses, so bring Looting. It explodes when it spawns, so back off and fight it somewhere enclosed or underground with strong armor, a bow and milk (cures the Wither effect). It drops a nether star, the key item for a beacon. (General Minecraft, not MineBerry-specific.)",
+   "title": "the Wither"
+  },
+  {
+   "keywords": [
+    "how to make an iron golem",
+    "iron golem recipe",
+    "how to build an iron golem",
+    "how to make a snow golem",
+    "snow golem",
+    "iron golem"
+   ],
+   "answer": "Iron golem: 4 iron blocks in a T shape (3 across and 1 below the middle) with a carved pumpkin on top. Snow golem: 2 snow blocks stacked with a carved pumpkin on top. Place the pumpkin last. Iron golems protect villages and drop iron and poppies. (General Minecraft, not MineBerry-specific.)",
+   "title": "iron and snow golems"
+  },
+  {
+   "keywords": [
+    "how to start a raid",
+    "raid",
+    "raids",
+    "what is a raid",
+    "bad omen",
+    "hero of the village",
+    "how to stop a raid",
+    "pillager raid",
+    "how do raids work"
+   ],
+   "answer": "Kill a pillager patrol captain (the one holding an ominous banner) to get the Bad Omen effect, then enter a village with it and a raid starts a short time later. Waves of pillagers, vindicators, evokers, ravagers and witches attack, and the effect level (up to 5) makes it harder. Beat every wave and you get Hero of the Village, which gives big trade discounts. Evokers can drop a totem of undying. (General Minecraft, not MineBerry-specific.)",
+   "title": "raids"
+  },
+  {
+   "keywords": [
+    "how to cure a zombie villager",
+    "cure zombie villager",
+    "zombie villager cure",
+    "how to heal a zombie villager",
+    "how to turn a zombie villager back",
+    "weakness potion golden apple"
+   ],
+   "answer": "Throw a splash potion of Weakness at the zombie villager, then feed it a golden apple (right-click). Keep it safe from sunlight, ideally in a closed room, and wait a few minutes while it shakes and turns back into a villager. A cured villager gives big trade discounts. (General Minecraft, not MineBerry-specific.)",
+   "title": "curing zombie villagers"
+  },
+  {
+   "keywords": [
+    "best villager trades",
+    "how to get good trades",
+    "librarian trades",
+    "how to reroll villager trades",
+    "villager trading tips",
+    "trading hall",
+    "how to get mending from villagers",
+    "how to trade with villagers",
+    "how to get discounts"
+   ],
+   "answer": "Trade by right-clicking a villager. Prices drop a lot if you cure a zombie villager, and when you win a raid (Hero of the Village). Villagers restock up to twice a day if they can reach their workstation. To get a book like Mending from a librarian, place a lectern next to a librarian you haven't traded with yet. If the book isn't offered, break the lectern and place it again to reroll. Once you trade, the offers are locked. (General Minecraft, not MineBerry-specific.)",
+   "title": "villager trading tips"
+  },
+  {
+   "keywords": [
+    "how to move villagers",
+    "how to transport villagers",
+    "move a villager",
+    "how to get villagers to my base",
+    "how to carry villagers",
+    "how to bring a villager home"
+   ],
+   "answer": "Villagers can't be leashed. The usual ways are a boat or a minecart (push them in) and water streams. At the new home give them a bed and a workstation so they keep their job. (General Minecraft, not MineBerry-specific.)",
+   "title": "moving villagers"
+  },
+  {
+   "keywords": [
+    "how to breed villagers",
+    "villager breeding",
+    "how to make villagers have babies",
+    "baby villager"
+   ],
+   "answer": "Villagers breed when two of them have enough food (bread, carrots, potatoes or beetroot, which farmer villagers share) and there's a free bed for the baby. Give them food, make sure there are enough beds, and wait for the hearts. (General Minecraft, not MineBerry-specific.)",
+   "title": "breeding villagers"
+  },
+  {
+   "keywords": [
+    "parrot",
+    "parrots",
+    "how to tame a parrot"
+   ],
+   "answer": "Feed a parrot seeds (wheat, melon, pumpkin or beetroot seeds) until it's tamed. It sits on your shoulder and copies the sounds of nearby mobs. Never feed it cookies, they're deadly to parrots. (General Minecraft, not MineBerry-specific.)",
+   "title": "parrots"
+  },
+  {
+   "keywords": [
+    "how to get honey",
+    "how do i get honey",
+    "get honey",
+    "where to get honey",
+    "how to get honeycomb",
+    "get honeycomb",
+    "bees",
+    "how to farm bees",
+    "beehive",
+    "how to get honey bottles",
+    "how to make a beehive",
+    "honey block"
+   ],
+   "answer": "Find a bee nest (in flower forests, plains and meadows, usually in a tree). Put a campfire under it to keep the bees calm, then use an empty glass bottle on it for honey (it has to be full) or shears for honeycomb. 4 honey bottles make a honey block, and a beehive is 6 planks and 3 honeycomb. Bees pollinate crops and breed with flowers. (General Minecraft, not MineBerry-specific.)",
+   "title": "honey and bees"
+  },
+  {
+   "keywords": [
+    "how to grow wheat",
+    "how to grow crops",
+    "how to plant seeds",
+    "farming",
+    "how to farm wheat",
+    "how to farm carrots",
+    "how to grow potatoes",
+    "how to farm sugar cane",
+    "how to grow sugar cane",
+    "farmland",
+    "crop farm",
+    "how to make a crop farm"
+   ],
+   "answer": "Use a hoe on dirt or grass to make farmland, plant seeds, carrots or potatoes, and keep water within 4 blocks (one water block hydrates a 9x9 area). Crops need light, bone meal speeds them up, and wheat is ripe when it turns golden. Replant after harvesting. Sugar cane grows next to water on sand or dirt, melons and pumpkins grow on a stem next to farmland, and nether wart needs soul sand. Break grass for seeds, and find carrots and potatoes in villages or on zombies. (General Minecraft, not MineBerry-specific.)",
+   "title": "crop farming"
+  },
+  {
+   "keywords": [
+    "what do animals eat",
+    "how to breed cows",
+    "how to breed pigs",
+    "how to breed chickens",
+    "how to breed sheep",
+    "how to breed horses",
+    "how to breed wolves",
+    "how to breed cats",
+    "what do horses eat",
+    "what do wolves eat",
+    "what do pigs eat",
+    "animal food",
+    "breeding food"
+   ],
+   "answer": "Breeding foods: cows, sheep and goats - wheat; pigs - carrots, potatoes or beetroot; chickens - seeds; horses and donkeys - golden apples or golden carrots; wolves - any meat; cats - raw cod or salmon; rabbits - carrots or dandelions; llamas - hay bales; turtles - seagrass; bees - flowers; pandas - bamboo; foxes - sweet berries. (General Minecraft, not MineBerry-specific.)",
+   "title": "what animals eat"
+  },
+  {
+   "keywords": [
+    "what is the best food",
+    "best food",
+    "how does hunger work",
+    "hunger bar",
+    "how to restore hunger",
+    "how to get saturation",
+    "food values",
+    "what should i eat",
+    "how to regain health"
+   ],
+   "answer": "Eating fills your hunger bar. Good foods: golden carrots (the best saturation of the common ones), steak and cooked porkchops, then cooked mutton, salmon, bread and baked potatoes. Health regenerates by itself while the bar is nearly full, you can't sprint at 3 drumsticks or fewer, and at 0 you starve. Golden apples heal fast and give Absorption, so save them for emergencies. (General Minecraft, not MineBerry-specific.)",
+   "title": "food and hunger"
+  },
+  {
+   "keywords": [
+    "how to fish",
+    "fishing",
+    "how to catch fish",
+    "fishing tips",
+    "best fishing enchantments",
+    "luck of the sea",
+    "how to get treasure from fishing",
+    "how to fish treasure"
+   ],
+   "answer": "Make a fishing rod, cast into water and right-click when the bobber dips. Fish in open water (not a tiny pond) to have a chance at treasure like enchanted books, name tags, saddles and nautilus shells. Lure speeds it up and Luck of the Sea improves the loot. (General Minecraft, not MineBerry-specific.)",
+   "title": "fishing"
+  },
+  {
+   "keywords": [
+    "how to survive the first night",
+    "first night",
+    "what to do first",
+    "beginner tips",
+    "tips for beginners",
+    "minecraft tips",
+    "survival tips",
+    "how to start",
+    "how to survive",
+    "what should i do first"
+   ],
+   "answer": "Punch trees for logs, make a crafting table and wooden tools, then stone tools. Find coal for torches, kill sheep or cows for food and wool, and build a shelter (or dig into a hill) before dark. A bed from 3 wool and 3 planks skips the night. Next steps: iron tools and armor, a furnace, a water bucket and a farm. (General Minecraft, not MineBerry-specific.)",
+   "title": "first night and beginner tips"
+  },
+  {
+   "keywords": [
+    "how to stop mobs spawning",
+    "how to light up an area",
+    "how to mob proof",
+    "how to prevent mobs from spawning",
+    "mob proofing",
+    "light level",
+    "how to stop monsters spawning",
+    "how to stop zombies spawning"
+   ],
+   "answer": "In recent versions hostile mobs only spawn in total darkness (light level 0). Light an area up with torches every few blocks, lanterns or glowstone, and don't forget caves, corners and roofs. Mobs also spawn on dark surfaces inside your base, so light the inside too. (General Minecraft, not MineBerry-specific.)",
+   "title": "stopping mob spawns"
+  },
+  {
+   "keywords": [
+    "how to get obsidian",
+    "obsidian",
+    "how to make obsidian",
+    "how to deal with lava",
+    "lava",
+    "how to stop lava",
+    "how to turn lava into obsidian",
+    "how to mine safely",
+    "mining tips",
+    "cobblestone generator",
+    "how to make a cobblestone generator"
+   ],
+   "answer": "Water on a lava source block makes obsidian, and water on flowing lava makes cobblestone. Obsidian needs a diamond or netherite pickaxe, and it's what a nether portal is built from. Don't dig straight down: mine at an angle or in stairs, and look and listen for lava before you break a block. Carry a water bucket, torches and food, and place blocks over lava. Deep caves below Y -54 are full of lava lakes. (General Minecraft, not MineBerry-specific.)",
+   "title": "obsidian and lava"
+  },
+  {
+   "keywords": [
+    "which pickaxe do i need",
+    "what pickaxe do i need",
+    "what can a stone pickaxe mine",
+    "what can an iron pickaxe mine",
+    "what pickaxe for diamonds",
+    "what pickaxe for obsidian",
+    "what pickaxe for gold",
+    "mining tiers",
+    "pickaxe tiers",
+    "what can i mine with"
+   ],
+   "answer": "Wooden pickaxe: stone and coal. Stone pickaxe: iron, copper and lapis ore. Iron pickaxe: diamond, gold, redstone and emerald ore. Diamond or netherite pickaxe: obsidian, crying obsidian and ancient debris. With too weak a pickaxe the block breaks but drops nothing. (General Minecraft, not MineBerry-specific.)",
+   "title": "which pickaxe"
+  },
+  {
+   "keywords": [
+    "fortune or silk touch",
+    "what does fortune do",
+    "what does silk touch do",
+    "what is silk touch",
+    "what is fortune",
+    "silk touch",
+    "fortune"
+   ],
+   "answer": "Fortune gives more drops from ores like diamond, coal, lapis, redstone, emerald and copper, and more flint from gravel. Silk Touch mines the block itself: ore blocks, glass, ice, bookshelves, grass blocks and so on. You can't have both on one tool. Use Fortune for gems, and Silk Touch to move ores, glass and ice. (General Minecraft, not MineBerry-specific.)",
+   "title": "fortune and silk touch"
+  },
+  {
+   "keywords": [
+    "best armor enchantments",
+    "best armor enchants",
+    "best enchants for armor",
+    "best helmet enchantments",
+    "best boots enchantments",
+    "best chestplate enchantments"
+   ],
+   "answer": "Protection IV, Unbreaking III and Mending on every piece. Boots: Feather Falling IV and Depth Strider III (or Soul Speed in the Nether). Helmet: Respiration III and Aqua Affinity. Leggings: Swift Sneak III. You can only have one kind of protection per piece, so Protection is the usual pick. (General Minecraft, not MineBerry-specific.)",
+   "title": "best armor enchantments"
+  },
+  {
+   "keywords": [
+    "how to make a smithing table",
+    "smithing table recipe",
+    "smithing table",
+    "how to make a stonecutter",
+    "stonecutter recipe",
+    "stonecutter",
+    "how to make a cartography table",
+    "cartography table recipe",
+    "how to make a fletching table",
+    "fletching table recipe",
+    "how to make a loom",
+    "loom recipe",
+    "how to make a lectern",
+    "lectern recipe",
+    "lectern",
+    "how to make a cauldron",
+    "cauldron recipe",
+    "cauldron"
+   ],
+   "answer": "Smithing table: 2 iron ingots and 4 planks (it upgrades diamond gear to netherite and applies armor trims). Stonecutter: 1 iron ingot and 3 stone. Cartography table: 2 paper and 4 planks. Fletching table: 2 flint and 4 planks. Loom: 2 string and 2 planks. Lectern: 4 wooden slabs and a bookshelf. Cauldron: 7 iron ingots in a U shape. (General Minecraft, not MineBerry-specific.)",
+   "title": "workstation recipes"
+  },
+  {
+   "keywords": [
+    "how to survive in the nether",
+    "nether tips",
+    "nether survival",
+    "nether safety",
+    "tips for the nether",
+    "what do i need for the nether",
+    "preparing for the nether",
+    "how to prepare for the nether"
+   ],
+   "answer": "Bring fire resistance potions, good armor (with one gold piece so piglins don't attack), a pickaxe, plenty of blocks for bridging over lava, a bow, food, golden apples and flint and steel to relight your portal. Water evaporates there, so a water bucket is useless, and beds explode. Watch for ghasts, lava lakes and cliffs, and sneak near edges. Write down your portal's coordinates before you explore. (General Minecraft, not MineBerry-specific.)",
+   "title": "surviving the Nether"
+  },
+  {
+   "keywords": [
+    "what do enchantments do",
+    "what does efficiency do",
+    "what is efficiency",
+    "what does looting do",
+    "what is looting",
+    "what does unbreaking do",
+    "what is unbreaking",
+    "what does sharpness do",
+    "what does protection do",
+    "what does thorns do",
+    "what is sweeping edge",
+    "what does feather falling do",
+    "what does fire aspect do",
+    "what does knockback do",
+    "what does power do",
+    "what does infinity do",
+    "enchantment list"
+   ],
+   "answer": "Efficiency mines faster, Unbreaking makes gear last longer, Fortune gives more ore drops, Silk Touch mines blocks whole, Looting gives more mob drops, Sharpness adds melee damage, Protection cuts damage, Feather Falling softens falls, Thorns hurts attackers (but wears your armor), Fire Aspect sets targets on fire, Knockback pushes them back, Power boosts a bow, Infinity stops arrows being used up, and Mending repairs gear with XP. (General Minecraft, not MineBerry-specific.)",
+   "title": "enchantments explained"
+  },
+  {
+   "keywords": [
+    "how do i ride a horse",
+    "how to ride a horse",
+    "ride a horse",
+    "horse",
+    "horses",
+    "how to get a horse",
+    "horse armor",
+    "how to make horse armor"
+   ],
+   "answer": "Find a horse in plains or savanna. Right-click it with an empty hand again and again until hearts appear, which tames it. Then put a saddle on it (right-click, the saddle can't be crafted) and ride. Feed it golden apples or golden carrots to breed or heal it, and give it horse armor (found in loot chests, not crafted) for protection. (General Minecraft, not MineBerry-specific.)",
+   "title": "horses"
+  },
+  {
+   "keywords": [
+    "how to make a banner",
+    "banner recipe",
+    "banner",
+    "banners",
+    "how to make a banner pattern"
+   ],
+   "answer": "Banner: 6 wool of the same color and 1 stick. Add dye to it in the crafting grid to color it, and use a loom with dye (and a banner pattern for special designs) for patterns. A banner on a shield gives the shield the same design. (General Minecraft, not MineBerry-specific.)",
+   "title": "banners"
+  },
+  {
+   "keywords": [
+    "herobrine",
+    "is herobrine real",
+    "who is herobrine"
+   ],
+   "answer": "Herobrine is a myth: he was never in the game, and Mojang has joked about it in patch notes for years. (General Minecraft, not MineBerry-specific.)",
+   "title": "Herobrine"
+  },
+  {
+   "keywords": [
+    "who made minecraft",
+    "who created minecraft",
+    "who invented minecraft",
+    "when was minecraft released",
+    "who is notch",
+    "who owns minecraft"
+   ],
+   "answer": "Markus \"Notch\" Persson created Minecraft. It was first public in 2009 and fully released in November 2011. Mojang Studios, owned by Microsoft, makes it today. (General Minecraft, not MineBerry-specific.)",
+   "title": "who made Minecraft"
+  }
+ ]
+}

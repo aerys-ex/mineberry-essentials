@@ -3,7 +3,7 @@
  "ready": true,
  "storeNote": "Prices are in USD and may change, check store.mineberry.org for the current ones.",
  "greeting": "Hey, I'm Aerion, the MineBerry guide. Ask me about store prices, rules or punishments, tap one of the buttons below, or just chat.",
- "fallback": "I don't have anything on {topic} in my guide, and I'd rather not guess. I'm solid on store prices, rules, punishments, commands and The Council. For the rest, staff can help on the Discord: https://mineberry.org/discord",
+ "fallback": "I don't have anything on {topic} in my guide, and I'd rather not guess. I'm solid on store prices, rules, punishments, commands and The Council, and I can help with the MineBerry Essentials mod and Minecraft basics. For the rest, staff can help on the Discord: https://mineberry.org/discord",
  "clarify": "Which game mode do you mean? Survival, Anarchy, OPSurvival or Minigames.",
  "suggestions": [
   {
@@ -40,14 +40,14 @@
     "how to use you"
    ],
    "answers": [
-    "I can help with:\n- Store prices: ranks, rank upgrades, crate keys, coins and Grant Reset for Survival, Anarchy, OPSurvival and Minigames\n- Rules: chat, account, hacking, voting, alt accounts, payment and donator rules\n- Punishments: ask \"punishment for tp killing\", \"what happens if I use xray\" and so on\n- Extras: compare ranks (\"legend vs hero\"), add prices up (\"legend + avenger\"), quick math and the time",
-    "Mostly three things:\n- Prices for ranks, upgrades, crate keys, coins and Grant Reset (Survival, Anarchy, OPSurvival, Minigames)\n- The rules: chat, account, hacking, voting, alts, payment, donator\n- Punishments: ask \"what happens if I use xray\" or \"punishment for tp killing\"\n\nYou can also just chat. I'll follow along, so \"and on anarchy?\" works after a price question. I can also compare two ranks (\"legend vs hero\"), add prices up (\"legend + avenger\"), do quick math and tell the time."
+    "I can help with:\n- Store prices: ranks, rank upgrades, crate keys, coins and Grant Reset for Survival, Anarchy, OPSurvival and Minigames\n- Rules: chat, account, hacking, voting, alt accounts, payment and donator rules\n- Punishments: ask \"punishment for tp killing\", \"what happens if I use xray\" and so on\n- The mod: how to use MineBerry Essentials (keys, Freelook, waypoints, Safe Logout, screenshots...), try \"what keybinds are there\"\n- Minecraft basics: recipes, where to find ores and structures, mobs, trading, farming and enchanting\n- Extras: compare ranks (\"legend vs hero\"), add prices up (\"legend + avenger\"), quick math and the time",
+    "Mostly these things:\n- Prices for ranks, upgrades, crate keys, coins and Grant Reset (Survival, Anarchy, OPSurvival, Minigames)\n- The rules: chat, account, hacking, voting, alts, payment, donator\n- Punishments: ask \"what happens if I use xray\" or \"punishment for tp killing\"\n- The mod: how to use MineBerry Essentials, like \"how do I use freelook\" or \"what keybinds are there\"\n- Minecraft basics: recipes, ores, mobs, trading, farming, enchanting\n\nYou can also just chat. I'll follow along, so \"and on anarchy?\" works after a price question. I can also compare two ranks (\"legend vs hero\"), add prices up (\"legend + avenger\"), do quick math and tell the time."
    ],
    "title": "what can you do"
   },
   {
    "keywords": [
-    "server ip",
+    "server ip", "server address", "what is the address", "address to join", "ip to join", "how do i get on the server", "server domain",
     "ip address",
     "what ip",
     "the ip",
@@ -298,7 +298,7 @@
   },
   {
    "keywords": [
-    "i got scammed",
+    "i got scammed", "destroyed my house", "destroyed my base", "broke my build", "my base was destroyed", "stole my stuff", "stole my items", "my stuff was stolen", "somebody griefed my base",
     "got scammed",
     "i was scammed",
     "someone scammed me",
@@ -682,7 +682,7 @@
   },
   {
    "keywords": [
-    "how to claim",
+    "how to claim", "stop people stealing", "stop griefers", "prevent griefing", "keep my stuff safe", "protect my chests", "protect my house", "stop theft", "lock my chests", "stop raiders",
     "claim land",
     "claim",
     "protect my base",
@@ -697,7 +697,7 @@
   },
   {
    "keywords": [
-    "set home",
+    "set home", "make a home", "create a home", "save my base location", "teleport back to my base", "go back to my base", "return to my base", "home command",
     "sethome",
     "how to set a home",
     "set a home",
@@ -990,7 +990,7 @@
     "chat cop ids"
    ],
    "title": "MineBerry chat cops",
-   "answer": "The MineBerry chat cops, the entry rank of the team (in-game name and Discord user ID):\n- Agio12 (Discord ID 1055101878502952980)\n- king1155 (Discord ID 762525382586400780)\n- RoraIcT_ (Discord ID 1488514760826818651)\n- LukyOP007 (Discord ID 899955522168553473)\n- Nice_EX (Discord ID 1419210023589908510)\n- nItR0_ (Discord ID 1193237733150302242)\n- oVelvet (Discord ID 1112348553294135428)\n- creeperblown2009 (Discord ID 1342269617627861105)\n- d7uzi (Discord ID 1411968862903341188)\n- Squidyshu (Discord ID 1522514356405932157)"
+   "answer": "The MineBerry chat cops (in-game name and Discord user ID):\n- Agio12 (Discord ID 1055101878502952980)\n- king1155 (Discord ID 762525382586400780)\n- RoraIcT_ (Discord ID 1488514760826818651)\n- LukyOP007 (Discord ID 899955522168553473)\n- Nice_EX (Discord ID 1419210023589908510)\n- nItR0_ (Discord ID 1193237733150302242)\n- oVelvet (Discord ID 1112348553294135428)\n- creeperblown2009 (Discord ID 1342269617627861105)\n- d7uzi (Discord ID 1411968862903341188)\n- Squidyshu (Discord ID 1522514356405932157)"
   },
   {
    "keywords": [
@@ -1001,7 +1001,7 @@
     "king1155 discord id"
    ],
    "title": "chat cop king1155",
-   "answer": "king1155 is a MineBerry chat cop, the lowest rank of the staff team. Discord user ID: 762525382586400780."
+   "answer": "king1155 is a MineBerry chat cop. Discord user ID: 762525382586400780."
   },
   {
    "keywords": [
@@ -1012,7 +1012,7 @@
     "roraict discord id"
    ],
    "title": "chat cop RoraIcT_",
-   "answer": "RoraIcT_ is a MineBerry chat cop, the lowest rank of the staff team. Discord user ID: 1488514760826818651."
+   "answer": "RoraIcT_ is a MineBerry chat cop. Discord user ID: 1488514760826818651."
   },
   {
    "keywords": [
@@ -1023,7 +1023,7 @@
     "lukyop007 discord id"
    ],
    "title": "chat cop LukyOP007",
-   "answer": "LukyOP007 is a MineBerry chat cop, the lowest rank of the staff team. Discord user ID: 899955522168553473."
+   "answer": "LukyOP007 is a MineBerry chat cop. Discord user ID: 899955522168553473."
   },
   {
    "keywords": [
@@ -1034,7 +1034,7 @@
     "nitr0 discord id"
    ],
    "title": "chat cop nItR0_",
-   "answer": "nItR0_ is a MineBerry chat cop, the lowest rank of the staff team. Discord user ID: 1193237733150302242."
+   "answer": "nItR0_ is a MineBerry chat cop. Discord user ID: 1193237733150302242."
   },
   {
    "keywords": [
@@ -1045,7 +1045,7 @@
     "ovelvet discord id"
    ],
    "title": "chat cop oVelvet",
-   "answer": "oVelvet is a MineBerry chat cop, the lowest rank of the staff team. Discord user ID: 1112348553294135428."
+   "answer": "oVelvet is a MineBerry chat cop. Discord user ID: 1112348553294135428."
   },
   {
    "keywords": [
@@ -1056,7 +1056,7 @@
     "creeperblown2009 discord id"
    ],
    "title": "chat cop creeperblown2009",
-   "answer": "creeperblown2009 is a MineBerry chat cop, the lowest rank of the staff team. Discord user ID: 1342269617627861105."
+   "answer": "creeperblown2009 is a MineBerry chat cop. Discord user ID: 1342269617627861105."
   },
   {
    "keywords": [
@@ -1067,7 +1067,7 @@
     "d7uzi discord id"
    ],
    "title": "chat cop d7uzi",
-   "answer": "d7uzi is a MineBerry chat cop, the lowest rank of the staff team. Discord user ID: 1411968862903341188."
+   "answer": "d7uzi is a MineBerry chat cop. Discord user ID: 1411968862903341188."
   },
   {
    "keywords": [
@@ -1078,7 +1078,7 @@
     "squidyshu discord id"
    ],
    "title": "chat cop Squidyshu",
-   "answer": "Squidyshu is a MineBerry chat cop, the lowest rank of the staff team. Discord user ID: 1522514356405932157."
+   "answer": "Squidyshu is a MineBerry chat cop. Discord user ID: 1522514356405932157."
   },
   {
    "keywords": [
@@ -1097,10 +1097,14 @@
     "who are the mods",
     "mineberry staff",
     "mineberry mods",
-    "all staff"
+    "all staff",
+    "how many staff",
+    "how many mods",
+    "number of staff",
+    "staff count"
    ],
    "title": "MineBerry staff team",
-   "answer": "The MineBerry staff team, highest rank first (in-game names):\n- Staff: GhostGirl_ (manages almost everything)\n- Sr. mods: crysto, dest, ssrs, casualty, pandiai, endercowww\n- Mods: Dzalto, Mikeey_, Moksh_, EndDarkside, Toxciver, demon_13263, VIP\n- Jr. mods: CID, Adikan, Kay, PKcommander, Hardmystery, MrStalyn, Tap100, Amer, _MellowShu, Vault, pixel\n- Chat cops: Agio12, king1155, RoraIcT_, LukyOP007, Nice_EX, nItR0_, oVelvet, creeperblown2009, d7uzi, Squidyshu"
+   "answer": "The MineBerry staff team, highest rank first (1 Staff, 6 Sr. mods, 7 mods, 11 Jr. mods, 10 chat cops):\n- Staff: GhostGirl_ (manages almost everything)\n- Sr. mods: crysto, dest, ssrs, casualty, pandiai, endercowww\n- Mods: Dzalto, Mikeey_, Moksh_, EndDarkside, Toxciver, demon_13263, VIP\n- Jr. mods: CID, Adikan, Kay, PKcommander, Hardmystery, MrStalyn, Tap100, Amer, _MellowShu, Vault, pixel\n- Chat cops: Agio12, king1155, RoraIcT_, LukyOP007, Nice_EX, nItR0_, oVelvet, creeperblown2009, d7uzi, Squidyshu"
   },
   {
    "keywords": [
@@ -1437,15 +1441,27 @@
   {
    "keywords": [
     "freecam",
-    "free cam"
+    "free cam",
+    "xaero",
+    "xaero's minimap",
+    "xaeros minimap",
+    "minimap",
+    "minimap mod",
+    "fullbright",
+    "full bright",
+    "gamma"
    ],
-   "answer": "I don't have a rule about freecam in my guide. Ask staff on the Discord before using it: https://mineberry.org/discord"
+   "answer": "Freecam is not named in my guide's rules, so ask staff before using it: https://mineberry.org/discord. Baritone counts as automation, which is punished with a ban. Xaero's Minimap is not named either, so ask staff about that too. Fullbright is just brightness, not a hack."
   },
   {
    "keywords": [
     "how to join discord",
+    "how do i join the discord",
+    "how to join the discord",
     "discord link",
     "discord invite",
+    "discord server",
+    "join discord",
     "join the discord"
    ],
    "answer": "https://mineberry.org/discord"

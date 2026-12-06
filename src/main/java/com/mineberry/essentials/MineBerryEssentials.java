@@ -44,7 +44,7 @@ public class MineBerryEssentials implements ClientModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	/** Shown on the credits card in the panel. */
-	public static final String CREDITS = "Agio12 (ex.aerys) & Nice_EX (nice_ex.)";
+	public static final String CREDITS = "Agio12 (ae.rys) & Nice_EX";
 
 	/** Key bind category (lang key: key.category.mineberry_essentials.main). */
 	public static final KeyMapping.Category CATEGORY =
@@ -62,6 +62,7 @@ public class MineBerryEssentials implements ClientModInitializer {
 		Terms.init();       // the first-launch agreement (must come before Changelog so it opens first)
 		Changelog.init();   // the "What's New" popup after an update
 		UpdateChecker.init();   // update check at launch: title screen popup + chat link
+		DiscordButton.init();   // "Join our Discord" button, bottom-left of the title and pause screens
 
 		openPanelKey = Terms.registerKey(new KeyMapping(
 				"key.mineberry_essentials.open_panel",

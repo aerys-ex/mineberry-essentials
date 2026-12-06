@@ -51,6 +51,7 @@ public final class Config {
         List<Waypoint> waypoints = new ArrayList<>();
         String lastSeenVersion = "";
         boolean showChangelog = true;
+        boolean showDiscordButton = true;   // the "Join our Discord" button on the title and pause screens
         int termsAcceptedVersion = 0;     // the Terms version the player agreed to (0 = never agreed)
         int termsPromptedVersion = 0;     // the Terms version that was already shown automatically on the title screen
         String safeLogoutMode = "warn";
@@ -532,6 +533,11 @@ public final class Config {
     /** Whether the "what's new" popup shows after an update. Edit in the config file to turn it off. */
     public static boolean showChangelog() {
         return data.showChangelog;
+    }
+
+    /** Whether the "Join our Discord" button shows on the title and pause screens. Edit in the config file to turn it off. */
+    public static boolean showDiscordButton() {
+        return data.showDiscordButton;
     }
 
     /** The version of the Terms the player agreed to, 0 if they never did (see Terms). */

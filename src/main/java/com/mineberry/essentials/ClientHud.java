@@ -117,7 +117,7 @@ public final class ClientHud {
 
     private static void draw(GuiGraphicsExtractor g, DeltaTracker tick) {
         Minecraft mc = Minecraft.getInstance();
-        StatusStack.begin(EDGE);   // the status boxes on the right stack below whatever the HUD uses in the top corners
+        StatusStack.begin(g, EDGE);   // the status boxes on the right stack below whatever the HUD uses in the top corners
         if (mc.player == null || !Terms.accepted() || Config.hudHidden() || mc.gui.screen() instanceof HudEditScreen) return;
         if (!logged) { logged = true; MineBerryEssentials.LOGGER.debug("HUD is drawing"); }
         Ui.applyTheme();

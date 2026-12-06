@@ -5,15 +5,15 @@
 	"name": "MineBerry - Essentials",
 	"description": "An essential Fabric mod for MineBerry and MinePeak",
 	"authors": [
-		"Agio12 (ex.aerys)",
-		"Nice_EX (nice_ex.)"
+		"Agio12 (ae.rys)",
+		"Nice_EX"
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/mineberryessentials",
 		"sources": "https://github.com/aerys-ex/mineberry-essentials",
 		"discord": "https://discord.com/invite/ApRvuNsX3j"
 	},
-	"license": "MIT",
+	"license": "AGPL-3.0-only",
 	"icon": "assets/mineberry_essentials/mod_icon.png",
 	"environment": "client",
 	"entrypoints": {

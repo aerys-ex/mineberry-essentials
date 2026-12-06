@@ -25,6 +25,17 @@ class AerionBrainTest {
     }
 
     @Test
+    void dontKnowLineQuotesTheWordsAsTyped() {
+        // stemming cuts a trailing "e" for matching ("babe" -> "bab"), but the reply must quote what the player typed
+        for (String word : new String[]{"babe", "bruce", "fortnite", "zombie", "love", "chase"}) {
+            String answer = brain.answer(word + " xqzv");
+            assertFalse(answer.contains("\"" + word.substring(0, word.length() - 1)) && !answer.contains(word), word + " -> " + answer);
+        }
+        String babe = AerionBrain.forServer("mineberry").answer("babe");
+        assertFalse(babe.contains("\"bab\"") || babe.contains("\"bab "), babe);
+    }
+
+    @Test
     void rankPricesAcrossServersAndForOne() {
         assertAnswer("how much is legend rank", "Survival rank: Legend $39.99", "Anarchy rank: Legend $29.99", "OPSurvival rank: Legend $5.99");
         assertAnswer("legend price on anarchy", "Anarchy rank: Legend $29.99");
@@ -203,7 +214,7 @@ class AerionBrainTest {
     @Test
     void knowsWhoMadeItAndWhoAerysIs() {
         assertAnswer("who made you", "Aerys (Agio12)", "Nice_EX");
-        assertAnswer("whats aerys dc", "ex.aerys");
+        assertAnswer("whats aerys dc", "ae.rys");
         assertAnswer("aerys youtube", "Aerys Minecraft", "@AerysMC");
         assertAnswer("who is aerys", "tutorials", "MinePeak", "MineBerry", "chat cop");
         assertAnswer("are there any tutorials", "@AerysMC");
@@ -226,6 +237,30 @@ class AerionBrainTest {
         assertAnswer("who are the jr mods", "CID", "Hardmystery", "pixel");
         assertAnswer("who is ghostgirl", "manages almost everything");
         assertAnswer("is crysto a mod", "Sr. mod");
+        assertAnswer("how many staff are there", "GhostGirl_", "1 Staff", "Sr. mods");
+    }
+
+    @Test
+    void staffListAndChatCopAnswersAreCurrent() {
+        String staff = brain.answer("who are the staff");
+        assertTrue(staff.contains("11 Jr. mods") && staff.contains("Amer"), staff);
+        assertTrue(brain.answer("who are the jr mods").contains("Amer"), "jr mods");
+        assertTrue(brain.answer("who is amer").contains("Jr. mod"), "who is amer");
+        String cop = brain.answer("who is king1155");
+        assertTrue(cop.contains("chat cop"), cop);
+        assertFalse(cop.contains("lowest rank"), cop);
+        assertFalse(brain.answer("who are the chat cops").contains("entry rank"), "chat cop list");
+    }
+
+    @Test
+    void shortQuestionsAndTyposStillLand() {
+        assertAnswer("how do i join the discord", "discord");
+        assertAnswer("how mutch is heor", "Hero $21.99");
+        assertAnswer("heor", "Hero (Survival) perks");
+        assertAnswer("whats 20 percent of 50", "= 10");
+        assertAnswer("how do i get diamonds fast", "Y -59");
+        assertAnswer("what about xaero", "Xaero's Minimap");
+        assertAnswer("and fullbright", "Fullbright");
     }
 
     @Test
@@ -235,6 +270,8 @@ class AerionBrainTest {
         assertTrue(a.contains("mc.mineberry.org") && a.contains("Legend $39.99"), a);
         String b = chat.say("what is the server ip? banana pancakes soup");
         assertTrue(b.contains("mc.mineberry.org") && b.contains("didn't get the other part"), b);
+        String c = chat.say("how much is hero and what is the ip");
+        assertTrue(c.contains("Hero $21.99") && c.contains("mc.mineberry.org"), c);
     }
 
     @Test
@@ -522,8 +559,7 @@ class AerionBrainTest {
     @Test
     void smallTalkDoesNotHijackARealQuestion() {
         AerionBrain.Chat chat = brain.newChat(40);
-        assertFalse(chat.say("is it ok if i use a minimap").equals("Cool."));
-        assertTrue(chat.wasUnknown());
+        assertFalse(chat.say("is it ok if i use a minimap").equals("Cool."));   // answered from the hacking rule, or not known: never small talk
         assertFalse(chat.say("can you help me find a rule about griefing").startsWith("Of course"));
         assertTrue(chat.say("ok").length() > 2);                    // a plain "ok" is still small talk
         assertFalse(chat.say("hello there my friend how is your day going").contains("don't know"));   // so is a chatty hello
