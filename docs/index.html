@@ -4,256 +4,128 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MineBerry Essentials</title>
-  <meta name="description" content="An essential Fabric mod for MineBerry and MinePeak — Aerion chat guide, HUD, waypoints, coordinate converter, tournament tools, and more.">
+  <meta name="description" content="Fabric mod for MineBerry and MinePeak — Aerion chat guide, HUD, waypoints, coordinate converter, tournament tools.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0d0d0f;
-      --bg-elevated: #16161a;
-      --fg: #e8e8ec;
-      --muted: #8b8b96;
+      --bg: #0a0a0c;
+      --fg: #d8d8dc;
+      --muted: #6a6a73;
       --accent: #e76f00;
-      --accent-dim: #cc5a00;
-      --card: #1a1a20;
-      --border: #2a2a35;
-      --green: #4ade80;
-      --purple: #c084fc;
+      --card: #121216;
+      --border: #222228;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--bg);
       color: var(--fg);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
     }
-    a { color: var(--accent); text-decoration: none; transition: color 0.15s; }
-    a:hover { color: var(--accent-dim); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     code, kbd {
       font-family: 'JetBrains Mono', monospace;
-      background: var(--bg-elevated);
-      padding: 0.15em 0.4em;
-      border-radius: 4px;
-      font-size: 0.9em;
+      background: #18181e;
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+      font-size: 0.88em;
     }
-    kbd { padding: 0.1em 0.5em; border: 1px solid var(--border); }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    header {
-      padding: 64px 0 48px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(ellipse at 50% 0%, rgba(231,111,0,0.12) 0%, transparent 60%);
-    }
-    .logo {
-      width: 96px; height: 96px; border-radius: 16px;
-      background: linear-gradient(135deg, #e76f00 0%, #cc5a00 100%);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 36px; color: white; margin-bottom: 16px;
-      box-shadow: 0 8px 32px rgba(231,111,0,0.3);
-    }
-    h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .tagline { color: var(--muted); font-size: 1.15rem; max-width: 600px; margin: 0 auto 24px; }
-    .badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    kbd { padding: 0.08em 0.45em; border: 1px solid var(--border); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 60px 20px 80px; }
+    header { text-align: center; margin-bottom: 56px; }
+    .name { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .desc { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto 28px; }
+    .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; font-size: 0.75rem; }
     .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 14px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px;
       background: var(--card); border: 1px solid var(--border);
+      font-weight: 500;
     }
-    .badge.accent { background: rgba(231,111,0,0.15); border-color: var(--accent); color: var(--accent); }
-    main { padding: 48px 0; }
-    section { margin-bottom: 56px; }
-    h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-    h2::before { content: ''; width: 4px; height: 24px; background: var(--accent); border-radius: 2px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 24px;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-    }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); border-color: var(--accent); }
-    .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; color: var(--fg); }
-    .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
-    .card ul { margin-top: 12px; padding-left: 20px; color: var(--muted); font-size: 0.85rem; }
-    .card li { margin-bottom: 6px; }
-    .hero-feature { grid-column: 1 / -1; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; justify-content: center; }
+    .badge.accent { border-color: var(--accent); color: var(--accent); background: rgba(231,111,0,0.08); }
+    h2 { font-size: 1.15rem; font-weight: 600; margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    ul { list-style: none; padding: 0; }
+    li { margin-bottom: 10px; padding-left: 0; }
+    li::before { content: "— "; color: var(--muted); }
+    .links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 32px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 24px; border-radius: 8px;
-      font-weight: 600; font-size: 0.95rem;
-      transition: transform 0.1s, box-shadow 0.15s, background 0.15s;
-      border: none; cursor: pointer;
+      display: inline-block; padding: 10px 20px;
+      border-radius: 6px; font-weight: 500; font-size: 0.9rem;
+      border: 1px solid var(--border); background: var(--card);
+      transition: border-color 0.15s, background 0.15s;
     }
-    .btn.primary { background: var(--accent); color: white; }
-    .btn.primary:hover { background: var(--accent-dim); box-shadow: 0 4px 16px rgba(231,111,0,0.4); }
-    .btn.secondary { background: var(--card); color: var(--fg); border: 1px solid var(--border); }
-    .btn.secondary:hover { border-color: var(--accent); }
-    .btn:active { transform: scale(0.98); }
-    .screenshots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 24px; }
-    .screenshot { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-elevated); }
-    .screenshot img { width: 100%; height: auto; display: block; transition: transform 0.3s; }
-    .screenshot:hover img { transform: scale(1.02); }
-    footer {
-      padding: 32px 0; text-align: center; color: var(--muted);
-      border-top: 1px solid var(--border); font-size: 0.85rem;
-    }
-    .version-line { font-family: 'JetBrains Mono', monospace; color: var(--accent); margin-bottom: 8px; }
-    @media (max-width: 640px) {
-      h1 { font-size: 2rem; }
-      header { padding: 48px 0 32px; }
-      .grid { grid-template-columns: 1fr; }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #cc5a00; border-color: #cc5a00; }
+    footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .version { font-family: 'JetBrains Mono', monospace; color: var(--accent); margin-bottom: 6px; }
+    @media (max-width: 560px) {
+      .name { font-size: 1.8rem; }
+      .wrap { padding: 40px 16px 60px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="logo">MB</div>
-      <h1>MineBerry Essentials</h1>
-      <p class="tagline">An essential Fabric mod for MineBerry and MinePeak — Aerion chat guide, HUD, waypoints, coordinate converter, tournament tools, and more.</p>
+  <div class="wrap">
+    <header>
+      <h1 class="name">MineBerry Essentials</h1>
+      <p class="desc">Fabric mod for MineBerry and MinePeak — Aerion chat guide, HUD, waypoints, coordinate converter, tournament tools, and more.</p>
       <div class="badges">
         <span class="badge accent">Fabric</span>
         <span class="badge">Minecraft 26.2+</span>
         <span class="badge">Java 25+</span>
         <span class="badge">AGPL-3.0</span>
       </div>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/aerys-ex/mineberry-essentials/releases/latest" target="_blank" rel="noopener">Download Latest</a>
-        <a class="btn secondary" href="https://github.com/aerys-ex/mineberry-essentials" target="_blank" rel="noopener">View on GitHub</a>
-        <a class="btn secondary" href="https://discord.gg/ApRvuNsX3j" target="_blank" rel="noopener">Join Discord</a>
-      </div>
+    </header>
+
+    <section>
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Aerion</strong> — offline chat guide. Ask <kbd>how much is legend</kbd>, <kbd>what happens if i xray</kbd>, <kbd>convert 800 64 -1600 to nether</kbd>, <kbd>turn off compass and hide the clock</kbd>. Handles typos, follows context, does math.</li>
+        <li><strong>Chat</strong> — Clan, Admin, Party on one key. Color codes, Quick Reply (<kbd>/r</kbd>), search, mention highlights, timestamps.</li>
+        <li><strong>HUD &amp; waypoints</strong> — per-dimension waypoints, death/TP markers, compass, keystrokes, FPS/ping, Liquid Glass theme.</li>
+        <li><strong>Safety</strong> — Safe Logout (blocks quit in PvP), PvP Command Lock, Send Guard, Abuse Alert.</li>
+        <li><strong>Tournament</strong> — live HUD tracking friends' status with chat history and alive counter.</li>
+        <li><strong>Evidence &amp; tools</strong> — one-key reports (screenshots, log, zip), gradient generator, coordinate converter, radial menu, mod checker.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Try asking Aerion</h2>
+      <ul>
+        <li><kbd>what version are you</kbd></li>
+        <li><kbd>how do i join the discord</kbd></li>
+        <li><kbd>legend vs hero</kbd></li>
+        <li><kbd>cheapest rank on survival</kbd></li>
+        <li><kbd>whats 20 percent of 50</kbd></li>
+        <li><kbd>check my mods</kbd></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Install</h2>
+      <ul>
+        <li>Fabric Loader for Minecraft 26.2+</li>
+        <li>Drop <code>mineberry-essentials-1.9.0.jar</code> in <code>mods/</code></li>
+        <li>Launch, press <kbd>`</kbd> (backtick) for Aerion</li>
+      </ul>
+    </section>
+
+    <div class="links">
+      <a class="btn primary" href="https://github.com/aerys-ex/mineberry-essentials/releases/latest" target="_blank" rel="noopener">Download 1.9.0</a>
+      <a class="btn" href="https://github.com/aerys-ex/mineberry-essentials" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://modrinth.com/mod/mineberryessentials" target="_blank" rel="noopener">Modrinth</a>
+      <a class="btn" href="https://discord.gg/ApRvuNsX3j" target="_blank" rel="noopener">Discord</a>
     </div>
-  </header>
 
-  <main class="container">
-    <section>
-      <h2>Features</h2>
-      <div class="grid">
-        <article class="card hero-feature">
-          <h3>Aerion — Offline Chat Guide</h3>
-          <p>Ask about store prices, rules, punishments, coordinate conversion, or tell Aerion to change mod settings. She reads whole sentences, handles typos, follows conversation threads, and even does math. Works fully offline.</p>
-          <ul>
-            <li><kbd>how much is legend</kbd> — prices across all game modes</li>
-            <li><kbd>what happens if i xray</kbd> — straight answers on punishments</li>
-            <li><kbd>convert 800 64 -1600 to nether</kbd> — coordinate converter</li>
-            <li><kbd>turn off compass and hide the clock</kbd> — chained module control</li>
-            <li><kbd>is it bannable?</kbd> — follows context from previous question</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Chat Extras</h3>
-          <p>Clan, Admin and Party chat on one key. Color Code Chat, Quick Reply (<kbd>/r</kbd>), Chat Search, mention highlights, and timestamps.</p>
-        </article>
-        <article class="card">
-          <h3>HUD &amp; Waypoints</h3>
-          <p>Custom HUD profiles, per-dimension waypoints with death/teleport markers, compass, keystrokes, FPS/ping, Liquid Glass theme.</p>
-        </article>
-        <article class="card">
-          <h3>Safety Modules</h3>
-          <p><strong>Safe Logout</strong> blocks quitting in PvP. <strong>PvP Command Lock</strong> restricts commands in combat. <strong>Send Guard</strong> stops accidental messages. <strong>Abuse Alert</strong> warns on suspicious chat.</p>
-        </article>
-        <article class="card">
-          <h3>Tournament Mode</h3>
-          <p>Live tournament HUD tracking friends' status (alive/dead/left) with chat history and alive counter. Built for MineBerry tournaments.</p>
-        </article>
-        <article class="card">
-          <h3>Evidence &amp; Tools</h3>
-          <p>One-key evidence reports (screenshots, log, zip), gradient generator, coordinate converter, radial menu, mod checker against server rules.</p>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Quick Start</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Install</h3>
-          <ol style="padding-left: 20px; color: var(--muted); font-size: 0.9rem; line-height: 1.8;">
-            <li>Install <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric Loader</a> for Minecraft 26.2+</li>
-            <li>Download the latest <code>mineberry-essentials-<span style="color:var(--accent)">1.9.0</span>.jar</code></li>
-            <li>Place in <code>mods/</code> folder</li>
-            <li>Launch and press <kbd>`</kbd> (backtick) to open Aerion</li>
-          </ol>
-        </article>
-        <article class="card">
-          <h3>Key Binds (Defaults)</h3>
-          <ul>
-            <li><kbd>`</kbd> — Open Aerion mini chat</li>
-            <li><kbd>V</kbd> (hold) — Radial menu</li>
-            <li><kbd>U</kbd> — Toggle HUD boxes</li>
-            <li><kbd>Left Alt</kbd> (hold) — Freelook</li>
-            <li><kbd>F2</kbd> — Screenshot + copy</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Try Asking Aerion</h3>
-          <ul>
-            <li><kbd>what version are you</kbd></li>
-            <li><kbd>how do i join the discord</kbd></li>
-            <li><kbd>legend vs hero</kbd></li>
-            <li><kbd>cheapest rank on survival</kbd></li>
-            <li><kbd>whats 20 percent of 50</kbd></li>
-            <li><kbd>check my mods</kbd></li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Screenshots</h2>
-      <div class="screenshots">
-        <figure class="screenshot">
-          <img src="https://raw.githubusercontent.com/aerys-ex/mineberry-essentials/main/screenshots/aerion-chat.png" alt="Aerion chat tab" loading="lazy">
-        </figure>
-        <figure class="screenshot">
-          <img src="https://raw.githubusercontent.com/aerys-ex/mineberry-essentials/main/screenshots/hud.png" alt="HUD with Liquid Glass theme" loading="lazy">
-        </figure>
-        <figure class="screenshot">
-          <img src="https://raw.githubusercontent.com/aerys-ex/mineberry-essentials/main/screenshots/waypoints.png" alt="Waypoints menu" loading="lazy">
-        </figure>
-        <figure class="screenshot">
-          <img src="https://raw.githubusercontent.com/aerys-ex/mineberry-essentials/main/screenshots/tournament-hud.png" alt="Tournament HUD" loading="lazy">
-        </figure>
-      </div>
-    </section>
-
-    <section>
-      <h2>Links</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>GitHub</h3>
-          <p>Source code, issues, releases, and contribution guide.</p>
-          <p><a href="https://github.com/aerys-ex/mineberry-essentials" target="_blank" rel="noopener">github.com/aerys-ex/mineberry-essentials</a></p>
-        </article>
-        <article class="card">
-          <h3>Modrinth</h3>
-          <p>Alternative download mirror and version history.</p>
-          <p><a href="https://modrinth.com/mod/mineberryessentials" target="_blank" rel="noopener">modrinth.com/mod/mineberryessentials</a></p>
-        </article>
-        <article class="card">
-          <h3>Discord</h3>
-          <p>Support, bug reports, suggestions, and community.</p>
-          <p><a href="https://discord.gg/ApRvuNsX3j" target="_blank" rel="noopener">discord.gg/ApRvuNsX3j</a></p>
-        </article>
-        <article class="card">
-          <h3>Server Rules</h3>
-          <p>Published MineBerry rules that Aerion references.</p>
-          <p><a href="https://mineberry.org/rules" target="_blank" rel="noopener">mineberry.org/rules</a></p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="version-line">MineBerry Essentials <span style="color:var(--accent)">v1.9.0</span></div>
-      <p>Made by <strong>Agio12 (ae.rys)</strong> and <strong>Nice_EX</strong> · Licensed under <strong>GNU AGPL-3.0</strong></p>
-      <p style="margin-top: 8px;">Not affiliated with Mojang, MineBerry, or MinePeak.</p>
-    </div>
-  </footer>
+    <footer>
+      <div class="version">MineBerry Essentials v1.9.0</div>
+      <p>Made by <strong>Agio12 (ae.rys)</strong> and <strong>Nice_EX</strong> · <a href="https://github.com/aerys-ex/mineberry-essentials/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a></p>
+      <p style="margin-top: 6px;">Not affiliated with Mojang, MineBerry, or MinePeak.</p>
+    </footer>
+  </div>
 </body>
 </html>
