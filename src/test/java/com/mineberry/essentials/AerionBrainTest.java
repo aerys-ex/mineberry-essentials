@@ -214,7 +214,7 @@ class AerionBrainTest {
     @Test
     void knowsWhoMadeItAndWhoAerysIs() {
         assertAnswer("who made you", "Aerys (Agio12)", "Nice_EX");
-        assertAnswer("whats aerys dc", "ex.aerys");
+        assertAnswer("whats aerys dc", "ae.rys");
         assertAnswer("aerys youtube", "Aerys Minecraft", "@AerysMC");
         assertAnswer("who is aerys", "tutorials", "MinePeak", "MineBerry", "chat cop");
         assertAnswer("are there any tutorials", "@AerysMC");
