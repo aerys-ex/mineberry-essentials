@@ -1,6 +1,49 @@
 {
   "versions": [
     {
+      "version": "1.9.0",
+      "title": "Aerion understands you",
+      "sections": {
+        "New": [
+          "Aerion can check your mods and resource packs: say \"check my mods and resource packs for anything not allowed\". She flags hack clients, X-Ray packs, auto clickers, macros and automation like Baritone. Freecam and minimaps are not named in the published rules, so she says to ask staff instead of calling them banned. It only goes by names, so it is a heads-up, not a guarantee.",
+          "A \"Join our Discord\" card on the title screen and the pause menu: a dark card with the Discord logo and \"JOIN OUR DISCORD, CLICK HERE\", in the bottom-left corner and lifted above the version text, so it never overlaps the Minecraft version or a launcher's own Discord card. Turn it off with \"showDiscordButton\": false in the config.",
+          "Aerion alerts look better: they slide in, show a level icon, a timer bar that runs down, glide into place when one goes away, and long text ends with ... instead of being cut.",
+          "Aerion can chain airdrop steps in one sentence: \"fetch airdrop coords, convert them to nether and add to my waypoint\" runs /airdrop, converts the spot (divided by 8) and saves it as a Nether waypoint.",
+          "Aerion now reads the whole sentence instead of reacting to a keyword. Questions, how-tos, polite requests (\"could you...\") and statements are told apart, and \"don't turn off the compass\" no longer turns it off.",
+          "Aerion finds what you mean anywhere in a sentence and forgives typos, plurals and extra words: \"could you possibly hide the compass for me\" works.",
+          "When Aerion is not sure, it asks first: \"the compass is annoying\" gets \"Do you want me to turn off Compass?\". Turning off a safety module always asks when it is only a guess.",
+          "\"How do I turn off the compass?\" now offers to do it for you.",
+          "New questions: \"is the compass on\", \"what's my ping\", \"is my game lagging\", \"which dimension am I in\".",
+          "Text-speak works: \"wat is ur ip\", \"cud u hide my fps\", \"hw far is home\".",
+          "Chained requests: \"hide the compass and where am i\" does the first and answers the second in one reply.",
+          "Follow-ups: after \"turn off the compass\", \"and the clock too\" or \"same for ping\" does the same thing (within two minutes). Answer a \"which one?\" with \"all of them\", \"both\", \"the second one\" or \"the last one\".",
+          "Aerion keeps the thread in a conversation: \"which is cheapest\" after a rank chat, \"ok and anarchy\", \"what does it give\" (it asks which rank if it is not clear), and vague follow-ups like \"how many can i have\" after homes.",
+          "A light fallback finds guide answers for paraphrases (\"earn cash quickly\" finds how to get money), and new answers were added for stealing and claims, the server addresses, setting a home and griefing.",
+          "Aerion is a she now, and has a sense of humour: ask her pronouns, whether she is single, to marry you, or what the punishment for being cute is. She also has jokes for free rank requests, good night, being bored, \"roast me\", dancing, the meaning of life, MinePeak vs MineBerry and more, and she is kind when someone says they are sad.",
+          "Aerion knows the mod: ask \"what version are you\" or \"which version do I have\" and she tells you, and \"is there a new version\", \"am I up to date\" or \"check for updates\" makes her check GitHub and give you the links if a newer one is out.",
+          "Aerion has answers for pet names and affection too: \"babe\", \"darling\", \"honey\", \"can we cuddle\", \"give me a hug\" and compliments like \"you're pretty\" get a joke instead of \"I don't know\". Real questions still win: \"how do I get honey\" is still a guide question.",
+          "Aerion follows the thread in chat: after a punishment, \"is it bannable?\" or \"is it allowed?\" answers about that punishment, and after a rank comparison, \"the second one\" opens that rank. Two questions joined by \"and\" (\"how much is hero and what is the ip\") both get answered.",
+          "Aerion forgives short typos in rank names (\"heor\" is Hero), reads the word \"percent\" (\"whats 20 percent of 50\" gives 10), and answers \"what about Xaero\" or \"and fullbright\" from the mod-rules topic."
+        ],
+        "Fixed": [
+          "\"undo\" is no longer triggered by questions like \"what does undo do\" or \"how do I undo a ban\", and \"put the compass back on\" now turns the compass on instead of undoing your last change.",
+          "\"how do I test an alert\" no longer fires a test alert.",
+          "\"show me the server ip\" and \"show rules\" no longer say Aerion has no module with that name.",
+          "A message that only mentions airdrop (\"what is an airdrop\") no longer runs /airdrop on the server. It only runs when you want the live status.",
+          "\"get rid of the compass\", \"compass off\", \"I don't want the clock anymore\" and long sentences are no longer ignored.",
+          "\"is it ok to use a minimap mod\" now finds the hacking rule instead of \"game mode\".",
+          "\"whats ur name\" gets Aerion's own answer instead of the impersonation rule.",
+          "The \"Copied to clipboard\" popup (and the Party / Clan / Admin chat badges, Safe Logout and Tournament boxes) no longer drift down the screen and flicker, for example when playing with Party Chat on in Lunar Client.",
+          "Statements like \"my mods are fine\" no longer start a mod scan; only a real question (\"are my mods allowed\") or an explicit \"check my mods\" does.",
+          "\"how do i join the discord\" no longer answers with the server IP, and \"how many staff\" lists and counts the staff team instead of the Discord link.",
+          "\"how do i get diamonds fast\" now finds the diamond guide instead of suggesting the money topic."
+        ],
+        "Changed": [
+          "MineBerry Essentials is now licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)."
+        ]
+      }
+    },
+    {
       "version": "1.8.0",
       "title": "Meet Aerion",
       "sections": {
@@ -150,9 +193,6 @@
         "Improved": [
           "The mod description now reads \"An essential Fabric mod for MineBerry and MinePeak\".",
           "The Website button in Mod Menu now opens the new Modrinth page (modrinth.com/mod/mineberryessentials)."
-        ],
-        "Removed": [
-          "WorldEditCUI was removed from the mod."
         ]
       }
     },

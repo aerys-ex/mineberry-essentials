@@ -3,6 +3,7 @@ package com.mineberry.essentials;
 import com.mineberry.essentials.modules.AerionIntents;
 import com.mineberry.essentials.modules.AerionQuery;
 import com.mineberry.essentials.modules.CoordConvert;
+import com.mineberry.essentials.modules.ModCheck;
 import com.mineberry.essentials.modules.AerionIntents.Intent;
 import com.mineberry.essentials.modules.AerionIntents.Item;
 import com.mineberry.essentials.modules.WaypointsModule;
@@ -36,6 +37,8 @@ public final class AerionActions {
     private static Choice choice;        // "which one?" waiting for a number or a name
     private static Supplier<String> undo;   // takes back the last change
     private static String lastId;        // what "turn it back on" means
+    private static boolean lastWant;     // the state it was put in, so "and the clock too" does the same
+    private static long lastAt;
     private static CoordConvert.Result lastConversion;   // what "add that to waypoints" means
     private static Integer lastConversionY;
 
@@ -56,6 +59,11 @@ public final class AerionActions {
         Choice c = choice;
         choice = null;
         if (c != null && now < c.until() && AerionIntents.parse(text).isEmpty()) {
+            if (AerionIntents.choiceIndex(text, c.options().size()) == AerionIntents.ALL) {
+                List<String> done = new ArrayList<>();
+                for (Item each : c.options()) done.add(c.then().apply(each));
+                return Optional.of(String.join("\n", done));
+            }
             Item picked = pick(text, c.options());
             if (picked != null) return Optional.of(c.then().apply(picked));
             choice = c;   // not an answer to this; keep asking until it expires (a real question still goes to the guide)
@@ -63,6 +71,7 @@ public final class AerionActions {
         }
 
         try {
+            if (ModCheck.asks(text)) return Optional.of(checkInstalled());   // "check my mods and resource packs for anything not allowed"
             Optional<CoordConvert.Request> coords = CoordConvert.parse(text);   // before the rest: "show nether coords for ..." is not "show"
             if (coords.isPresent()) return Optional.of(convertCoords(coords.get()));
             Optional<AerionQuery.Query> query = AerionQuery.parse(text);   // "where am I", "how far is home"
@@ -70,10 +79,18 @@ public final class AerionActions {
                 Optional<String> answer = answerQuery(query.get());
                 if (answer.isPresent()) return answer;   // otherwise it is a question for the guide ("where is the shop")
             }
+            if (lastId != null && Clock.ms() - lastAt < 120_000) {   // "and the clock too", "same for ping": what was just done, to this one
+                Optional<String> same = AerionIntents.sameFor(text, items());
+                Optional<Item> named = same.isPresent() ? AerionIntents.findNamed(same.get(), items()) : Optional.empty();
+                if (named.isPresent()) return Optional.of(applyToggle(named.get().id(), lastWant));
+            }
             Optional<String> many = toggleMany(text);   // "turn off compass, fps and ping"
             if (many.isPresent()) return many;
-            Optional<Intent> parsed = AerionIntents.parse(text);
-            if (parsed.isPresent()) return Optional.of(run(parsed.get()));
+            Optional<AerionIntents.Reading> read = AerionIntents.interpret(text, items());
+            if (read.isPresent()) {
+                Optional<String> answer = react(read.get());
+                if (answer.isPresent()) return answer;
+            }
             if (lastConversion != null && CoordConvert.wantsAddLast(text)) return Optional.of(addConversion(lastConversion, lastConversionY));
             return Optional.empty();
         } catch (RuntimeException e) {
@@ -93,7 +110,63 @@ public final class AerionActions {
             case SET_DEFAULT -> setDefault(in.target());
             case UNDO -> undoLast();
             case TEST_ALERT -> testAlert();
+            case KEEP -> keep(in.target());
+            case OFFER -> offer(in);
         };
+    }
+
+    // ---------------------------------------------------------------- how sure Aerion is
+
+    /**
+     * Does what the player asked when Aerion is sure, asks "do you want me to...?" when he is only fairly sure, and does
+     * nothing when it is not for him. A how-to ("how do I turn off the compass?") gets an offer to do it.
+     * Turning a safety module off on a guess is always asked first.
+     */
+    private static Optional<String> react(AerionIntents.Reading r) {
+        Intent in = r.intent();
+        double sure = r.confidence();
+        if (in.kind() == AerionIntents.Kind.OFFER) return Optional.of(offer(in));
+        if (sure >= AerionIntents.SURE) {
+            if (in.kind() == AerionIntents.Kind.TOGGLE && Boolean.FALSE.equals(in.on()) && sure < 0.9 && isSafety(in.target())) return Optional.of(confirm(in));
+            return Optional.of(run(in));
+        }
+        if (sure >= AerionIntents.MAYBE && in.kind() == AerionIntents.Kind.TOGGLE) {
+            if (AerionIntents.findNamed(in.target(), items()).isEmpty()) return Optional.empty();   // not clearly one of ours: the guide gets it
+            return Optional.of(confirm(in));
+        }
+        return Optional.empty();
+    }
+
+    private static boolean isSafety(String target) {
+        return AerionIntents.findNamed(target, items()).map(i -> SAFETY.contains(i.id())).orElse(false);
+    }
+
+    /** "Do you want me to turn off Compass?" and wait for yes or no. */
+    private static String confirm(Intent in) {
+        Optional<Item> item = AerionIntents.findNamed(in.target(), items());
+        if (item.isEmpty()) return run(in);
+        String verb = in.on() == null ? "switch" : in.on() ? "turn on" : "turn off";
+        String name = item.get().name();
+        pending = new Pending(() -> run(in), Clock.ms() + ASK_MS);
+        String extra = Boolean.FALSE.equals(in.on()) && SAFETY.contains(item.get().id()) ? " It's a safety net, so I'm checking." : "";
+        return "Do you want me to " + verb + " " + name + "?" + extra + " Say yes or no.";
+    }
+
+    /** "How do I turn off the compass?": say how, and offer to do it. */
+    private static String offer(Intent in) {
+        Optional<Item> item = AerionIntents.findNamed(in.target(), items());
+        if (item.isEmpty()) return "Tell me what to switch, like \"turn off compass\", and I'll do it.";
+        String verb = in.on() == null ? "toggle" : in.on() ? "turn on" : "turn off";
+        String name = item.get().name();
+        Intent act = new Intent(AerionIntents.Kind.TOGGLE, in.on(), in.target());
+        pending = new Pending(() -> run(act), Clock.ms() + ASK_MS);
+        return "I can do that for you: just say \"" + verb + " " + in.target() + "\" any time. Want me to " + verb + " " + name + " now? Say yes or no.";
+    }
+
+    /** "Don't turn off the compass": nothing changes. */
+    private static String keep(String target) {
+        Optional<Item> item = target == null || target.isBlank() ? Optional.empty() : AerionIntents.findNamed(target, items());
+        return item.isPresent() ? "Okay, I'll leave " + item.get().name() + " as it is." : "Okay, I won't change anything.";
     }
 
     // ---------------------------------------------------------------- modules and HUD elements
@@ -149,7 +222,10 @@ public final class AerionActions {
         }
         List<Item> found = AerionIntents.resolve(target, items());
         if (found.isEmpty()) return "I don't have a module or HUD element called \"" + target + "\". Say \"list modules\" and I'll show you what there is.";
-        if (found.size() == 1) return applyToggle(found.get(0).id(), in.on());
+        if (found.size() == 1) {
+            if (found.get(0).id().equals("waypoints") && Boolean.TRUE.equals(in.on()) && isOn("waypoints")) return listWaypoints();   // "show waypoints" while they are on
+            return applyToggle(found.get(0).id(), in.on());
+        }
         Boolean on = in.on();
         return ask(found, item -> applyToggle(item.id(), on));
     }
@@ -159,6 +235,8 @@ public final class AerionActions {
         boolean want = on == null ? !was : on;
         String name = label(id);
         lastId = id;
+        lastWant = want;
+        lastAt = Clock.ms();
         if (was == want) return name + " is already " + (want ? "on" : "off") + ".";
         setOn(id, want);
         undo = () -> { setOn(id, was); lastId = id; return name + " is " + (was ? "on" : "off") + " again."; };
@@ -305,22 +383,26 @@ public final class AerionActions {
     private static Optional<String> toggleMany(String text) {
         String[] parts = SPLIT.split(text.strip());
         if (parts.length < 2 || parts.length > 6) return Optional.empty();
-        Optional<Intent> first = AerionIntents.parse(parts[0]);
+        Optional<Intent> first = AerionIntents.parse(parts[0], items());
         if (first.isEmpty() || first.get().kind() != AerionIntents.Kind.TOGGLE || first.get().target().isBlank()) return Optional.empty();
 
         List<Intent> todo = new ArrayList<>();
         todo.add(first.get());
         List<String> unknown = new ArrayList<>();
+        List<String> asked = new ArrayList<>();   // questions chained to the request: "hide the compass and where am i"
         for (int i = 1; i < parts.length; i++) {
             String part = parts[i].strip();
             if (part.isEmpty()) continue;
-            Optional<Intent> own = AerionIntents.parse(part);
+            Optional<Intent> own = AerionIntents.parse(part, items());
             if (own.isPresent()) { todo.add(own.get()); continue; }
+            Optional<AerionQuery.Query> question = AerionQuery.parse(part);
+            Optional<String> reply = question.isPresent() ? answerQuery(question.get()) : Optional.empty();
+            if (reply.isPresent()) { asked.add(reply.get()); continue; }
             String name = part.replaceAll("(?i)\\b(please|pls|too|also|as well|for me)\\b", "").strip();
             if (!name.isEmpty() && !AerionIntents.resolve(name, items()).isEmpty()) todo.add(new Intent(AerionIntents.Kind.TOGGLE, first.get().on(), name));
             else unknown.add(part);
         }
-        if (todo.size() < 2) return Optional.empty();
+        if (todo.size() + asked.size() < 2) return Optional.empty();
 
         List<String> out = new ArrayList<>();
         List<Supplier<String>> undos = new ArrayList<>();
@@ -331,6 +413,7 @@ public final class AerionActions {
             if (undo != null) undos.add(undo);
             if (r.startsWith("Which one")) { out.add("Tell me which one, then ask for the rest again."); break; }
         }
+        out.addAll(asked);
         if (!unknown.isEmpty()) out.add("I didn't get \"" + String.join("\", \"", unknown) + "\".");
         List<Supplier<String>> reverse = new ArrayList<>(undos);
         java.util.Collections.reverse(reverse);
@@ -363,6 +446,22 @@ public final class AerionActions {
         switch (q.kind()) {
             case FPS:
                 return Optional.of("You're getting " + mc.getFps() + " FPS.");
+            case PING: {
+                Integer ping = latency(mc);
+                return Optional.of(ping == null ? "I can't read your ping right now, join a server first." : "Your ping is " + ping + " ms.");
+            }
+            case PERFORMANCE:
+                return Optional.of(AerionQuery.performance(mc.getFps(), latency(mc)));
+            case MOD_VERSION:
+                return Optional.of(modVersion());
+            case MOD_UPDATE:
+                return Optional.of(modUpdate());
+            case STATE: {
+                Optional<Item> named = AerionIntents.findNamed(q.target(), items());
+                if (named.isEmpty()) return Optional.empty();   // not one of our modules: the guide may know it ("is pvp on")
+                String id = named.get().id();
+                return Optional.of(label(id) + " is " + (isOn(id) ? "on" : "off") + ".");
+            }
             case WHERE_AM_I:
                 if (!inWorld) return Optional.of("You're not in a world right now.");
                 return Optional.of("You're at " + (int) Math.floor(mc.player.getX()) + ", " + (int) Math.floor(mc.player.getY()) + ", "
@@ -392,6 +491,42 @@ public final class AerionActions {
             default:
                 return Optional.empty();
         }
+    }
+
+    /** "what version are you": the installed version, plus whether it is the latest when the update check already knows. */
+    private static String modVersion() {
+        String text = "I'm part of MineBerry Essentials v" + UpdateChecker.installed() + ".";
+        UpdateChecker.Result r = UpdateChecker.result();
+        if (r == null) return text + " Ask me if there's an update and I'll check.";
+        return text + (r.updateAvailable() ? " A newer one is out: v" + r.latest() + ". Ask me about the update for the links." : " That's the latest version.");
+    }
+
+    /** "is there a new version": answers from the update check, and starts one when there is no answer yet. */
+    private static String modUpdate() {
+        String current = UpdateChecker.installed();
+        UpdateChecker.Result r = UpdateChecker.result();
+        switch (UpdateChecker.state()) {
+            case UPDATE:
+                if (r != null) return "Yes! v" + r.latest() + " is out and you're on v" + r.current() + ". GitHub: " + r.url()
+                        + " Modrinth: " + UpdateChecker.modrinthUrl();
+                break;
+            case UP_TO_DATE:
+                return "You're up to date. v" + current + " is the latest version.";
+            case CHECKING:
+                return "I'm checking right now, ask me again in a few seconds.";
+            default:
+                break;
+        }
+        UpdateChecker.checkNow();   // not checked yet, or the last check failed (offline, rate limited): try again
+        if (UpdateChecker.state() == UpdateChecker.State.IDLE) return "I can't check for updates until you accept the Terms of Use.";
+        return "I'm checking GitHub now (you're on v" + current + "). Ask me again in a few seconds.";
+    }
+
+    /** The player's ping in ms, or null when it is not known (not on a server). Same source as the Ping HUD. */
+    private static Integer latency(Minecraft mc) {
+        if (mc.player == null || mc.getConnection() == null) return null;
+        var info = mc.getConnection().getPlayerInfo(mc.player.getUUID());
+        return info == null ? null : info.getLatency();
     }
 
     private static String distanceAnswer(Minecraft mc, Config.Waypoint wp) {
@@ -437,6 +572,31 @@ public final class AerionActions {
         return out;
     }
 
+    // ---------------------------------------------------------------- mods and resource packs
+
+    /** Looks at the installed mods and the selected resource packs and says what is against the rules (see ModCheck). */
+    private static String checkInstalled() {
+        List<ModCheck.Finding> found = new ArrayList<>();
+        int mods = 0, packs = 0;
+        for (var c : net.fabricmc.loader.api.FabricLoader.getInstance().getAllMods()) {
+            var meta = c.getMetadata();
+            String id = meta.getId();
+            // Libraries and built-ins are not what the player installed. fabricloader, minecraft and java are pseudo-mods
+            // that do not use the "fabric-" prefix, so skip them by name too.
+            if (c.getContainingMod().isPresent() || "builtin".equals(meta.getType()) || id.startsWith("fabric-")
+                    || id.equals("fabricloader") || id.equals("minecraft") || id.equals("java")) continue;
+            mods++;
+            ModCheck.checkMod(id, meta.getName()).ifPresent(found::add);
+        }
+        for (String id : Minecraft.getInstance().getResourcePackRepository().getSelectedIds()) {
+            if (id.equals("vanilla") || id.equals("fabric") || id.startsWith("mod/") || id.startsWith("fabric-")) continue;   // the game's own packs
+            packs++;
+            String name = id.startsWith("file/") ? id.substring(5) : id;
+            ModCheck.checkPack(name).ifPresent(found::add);
+        }
+        return ModCheck.report(mods, packs, found);
+    }
+
     private static String setDefault(String id) {
         String name = id.equals("minepeak") ? "MinePeak" : "MineBerry";
         String was = Config.aerionDefault();
@@ -475,10 +635,9 @@ public final class AerionActions {
     /** "2", "the second one" style numbers, or a name that points at exactly one of the options. */
     private static Item pick(String text, List<Item> options) {
         String t = text.strip().toLowerCase(Locale.ROOT);
-        if (t.matches("\\d{1,2}")) {
-            int n = Integer.parseInt(t);
-            return n >= 1 && n <= options.size() ? options.get(n - 1) : null;
-        }
+        int at = AerionIntents.choiceIndex(t, options.size());
+        if (at >= 0) return options.get(at);
+        if (t.matches("\\d{1,2}")) return null;   // a number that is not in the list
         List<Item> found = AerionIntents.resolve(t, options);
         return found.size() == 1 ? found.get(0) : null;
     }

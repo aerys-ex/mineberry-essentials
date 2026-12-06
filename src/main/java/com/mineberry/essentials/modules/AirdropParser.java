@@ -67,6 +67,20 @@ public final class AirdropParser {
         return asksAboutAirdrop(question) && WAYPOINT_WORDS.matcher(question).find();
     }
 
+    /**
+     * True when a question about the airdrop also wants its coordinates in the Nether: "fetch airdrop coords and convert
+     * them to nether", "airdrop nether coords", "convert the airdrop to nether and add it to my waypoints".
+     * A bare \"are airdrops in the nether?\" is not one: that is a question for the guide.
+     */
+    public static boolean wantsConvert(String question) {
+        if (!asksAboutAirdrop(question)) return false;
+        java.util.List<String> t = AerionIntents.tokens(question.replaceAll("(?i)air\\s?-?drops?", "airdrop"));
+        boolean convert = t.contains("convert") || t.contains("conversion") || t.contains("convertion") || t.contains("converted");
+        boolean nether = t.contains("nether");
+        boolean coords = t.contains("coords") || t.contains("coordinates") || t.contains("cords") || t.contains("location") || t.contains("xyz");
+        return convert || (nether && coords);
+    }
+
     // ---------------------------------------------------------------- lines
 
     /** What the line says, or empty if it is not an airdrop line. Leading decoration (an arrow, a bullet) is skipped. */
@@ -144,6 +158,39 @@ public final class AirdropParser {
     /** True when a question to Aerion is about the airdrop ("airdrop info", "when is the next air drop?"). */
     public static boolean asksAboutAirdrop(String question) {
         return question != null && ASKS.matcher(question).find();
+    }
+
+    private static final java.util.Set<String> LIVE_CUES = java.util.Set.of("when", "next", "now", "current", "currently", "soon", "coords", "coordinates",
+            "cords", "location", "where", "status", "countdown", "timer", "spawn", "spawns", "spawning", "left", "info", "information", "active", "happening",
+            "started", "level", "taken", "ready", "incoming", "up", "out", "time", "long", "minutes", "tell", "show", "give", "check", "is", "there");
+    private static final java.util.Set<String> LEARN_CUES = java.util.Set.of("worth", "loot", "reward", "rewards", "drops", "contain", "contains", "give",
+            "gives", "boss", "hard", "difficulty", "safe", "pvp", "work", "works", "explain", "mean", "means", "why", "helper", "module", "feature",
+            "turn", "disable", "enable", "hide", "show", "remove", "toggle", "setting", "settings", "does", "do", "should", "recommend", "good", "bad", "best");
+
+    /**
+     * Does the player want the airdrop's live status (this runs /airdrop on the server), or is the word just in a question
+     * about airdrops ("what is an airdrop", "are airdrops worth it", "how do I turn off the airdrop helper")? The second
+     * kind goes to the guide and sends nothing to the server.
+     */
+    public static boolean wantsLiveInfo(String question) {
+        if (!asksAboutAirdrop(question)) return false;
+        java.util.List<String> t = AerionIntents.tokens(question.replaceAll("(?i)air\\s?-?drops?", "airdrop"));
+        t.removeIf(w -> w.equals("airdrop") || w.equals("the") || w.equals("a") || w.equals("an") || w.equals("my") || w.equals("please") || w.equals("pls")
+                || w.equals("aerion") || w.equals("hey") || w.equals("yo"));
+        if (t.isEmpty()) return true;                                   // just "airdrop"
+        if (wantsWaypoint(question)) return true;                       // "set a waypoint for the airdrop"
+        if (wantsConvert(question)) return true;                        // "airdrop coords in nether"
+        if (t.get(0).equals("what") && t.size() > 1 && (t.get(1).equals("is") || t.get(1).equals("are") || t.get(1).equals("s"))
+                && t.stream().noneMatch(w -> w.equals("next") || w.equals("current") || w.equals("now") || w.equals("coords") || w.equals("location") || w.equals("status"))) {
+            return false;                                               // "what is an airdrop"
+        }
+        boolean live = t.stream().anyMatch(LIVE_CUES::contains);
+        boolean learn = t.stream().anyMatch(LEARN_CUES::contains);
+        boolean strongLive = t.stream().anyMatch(w -> java.util.Set.of("when", "next", "now", "coords", "coordinates", "cords", "location", "status", "countdown",
+                "timer", "soon", "currently", "current", "incoming", "left", "spawns", "info", "information").contains(w));
+        if (strongLive) return !t.contains("helper") && !t.contains("module") || t.contains("info");
+        if (learn) return false;
+        return live || t.size() <= 2;                                   // "airdrop info", "airdrop?" / unknown wording: err on answering
     }
 
     /** "4m 58s", "28s", "1h 02m". */

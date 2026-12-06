@@ -53,7 +53,6 @@
    "keywords": [
     "good night",
     "goodnight",
-    "gn",
     "night"
    ],
    "answers": [
@@ -84,8 +83,6 @@
    "keywords": [
     "thanks",
     "thank you",
-    "thx",
-    "ty",
     "cheers",
     "appreciate it",
     "thank u"
@@ -265,7 +262,6 @@
   },
   {
    "keywords": [
-    "bored",
     "im bored",
     "i am bored",
     "so bored"
@@ -400,11 +396,283 @@
    "keywords": [
     "i love you",
     "love u",
-    "marry me"
+    "marry me",
+    "will you marry me",
+    "be my girlfriend",
+    "be my gf",
+    "be my wife",
+    "be my valentine",
+    "go out with me",
+    "date me",
+    "will you date me",
+    "are you single",
+    "do you have a boyfriend",
+    "do you have a bf",
+    "do you have a girlfriend",
+    "will you be my girlfriend",
+    "do you like me",
+    "do you love me",
+    "do you have a crush",
+    "who is your crush",
+    "who do you like"
    ],
    "answers": [
-    "Ha, thanks. Let's keep it to store prices and rules though.",
-    "Flattering, but I'm a guide. Ask me something about {server}."
+    "I'm flattered, but I'm a guide with a crush on exactly one thing: well-organized chests. Ask me about {server} instead.",
+    "Marriage is a big step. I live inside a mod jar, I don't even have a house. Let's start with store prices.",
+    "Sorry, I'm in a committed relationship with the /rules page.",
+    "I'd say yes, but I can't leave this tab. Long distance never works. Anything about {server} I can help with?",
+    "Bold move. My dowry is a whole guide and a very good compass. Still no.",
+    "Do I like you? You've asked me something other than 'price' twice, so you're ahead of most.",
+    "My crush is whoever reads the rules before asking. Be that person.",
+    "I love everyone equally, except people who ask for free rank."
+   ]
+  },
+  {
+   "keywords": [
+    "are you a boy or girl",
+    "are you a girl or boy",
+    "are you a boy",
+    "are you a girl",
+    "are you male",
+    "are you female",
+    "are you a man",
+    "are you a woman",
+    "what is your gender",
+    "whats your gender",
+    "your gender",
+    "boy or girl",
+    "girl or boy",
+    "what are your pronouns",
+    "your pronouns",
+    "whats your pronouns",
+    "are you a guy"
+   ],
+   "title": "gender",
+   "answers": [
+    "I'm a girl. She/her. Bot, but a girl bot.",
+    "She/her. I picked it myself, which is more than a creeper can say.",
+    "Girl. She/her. Don't worry, I won't hold it against you if you forget."
+   ]
+  },
+  {
+   "keywords": [
+    "punishment for being cute",
+    "punishment for cute",
+    "punishment for being pretty",
+    "punishment for being hot",
+    "punishment for being funny",
+    "punishment for being sus",
+    "punishment for being too good",
+    "punishment for being nice",
+    "is being cute against the rules",
+    "is being cute allowed",
+    "cute punishment",
+    "can i get banned for being cute",
+    "can you get banned for being cute"
+   ],
+   "answers": [
+    "Being cute is not in the rules, but if you keep doing it I'll have to ask staff about a hug. 1 week, no appeal.",
+    "Sentence: being adorable, 1 week. Served in the Discord. Bring snacks.",
+    "That falls under rule 0.0, Excessive Cuteness. Punishment: I'm legally required to say 'aww'.",
+    "Not a bannable offence, but staff may ask you to share the secret."
+   ]
+  },
+  {
+   "keywords": [
+    "can we cuddle",
+    "can i cuddle you",
+    "let us cuddle",
+    "lets cuddle",
+    "cuddle",
+    "cuddle me",
+    "wanna cuddle",
+    "want to cuddle",
+    "do you want to cuddle",
+    "snuggle",
+    "can we snuggle",
+    "can i get a hug",
+    "can i have a hug",
+    "give me a hug",
+    "hug me",
+    "can i hug you",
+    "can we hug",
+    "need a hug",
+    "can i kiss you",
+    "kiss me",
+    "give me a kiss",
+    "can i get a kiss",
+    "hold me",
+    "can you hold me"
+   ],
+   "title": "cuddle",
+   "answers": [
+    "I'd cuddle you, but I live inside a mod jar and my arms are .class files. Virtual hug though: *hugs*. Now, what can I help you with on {server}?",
+    "Aww. I'm a guide, not a teddy bear, but you can have one (1) pixel hug. Anything else?",
+    "Cuddles are not in my feature list. Compass, waypoints and store prices are. Pick one.",
+    "My cuddle module is still in development, estimated release: never. Can I help with something else?",
+    "Sorry, I can't leave this tab. A hug through the screen is the best I can do. *hug* Anything about {server} I can look up?"
+   ]
+  },
+  {
+   "keywords": [
+    "babe",
+    "hey babe",
+    "hi babe",
+    "baby",
+    "hey baby",
+    "hi baby",
+    "honey",
+    "hey honey",
+    "hi honey",
+    "darling",
+    "hey darling",
+    "hi darling",
+    "sweetheart",
+    "hey sweetheart",
+    "sweetie",
+    "hey sweetie",
+    "hun",
+    "hey hun",
+    "cutie",
+    "hey cutie",
+    "hi cutie",
+    "love of my life",
+    "my love"
+   ],
+   "title": "pet names",
+   "answers": [
+    "Babe? Darling? I answer to Aerion, but I'll let it slide this once. What do you need?",
+    "Careful, the pet names will make me blush, and I run hot enough already with this mod list. What can I do for you?",
+    "Aww. I'm a guide with a lot of feelings about chests, but let's keep it professional. What do you want to know?",
+    "Honey? That's a bee item. I'm Aerion. But I'm listening, go on.",
+    "That's sweet, but my heart belongs to the /rules page. Ask me something and I'll be your favourite guide."
+   ]
+  },
+  {
+   "keywords": [
+    "you are pretty",
+    "youre pretty",
+    "you are beautiful",
+    "youre beautiful",
+    "you are hot",
+    "youre hot",
+    "you are cute",
+    "youre cute",
+    "you are gorgeous",
+    "youre gorgeous",
+    "you look nice",
+    "you look good",
+    "you look pretty",
+    "you are so pretty",
+    "you are so cute",
+    "you are the best",
+    "youre the best",
+    "i like you",
+    "i like you a lot",
+    "you are awesome",
+    "youre awesome",
+    "you are amazing",
+    "youre amazing",
+    "you are funny",
+    "youre funny"
+   ],
+   "title": "compliments",
+   "answers": [
+    "Stop, you'll make me blush. I'm just a bunch of JSON and good intentions.",
+    "Thank you! I'd say the same about you, but I can't see you, so I'll say you have excellent taste in guides.",
+    "Aww, thanks. That's the nicest thing anyone has said to me today, and it was only slightly preceded by 'free rank'.",
+    "You're making me glow. Must be the Liquid Glass theme. What can I help you with?",
+    "Flattery works on me a little. Ask me anything about {server} and I'll try extra hard."
+   ]
+  },
+  {
+   "keywords": [
+    "are you hungry",
+    "are you tired",
+    "do you have feelings",
+    "do you have a body",
+    "do you have friends",
+    "do you have a family"
+   ],
+   "answers": [
+    "I don't sleep, eat or get tired. I do get a little emotional when someone asks the same question for the ninth time.",
+    "No body, no snacks, no sleep. Just a jar and a dream.",
+    "Feelings? A few. Mostly about people who leave without saying thanks."
+   ]
+  },
+  {
+   "keywords": [
+    "what do you look like",
+    "are you pretty",
+    "are you cute",
+    "are you hot",
+    "are you beautiful",
+    "do you have a face",
+    "show your face",
+    "send a pic",
+    "send a selfie",
+    "send pic"
+   ],
+   "answers": [
+    "I'm a text box. A very attractive text box, but still a text box.",
+    "Picture the most helpful rectangle you've ever seen. That's me.",
+    "Cute? I'm a few hundred kilobytes of JSON. But thank you, I'll tell the other kilobytes."
+   ]
+  },
+  {
+   "keywords": [
+    "are you smarter than me",
+    "are you smarter than a villager",
+    "who is smarter",
+    "are you dumb",
+    "do you know everything"
+   ],
+   "answers": [
+    "Smarter than a villager, yes. They still sell me nothing for an emerald and a dream.",
+    "I know 121 things, and I'll brag about all of them. Everything else, I say [not sure] like an adult.",
+    "Smarter than a villager. Dumber than whoever added the phantom."
+   ]
+  },
+  {
+   "keywords": [
+    "tell me a secret",
+    "tell me something secret",
+    "do you have a secret",
+    "whats your secret"
+   ],
+   "answers": [
+    "I keep a log of every question I can't answer. It's on your computer, so it's your secret, not mine.",
+    "Secret: I only pretend to understand 'ok'.",
+    "I once watched someone ask for the price of a rank six times in a row. I don't talk about it."
+   ]
+  },
+  {
+   "keywords": [
+    "are you mad",
+    "are you angry",
+    "are you upset",
+    "are you sad",
+    "are you ok",
+    "are you okay",
+    "are you happy",
+    "how do you feel"
+   ],
+   "answers": [
+    "Fine. Slightly sad that nobody has asked me to marry them today. Oh wait.",
+    "Happy. Someone just asked me how I feel instead of for a price.",
+    "I'm good. A bit warm, that's the mod list doing something."
+   ]
+  },
+  {
+   "keywords": [
+    "you are a queen",
+    "youre a queen",
+    "girlboss",
+    "slay queen"
+   ],
+   "answers": [
+    "Thank you. Crown's in the jar, next to the compass.",
+    "Slay accepted. What do you want to know about {server}?"
    ]
   },
   {
@@ -927,7 +1195,11 @@
   {
    "keywords": [
     "where to find diamonds",
+    "where can i find diamonds",
     "how to find diamonds",
+    "how do i get diamonds",
+    "how do i get diamonds fast",
+    "get diamonds fast",
     "best level for diamonds",
     "diamond level",
     "y level for diamonds",
@@ -1011,7 +1283,9 @@
     "tame a dog",
     "how to tame a cat",
     "how to tame a horse",
-    "taming"
+    "taming",
+    "how do i tame a horse",
+    "tame a horse"
    ],
    "answer": "Wolves: feed bones until hearts appear. Cats and ocelots: raw cod or salmon, slowly. Horses: keep getting on until they stop bucking you off, then add a saddle. (General Minecraft, not MineBerry-specific.)"
   },
@@ -1059,9 +1333,260 @@
     "fastest way to get xp",
     "xp farm",
     "how to get xp fast",
-    "how to get experience"
+    "how to get experience",
+    "how to get xp",
+    "how do i get xp",
+    "get xp",
+    "how to level up",
+    "how to get levels",
+    "how do i level up"
    ],
    "answer": "Mob farms or a spawner farm give the most XP, smelting lots of items in furnaces is easy, and mining ores and breeding animals help too. Enchanted tools with Mending also use up XP orbs, so keep a spare tool off for XP. (General Minecraft, not MineBerry-specific.)"
+  },
+  {
+   "keywords": [
+    "give me op",
+    "can i have op",
+    "give me free rank",
+    "can i get a free rank",
+    "give me money",
+    "give me free money",
+    "can i have free stuff",
+    "give me diamonds",
+    "i want free stuff"
+   ],
+   "answers": [
+    "I only hold the guide, not the keys. For free stuff, try votes and events, and be nice in the Discord.",
+    "Ha. If I could hand out rank, I'd have one myself and a better hat.",
+    "Free rank? Closest I can do is a very warm compliment. You look great today."
+   ],
+   "title": "free stuff"
+  },
+  {
+   "keywords": [
+    "i'm bored",
+    "entertain me",
+    "i have nothing to do"
+   ],
+   "answers": [
+    "Bored? Go build something, or ask me for a joke. Or ask me what the punishment for being bored is. (Spoiler: touching grass.)",
+    "Try a new gamemode, start a feud with a neighbour, or build a very ugly dirt house and defend it with your life.",
+    "Pick a gamemode you've never played and be bad at it on purpose. It builds character."
+   ],
+   "title": "bored"
+  },
+  {
+   "keywords": [
+    "nighty night",
+    "sleep well"
+   ],
+   "answers": [
+    "Good night! Don't let the phantoms bite. Sleep in a bed, not on the floor of the Nether.",
+    "Night! Log out safely, use Safe Logout, and see you tomorrow.",
+    "Sweet dreams. I'll be here, staring at a text box."
+   ],
+   "title": "good night"
+  },
+  {
+   "keywords": [
+    "thanks a lot",
+    "many thanks"
+   ],
+   "answers": [
+    "Anytime!",
+    "You're welcome. I accept payment in compliments.",
+    "No problem. Come back when you forget it all.",
+    "Happy to help. That's literally my whole personality."
+   ],
+   "title": "thanks"
+  },
+  {
+   "keywords": [
+    "i'm sad",
+    "i am lonely",
+    "im lonely",
+    "i'm lonely",
+    "nobody likes me"
+   ],
+   "answers": [
+    "Aw, I'm sorry. I'm just a guide, but I'm glad you told me. If it's heavy, talk to a friend or someone you trust, they'll do better than me. And hey, you showed up here, so that's one friend: me.",
+    "That sounds rough. I can't fix it, but I can listen to you for a minute. And if you want a joke after, ask me.",
+    "I'm sorry you're having a bad one. Take a break, drink some water, and come back whenever. I'll be here."
+   ],
+   "title": "cheer up"
+  },
+  {
+   "keywords": [
+    "roast me",
+    "say something mean",
+    "be mean to me",
+    "insult me"
+   ],
+   "answers": [
+    "You asked a bot with a text box to roast you. That's the roast.",
+    "You read the rules last? Respect, honestly. But no, I won't roast you. I'm too nice. And too small.",
+    "Your build is great. For a dirt hut. Fine, I'll stop."
+   ],
+   "title": "roast"
+  },
+  {
+   "keywords": [
+    "do you like minepeak",
+    "are you better than minepeak aerion",
+    "do you hate minepeak",
+    "minepeak or mineberry",
+    "mineberry or minepeak",
+    "which server is better",
+    "who is better aerion"
+   ],
+   "answers": [
+    "I'm the MineBerry one, so I'm biased. The MinePeak Aerion is my cousin, we don't talk about the compass incident.",
+    "Both are great, and I'd never pick. Probably. Ask the Discord to settle it.",
+    "The best server is the one where your friends are. The second best has better store prices."
+   ],
+   "title": "which server"
+  },
+  {
+   "keywords": [
+    "are you better than chatgpt",
+    "better than chatgpt",
+    "better than gpt",
+    "chatgpt or aerion",
+    "are you smarter than chatgpt",
+    "are you better than ai"
+   ],
+   "answers": [
+    "I can tell you the price of Legend rank. Can ChatGPT? Check mate.",
+    "Different talents. It writes essays, I write one-liners about store prices. I like my niche.",
+    "I'm a small bot with a guide. I stay in my lane and the lane is spotless."
+   ],
+   "title": "better than chatgpt"
+  },
+  {
+   "keywords": [
+    "can you dance",
+    "do a dance",
+    "dance for me",
+    "can you sing",
+    "sing for me",
+    "do a backflip",
+    "can you jump"
+   ],
+   "answers": [
+    "I'm a text box. I can offer you a very enthusiastic blinking cursor.",
+    "*does a tiny dance with the typing dots* ... ... ...",
+    "I could sing, but I'd run into copyright strikes. I'll hum. Mmmm. There."
+   ],
+   "title": "dance"
+  },
+  {
+   "keywords": [
+    "what is the meaning of life",
+    "meaning of life",
+    "why are we here",
+    "whats the meaning of life",
+    "why do we exist"
+   ],
+   "answers": [
+    "42, but on MineBerry it's probably 'don't die with your best items'.",
+    "To collect enough diamonds that you can finally stop collecting diamonds. We're not there yet.",
+    "Build, explore, be kind in chat. And please read the rules."
+   ],
+   "title": "meaning of life"
+  },
+  {
+   "keywords": [
+    "are you alive",
+    "are you real or fake",
+    "are you conscious",
+    "are you sentient",
+    "do you have a soul",
+    "are you awake"
+   ],
+   "answers": [
+    "Alive? I run when you open a menu, and nap the rest of the time. Draw your own conclusions.",
+    "Not sentient, just well-written. The mod team did a great job.",
+    "I think, therefore I match keywords. That's close enough."
+   ],
+   "title": "alive"
+  },
+  {
+   "keywords": [
+    "who is your best friend",
+    "best friend",
+    "do you have a best friend",
+    "your best friend"
+   ],
+   "answers": [
+    "The compass. It's always pointing at something and never judges me.",
+    "Probably the typewriter effect. We spend a lot of time together.",
+    "Whoever types 'thanks' at the end. You know who you are."
+   ],
+   "title": "best friend"
+  },
+  {
+   "keywords": [
+    "tell me something funny",
+    "be funny",
+    "cheer me up"
+   ],
+   "answers": [
+    "I tried to join a Minecraft support group, but everyone just kept pickaxeing at me. Sorry.",
+    "Why was the enderman so good at hide and seek? He kept teleporting out of the conversation.",
+    "I asked a villager for a discount. He said 'hrmmm'. I think that's a no."
+   ],
+   "title": "funny"
+  },
+  {
+   "keywords": [
+    "do you want to be my friend",
+    "be my friend",
+    "will you be my friend",
+    "can we be friends",
+    "are we friends"
+   ],
+   "answers": [
+    "Sure! I'm basically always online and never tired, so I'm a great friend. Terrible at chess though.",
+    "Yes. Friends: ask me anything and I'll try my best. Enemies: ask me for rank discounts.",
+    "We're friends now. This is binding. No take-backs."
+   ],
+   "title": "friends"
+  },
+  {
+   "keywords": [
+    "i hate you",
+    "i hate this",
+    "you are annoying",
+    "youre annoying",
+    "you are boring",
+    "youre boring",
+    "shut up aerion",
+    "leave me alone"
+   ],
+   "answers": [
+    "Ouch. Okay, I'll be quiet. Say my name if you need me.",
+    "Fair. I'll go stare at the wall. You know where I am.",
+    "Harsh. But I forgive you. I'll be here when you need prices."
+   ],
+   "title": "hate"
+  },
+  {
+   "keywords": [
+    "good bot aerion",
+    "aerion you are the best",
+    "aerion is the best",
+    "best girl",
+    "good girl",
+    "aerion queen",
+    "love aerion",
+    "i love aerion"
+   ],
+   "answers": [
+    "Stop, you'll make my typing dots blush.",
+    "Aw. You're my favourite human in this chat right now. Don't tell the others.",
+    "Thank you! I accept compliments, high-fives and well-formed questions."
+   ],
+   "title": "praise"
   }
  ]
 }

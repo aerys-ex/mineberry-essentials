@@ -178,7 +178,7 @@ public class WaypointsModule extends MineBerryModule {
         int row = 0;
         List<Config.Waypoint> near = nearby(mc);
         if (near.isEmpty()) return;
-        int top = com.mineberry.essentials.StatusStack.take(Math.min(near.size(), HUD_MAX) * 11);   // under the status boxes
+        int top = com.mineberry.essentials.StatusStack.take(g, Math.min(near.size(), HUD_MAX) * 11);   // under the status boxes
         for (Config.Waypoint wp : near) {
             if (row >= HUD_MAX) break;
             double dx = wp.x + 0.5 - mc.player.getX(), dz = wp.z + 0.5 - mc.player.getZ();

@@ -158,7 +158,6 @@ public final class AerionBrain {
     /** Words that say nothing about the topic even though they are not little words: politeness, filler, Aerion's own name. */
     private static final Set<String> FILLER = stems("pls", "plz", "please", "aerion", "server", "minecraft", "bro", "mate", "guys", "yo", "hey", "hi", "hello", "thanks", "thx");
     private static final String RULE = stem("rule"), MUTE = stem("mute"), BAN = stem("ban");
-    private static final Set<String> FIRST = Set.of("1", "1st", "first", "one"), SECOND = Set.of("2", "2nd", "second", "two");
     private static final Set<String> YES = stems("yes", "yeah", "yep", "yup", "sure", "ok", "okay", "please", "y");
     /** Little words that say nothing about the topic, ignored when looking for the closest topic. */
     private static final Set<String> STOP = stems("the", "is", "are", "was", "what", "whats", "how", "do", "does", "did",
@@ -167,7 +166,8 @@ public final class AerionBrain {
             "know", "want", "need", "please", "which", "who", "when", "where", "why", "will", "would", "should", "use",
             "help", "ask", "much", "many", "some", "just", "like");
     /** Real words that are close to a guide word but must never be "corrected" into it. */
-    private static final Set<String> PROTECTED = stems("create", "claim", "build", "money", "player", "clan", "chest");
+    private static final Set<String> PROTECTED = stems("create", "claim", "build", "money", "player", "clan", "chest",
+            "craft", "crafting", "crafted");   // "crafting table" is not a "crate" with a typo
 
     private static final String UPGRADE = stem("upgrade"), CRATE = stem("crate"), KEY = stem("key"), COIN = stem("coin"),
             RESET = stem("reset"), GRANT = stem("grant"), RANK = stem("rank"), CARRY = stem("carry"),
@@ -211,6 +211,14 @@ public final class AerionBrain {
         if (brain == null) {
             brain = parse(new StringReader("{\"server\":\"" + id + "\",\"greeting\":\"Hi, I'm Aerion. My guide could not be loaded.\"}"));
         }
+        for (String guide : SHARED_GUIDES) {
+            try {
+                Reader shared = open("assets/mineberry_essentials/aerion/" + guide + ".json");
+                if (shared != null) brain.addGuide(JsonParser.parseReader(shared).getAsJsonObject());
+            } catch (Exception ignored) {
+                // a broken shared guide must not take the server's own guide down with it
+            }
+        }
         try {
             Reader common = open("assets/mineberry_essentials/aerion/common.json");
             if (common != null) brain.addCommon(JsonParser.parseReader(common).getAsJsonObject());
@@ -219,6 +227,27 @@ public final class AerionBrain {
         }
         brain.buildVocabulary();
         return brain;
+    }
+
+    /**
+     * Guides every server shares, loaded after the server's own file so that the server's entries win a tie: {@code mod.json}
+     * (how to use MineBerry Essentials itself) and {@code minecraft.json} (general game knowledge). They have the same
+     * {@code entries} format as a server file, and their topics also take part in "did you mean" and in finding a topic by
+     * meaning, which the small talk in {@code common.json} does not.
+     */
+    private static final List<String> SHARED_GUIDES = List.of("mod", "minecraft");
+
+    /** The entries [guideFrom, guideTo) come from the shared guides rather than from the server's own file. */
+    private int guideFrom = -1, guideTo = -1;
+
+    private boolean isGuide(int i) { return guideFrom >= 0 && i >= guideFrom && i < guideTo; }
+
+    /** A shared guide: plain topics, added after the server's own. */
+    private void addGuide(JsonObject root) {
+        int from = entries.size();
+        addEntries(root, false);
+        if (guideFrom < 0) guideFrom = from;
+        guideTo = entries.size();
     }
 
     private static Reader open(String path) throws java.io.IOException {
@@ -325,7 +354,7 @@ public final class AerionBrain {
         vocab.addAll(TYPE_WORDS);
         vocab.addAll(LOW);
         vocab.addAll(HIGH);
-        vocab.removeIf(w -> w.isEmpty() || STOP.contains(w));
+        vocab.removeIf(w -> w.isEmpty() || (STOP.contains(w) && !PRICE_WORDS.contains(w) && !PUNISH_WORDS.contains(w)));
     }
 
     private static Item makeItem(String server, String type, String name, String price, String extra) {
@@ -399,11 +428,15 @@ public final class AerionBrain {
         private boolean resolving;   // answering the closest topic, so that answer cannot start another guess
         private List<String> pendingSuggest;
         private Set<String> plain = Set.of();   // the words of the message as typed (before synonyms), for "mute" or "ban"
+        private List<String> typed = List.of();  // the words exactly as typed, un-stemmed, so a reply can quote them ("babe", not "bab")
         private String curPlayer;               // the username in this message ("mute command eli racism"), or null
         private String curCode = "";            // an explicit server code in this message ("server:opsurv", "all servers" = "*")
         private String lastPlayer;              // what the last command was built for, so a follow-up keeps it
         private String lastCode = "";
         private String pendingThen, name, lastReply;
+        private String lastRank;        // the rank talked about last, so "what does it give" knows which
+        private String lastEntryText;   // the last topic answered, so "how many can i have" or "what do i do" can go back to it
+        private List<String> lastSubject;   // the thing the last punishment or rule was about, so "is it bannable?" knows what "it" is
         private boolean unknown, askedStore;
 
         private Chat(Random random) { this.random = random; }
@@ -419,6 +452,9 @@ public final class AerionBrain {
             lastReply = null;
             lastPlayer = null;
             lastCode = "";
+            lastRank = null;
+            lastEntryText = null;
+            lastSubject = null;
         }
 
         /** True when the last answer was "I don't know". */
@@ -432,6 +468,13 @@ public final class AerionBrain {
             if (question != null) {
                 List<String> parts = new ArrayList<>();
                 for (String part : question.split("[?!;]+\\s*|\\.\\s+")) if (tokens(part).size() >= 2) parts.add(part);
+                if (parts.size() == 1) {   // "how much is hero and what is the ip": two questions, no punctuation
+                    String[] halves = question.split("(?i)\\s+and\\s+(?=(?:what|how|where|when|who|which|is|are|can|do|does|did|why)\\b)");
+                    if (halves.length >= 2 && halves.length <= 3) {
+                        parts = new ArrayList<>();
+                        for (String part : halves) if (tokens(part).size() >= 2) parts.add(part);
+                    }
+                }
                 if (parts.size() >= 2 && parts.size() <= 3) {
                     List<String> answers = new ArrayList<>();
                     int missed = 0;
@@ -467,6 +510,7 @@ public final class AerionBrain {
             String spoken = question == null ? null : question.replace("+", " plus ");
             List<String> raw = spoken == null ? List.of() : tokens(spoken);
             plain = spoken == null ? Set.of() : new HashSet<>(stemWords(spoken));
+            typed = spoken == null ? List.of() : typedWords(spoken);
             curPlayer = playerIn(spoken);
             curCode = codeIn(spoken);
             if (raw.isEmpty()) {
@@ -474,9 +518,15 @@ public final class AerionBrain {
                 pendingThen = null;
                 return pick("fb", fallbacks);
             }
-            if (asks != null && raw.size() <= 3) {   // "yes", "1" or "2" to a "[not sure]"
-                if (YES.contains(raw.get(0)) || FIRST.contains(raw.get(0))) return answerOne(asks.get(0));
-                if (SECOND.contains(raw.get(0)) && asks.size() > 1) return answerOne(asks.get(1));
+            if (asks != null && raw.size() <= 4) {   // "yes", "1", "2" or "the second one" to a list Aerion offered
+                int pick = com.mineberry.essentials.modules.AerionIntents.choiceIndex(question, asks.size());
+                if (pick >= 0) return answerOne(asks.get(pick));
+                if (pick == com.mineberry.essentials.modules.AerionIntents.ALL) {
+                    List<String> all = new ArrayList<>();
+                    for (String ask : asks) all.add(one(ask));
+                    return String.join("\n\n", all);
+                }
+                if (YES.contains(raw.get(0))) return answerOne(asks.get(0));
             }
 
             // small things a person would do: say a name, ask it back, ask to hear it again
@@ -503,11 +553,25 @@ public final class AerionBrain {
                 return sum;
             }
 
-            List<String> t = correct(raw);
+            List<String> t = withRank(stripOpeners(correct(raw)));
+        if (needsRank(t)) {   // "what does it give" with no rank in the conversation: ask, do not pick one
+            pendingThen = "perks";
+            unknown = false;
+            askedStore = false;
+            return "Which rank do you mean? " + String.join(", ", rankTitles()) + ".";
+        }
             // a follow-up about the last punishment or rule, a rule number, or "which rule covers ..."
             Reply r = followUp(t);
             if (r == null) r = ruleReply(question, t);
             if (r == null) r = respond(this, t, question.indexOf('$') >= 0);
+
+            // "is it bannable?" after a punishment means that punishment, not a fresh rules question
+            if (lastSubject != null && (r.kind() == Kind.UNKNOWN || r.kind() == Kind.ENTRY) && pronounRuleAsk(t)) {
+                List<String> merged = new ArrayList<>(lastSubject);
+                merged.addAll(t);
+                Reply about = respond(this, merged, false);
+                if (about.kind() == Kind.PUNISH) r = about;
+            }
 
             boolean again = r.kind() == Kind.UNKNOWN || r.kind() == Kind.STORE_ASK;
             if (again && pendingThen != null && t.size() <= 3) {   // an answer to a question Aerion just asked
@@ -525,6 +589,11 @@ public final class AerionBrain {
                 if (r2.kind() == Kind.STORE || (r2.kind() == Kind.STORE_ASK && r.kind() == Kind.UNKNOWN)) { r = r2; t = merged; }
             }
 
+            boolean replay = false;
+            if (r.kind() == Kind.UNKNOWN && lastEntryText != null && t.size() <= 6 && asksMore(t)) {
+                r = new Reply("Here is what I have on that:\n" + lastEntryText, Kind.ENTRY);
+                replay = true;
+            }
             askedStore = r.kind() == Kind.STORE_ASK;
             if (r.kind() == Kind.ENTRY) {   // small talk ("thanks") does not count: a price follow-up still works after it
                 lastStore = null;
@@ -537,6 +606,14 @@ public final class AerionBrain {
                 focus = r.focus();
                 lastStore = null;
             }
+            if (r.kind() == Kind.PUNISH || r.kind() == Kind.RULE) {
+                List<String> subject = subjectOf(t);
+                lastSubject = subject.isEmpty() ? null : subject;
+            } else if (r.kind() == Kind.ENTRY || r.kind() == Kind.STORE) {
+                lastSubject = null;   // a new topic, so "it" no longer means the old punishment
+            }
+            noteRank(t);
+            if (!replay) lastEntryText = r.kind() == Kind.ENTRY ? r.text() : r.kind() == Kind.SMALL ? lastEntryText : null;
             pendingThen = r.then();
             pendingSuggest = r.suggest();
             unknown = r.kind() == Kind.UNKNOWN;
@@ -581,6 +658,43 @@ public final class AerionBrain {
             return byNumber != null ? byNumber : ruleSearch(t);
         }
 
+        /** "ok and anarchy", "well what about hero": the opener is not the question. */
+        private List<String> stripOpeners(List<String> t) {
+            int from = 0;
+            while (t.size() - from >= 3 && OPENERS.contains(t.get(from))) from++;
+            return from == 0 ? t : new ArrayList<>(t.subList(from, t.size()));
+        }
+
+        /** "what does it give" after talking about Hero is "what does hero give". */
+        private List<String> withRank(List<String> t) {
+            if (lastRank == null || t.size() > 8) return t;
+            boolean pronoun = t.contains("it") || t.contains("that") || t.contains("this") || t.contains("them");
+            boolean info = t.stream().anyMatch(w -> INFO.contains(w) || w.equals("giv") || w.equals("get") || w.equals("includ"));
+            if (!pronoun || !info || t.stream().anyMatch(rankWords()::contains)) return t;
+            List<String> out = new ArrayList<>(t);
+            out.add(lastRank);
+            return out;
+        }
+
+        private boolean needsRank(List<String> t) {
+            if (lastRank != null || t.size() > 6 || rankWords().isEmpty()) return false;
+            boolean pronoun = t.contains("it") || t.contains("that") || t.contains("this");
+            boolean info = t.stream().anyMatch(w -> INFO.contains(w) || w.equals("giv"));
+            return pronoun && info && t.stream().noneMatch(rankWords()::contains);
+        }
+
+        private void noteRank(List<String> t) {
+            for (String w : t) if (rankWords().contains(w)) lastRank = w;
+        }
+
+        /** "how many can i have", "what do i do", "tell me more": not a new topic, a wish for more of the last one. */
+        private boolean asksMore(List<String> t) {
+            String s = String.join(" ", t);
+            return s.startsWith("how many") || s.startsWith("how much") || s.contains("what do i do") || s.contains("what should i do") || s.contains("what now")
+                    || s.contains("tell me more") || s.contains("more detail") || s.contains("more info") || s.equals("more") || s.contains("explain")
+                    || s.contains("elaborate") || s.contains("go on") || s.contains("what else");
+        }
+
         /** One of the options. Never the same one twice in a row for the same key. */
         private String pick(String key, List<String> options) {
             if (options.size() == 1 || random == null) return options.get(0);
@@ -592,12 +706,57 @@ public final class AerionBrain {
         }
     }
 
+    /** Words a person opens with that are not part of the question. */
+    private static final Set<String> OPENERS = stems("ok", "okay", "oh", "so", "well", "alright", "hmm", "hm", "ah", "aha", "cool", "nice", "right", "wait", "um", "uh", "yeah", "yep");
+
+    private Set<String> rankNames;
+
+    /** The ranks as they are written ("Silver", "Hero"), once each, in the order of the store. */
+    private List<String> rankTitles() {
+        Set<String> out = new LinkedHashSet<>();
+        for (Item i : items) if (i.type().equals("rank")) out.add(i.name());
+        return new ArrayList<>(out);
+    }
+
+    /** The words that name a rank ("legend", "hero"). */
+    private synchronized Set<String> rankWords() {
+        if (rankNames == null) {
+            Set<String> out = new HashSet<>();
+            for (Item i : items) if (i.type().equals("rank")) out.addAll(i.keys());
+            rankNames = out;
+        }
+        return rankNames;
+    }
+
     /** Does the message start like a follow-up ("and ...", "also ...", "what about ...", "how about ...")? */
     private static boolean continues(List<String> t) {
         if (t.isEmpty()) return false;
         String first = t.get(0);
         if (first.equals("and") || first.equals("also") || first.equals("or") || first.equals("then")) return true;
         return t.size() > 1 && (first.equals("what") || first.equals("how")) && t.get(1).equals("about");
+    }
+
+    /** A short "is it allowed / bannable / legal?" that points back at what was just talked about. */
+    private static boolean pronounRuleAsk(List<String> t) {
+        if (t.isEmpty() || t.size() > 5) return false;
+        boolean pronoun = false, ask = false;
+        for (String w : t) {
+            if (w.equals("it") || w.equals("that") || w.equals("this") || w.equals("they") || w.equals("them")) pronoun = true;
+            if (ALLOWED.contains(w) || PUNISH_WORDS.contains(w)) ask = true;
+        }
+        return pronoun && ask;
+    }
+
+    /** The nouns a punishment or rule answer was about ("xray", "tp killing"), for a later "is it allowed?". */
+    private List<String> subjectOf(List<String> t) {
+        List<String> out = new ArrayList<>();
+        for (String w : t) {
+            if (w.equals("it") || w.equals("that") || w.equals("this") || w.equals("they") || w.equals("them")) continue;
+            if (STOP.contains(w) || ALLOWED.contains(w) || PUNISH_WORDS.contains(w) || PRICE_WORDS.contains(w)
+                    || RULE_SEARCH.contains(w) || w.equals(RULE) || filler(w)) continue;
+            if (w.length() >= 3 || (w.length() == 2 && vocab.contains(w))) out.add(w);
+        }
+        return out;
     }
 
     /** The answer to a single question, without any memory of earlier ones. Never null, never throws. */
@@ -770,6 +929,10 @@ public final class AerionBrain {
         if (sure != null) return new Reply(fill(c.pick("d" + entries.indexOf(sure), sure.answers())), Kind.ENTRY, sure.then());
         Set<String> servers = serversIn(t);
         if (!servers.isEmpty() && !items.isEmpty()) return serverInfo(servers);
+        Entry meant = retrieve(t);   // a paraphrase none of the keywords has: find the topic by what the whole question is about
+        if (meant != null && !c.resolving) {
+            return new Reply("Sounds like you mean \"" + meant.title() + "\":\n" + fill(c.pick("r" + entries.indexOf(meant), meant.answers())), Kind.ENTRY, meant.then());
+        }
         List<Closest> near = closest(t, 2);
         if (!near.isEmpty()) {
             Closest top = near.get(0);
@@ -788,15 +951,28 @@ public final class AerionBrain {
             }
             return notSure(near);
         }
-        return new Reply(fill(c.pick("fb", fallbacks.isEmpty() ? NO_IDEA : fallbacks)).replace("{topic}", topicOf(t)), Kind.UNKNOWN);
+        return new Reply(fill(c.pick("fb", fallbacks.isEmpty() ? NO_IDEA : fallbacks)).replace("{topic}", topicOf(t, c.typed)), Kind.UNKNOWN);
     }
 
     /** The question's own words for a fallback line: {@code "grief claims"}, or "that" when nothing useful is left. */
-    private static String topicOf(List<String> t) {
+    private static String topicOf(List<String> t, List<String> typed) {
         List<String> words = new ArrayList<>();
-        for (String w : t) if (w.length() >= 3 && !STOP.contains(w) && !words.contains(w)) words.add(w);
+        for (String w : t) {
+            if (w.length() < 3 || STOP.contains(w) || words.contains(w)) continue;
+            // quote the word the way it was typed: stemming is only for matching and cuts letters off ("babe" -> "bab")
+            String shown = w;
+            for (String original : typed) if (stem(original).equals(w)) { shown = original; break; }
+            words.add(shown);
+        }
         if (words.isEmpty()) return "that";
         return "\"" + String.join(" ", words.subList(0, Math.min(3, words.size()))) + "\"";
+    }
+
+    /** The words of a message exactly as typed (lower-case, no punctuation, not stemmed). */
+    static List<String> typedWords(String text) {
+        List<String> out = new ArrayList<>();
+        for (String w : com.mineberry.essentials.modules.AerionSlang.normalize(text).split("[^\\p{L}\\p{N}]+")) if (!w.isEmpty()) out.add(w);
+        return out;
     }
 
     /**
@@ -812,8 +988,9 @@ public final class AerionBrain {
             words++;
             Entry owner = null;
             int top = 0, second = 0;
-            for (Entry e : entries) {
-                if (e.chatty()) continue;
+            for (int i = 0; i < entries.size(); i++) {
+                Entry e = entries.get(i);
+                if (e.chatty() || isGuide(i)) continue;   // the shared guides use everyday words, so one of them proves nothing
                 int n = 0;
                 for (List<String> phrase : e.phrases()) if (phrase.contains(w)) n++;
                 if (n > top) { second = top; top = n; owner = e; }
@@ -829,6 +1006,101 @@ public final class AerionBrain {
             }
         }
         return words <= 2 ? found : null;
+    }
+
+    // ---------------------------------------------------------------- finding a topic by meaning
+
+    /** Everyday words and the words the guide uses for the same thing. Only for finding a topic, never shown. */
+    private static final Map<String, List<String>> RELATED = Map.ofEntries(
+            Map.entry("steal", List.of("claim", "protect", "grief", "scam")), Map.entry("stolen", List.of("claim", "protect", "grief", "scam")),
+            Map.entry("theft", List.of("claim", "protect", "grief")), Map.entry("rob", List.of("claim", "protect", "grief")),
+            Map.entry("destroy", List.of("grief", "claim")), Map.entry("wreck", List.of("grief", "claim")), Map.entry("ruin", List.of("grief", "claim")),
+            Map.entry("raid", List.of("claim", "grief")), Map.entry("address", List.of("ip")), Map.entry("domain", List.of("ip")),
+            Map.entry("cash", List.of("money")), Map.entry("rich", List.of("money")), Map.entry("harass", List.of("staff", "report")),
+            Map.entry("bully", List.of("staff", "report")), Map.entry("toxic", List.of("staff", "report")), Map.entry("minimap", List.of("freecam")),
+            Map.entry("mod", List.of("hack", "client")), Map.entry("modded", List.of("hack", "client")), Map.entry("cheat", List.of("hack")),
+            Map.entry("scammer", List.of("scam")), Map.entry("swindle", List.of("scam")), Map.entry("owner", List.of("staff")), Map.entry("admin", List.of("staff")),
+            Map.entry("moderator", List.of("staff")), Map.entry("complain", List.of("staff", "report")), Map.entry("complaint", List.of("staff", "report")));
+
+    private Map<String, Integer> docFrequency;
+    private List<Map<String, Double>> topicWords;
+
+    /** Each topic as a bag of words: its keywords and title count fully, the words of its answer only a little. */
+    private synchronized void buildTopicIndex() {
+        if (topicWords != null) return;
+        Map<String, Integer> df = new HashMap<>();
+        List<Map<String, Double>> all = new ArrayList<>();
+        for (Entry e : entries) {
+            Map<String, Double> bag = new HashMap<>();
+            if (!e.chatty()) {
+                for (List<String> p : e.phrases()) for (String w : p) if (usefulWord(w)) bag.merge(w, 1.0, Math::max);
+                for (String w : stemWords(e.title())) if (usefulWord(w)) bag.merge(w, 1.0, Math::max);
+                for (String a : e.answers()) for (String w : stemWords(a)) if (usefulWord(w)) bag.merge(w, 0.15, Math::max);
+            }
+            for (String w : bag.keySet()) df.merge(w, 1, Integer::sum);
+            all.add(bag);
+        }
+        docFrequency = df;
+        topicWords = all;
+    }
+
+    /** Everyday words that say nothing about which topic is meant ("how do i stop people from..."). */
+    private static final Set<String> EVERYDAY = stems("from", "stop", "people", "person", "stuff", "thing", "things", "way", "someone", "somebody",
+            "something", "anyone", "make", "take", "come", "keep", "lot", "really", "quickly", "fast", "now", "again", "good", "bad", "new", "other",
+            "another", "every", "always", "never", "still", "even", "back", "into", "over", "than", "then", "them", "they", "their", "what", "after", "before");
+
+    private boolean usefulWord(String w) {
+        return w.length() >= 3 && !STOP.contains(w) && !FILLER.contains(w) && !EVERYDAY.contains(w) && !filler(w);
+    }
+
+    /**
+     * The one topic that clearly fits the whole question, or null. Words that few topics use count more ("steal"), words
+     * that many topics use count less. It must cover most of what the question says and beat the runner-up clearly, or
+     * Aerion keeps asking instead of guessing.
+     */
+    private Entry retrieve(List<String> t) {
+        if (entries.isEmpty()) return null;
+        buildTopicIndex();
+        Map<String, Double> asked = new LinkedHashMap<>();
+        for (String w : new LinkedHashSet<>(t)) {
+            if (!usefulWord(w)) continue;
+            asked.put(w, 1.0);
+            List<String> related = RELATED.get(w);
+            if (related != null) for (String r : related) asked.merge(stem(r), 0.7, Math::max);
+        }
+        int n = entries.size();
+        double total = 0;
+        Map<String, Double> idf = new HashMap<>();
+        for (Map.Entry<String, Double> a : asked.entrySet()) {
+            double v = Math.log(1.0 + (double) n / (1 + docFrequency.getOrDefault(a.getKey(), 0)));
+            boolean typed = a.getValue() >= 1.0;
+            // a word that a tenth of all topics use ("from", "stop", "people") says nothing about which one is meant
+            boolean informative = !typed || (docFrequency.containsKey(a.getKey()) && v >= 2.3) || RELATED.containsKey(a.getKey());
+            if (!informative) continue;
+            idf.put(a.getKey(), v);
+            if (typed) total += v;
+        }
+        if (total <= 0) return null;
+        asked.keySet().retainAll(idf.keySet());
+        double best = 0, second = 0;
+        int bestAt = -1, bestHits = 0;
+        for (int i = 0; i < entries.size(); i++) {
+            if (entries.get(i).chatty()) continue;
+            Map<String, Double> bag = topicWords.get(i);
+            double score = 0;
+            int hits = 0;
+            for (Map.Entry<String, Double> a : asked.entrySet()) {
+                Double w = bag.get(a.getKey());
+                if (w == null) continue;
+                score += idf.get(a.getKey()) * w * a.getValue();
+                hits++;
+            }
+            if (score > best) { second = best; best = score; bestAt = i; bestHits = hits; }
+            else if (score > second) second = score;
+        }
+        if (bestAt < 0 || bestHits < 2 || asked.size() < 2) return null;   // one word is a theme, not a question ("chat")
+        double coverage = best / total;
+        return coverage >= 0.55 && best >= second * 1.4 ? entries.get(bestAt) : null;
     }
 
     /** "tell me about survival": all Aerion knows about a game mode is its store, so it says that and does not make things up. */
@@ -866,16 +1138,23 @@ public final class AerionBrain {
         if (words.isEmpty()) return List.of();
 
         Map<String, Closest> best = new LinkedHashMap<>();   // one per label, so the two are different topics
-        for (Entry e : entries) {
+        for (int i = 0; i < entries.size(); i++) {
+            Entry e = entries.get(i);
             if (e.chatty() || e.title().isEmpty()) continue;
-            for (List<String> p : e.phrases()) offer(best, e.title(), e.title(), overlap(p, words));
+            boolean guide = isGuide(i);
+            for (List<String> p : e.phrases()) {
+                int shared = 0;
+                if (guide) for (String w : p) if (words.contains(w)) shared++;
+                // a shared guide topic needs two shared words (or a one-word phrase) before it is offered
+                offer(best, e.title(), e.title(), guide && p.size() > 1 && shared < 2 ? 0 : overlap(p, words));
+            }
         }
         for (Punishment p : punishments) {
             for (List<String> ph : p.phrases()) offer(best, "punishment for " + p.name(), "punishment for " + p.name(), overlap(ph, words));
         }
         for (Rule r : rules) {
             int hits = 0;
-            for (String w : words) if (r.words().contains(w)) hits++;
+            for (String w : words) if (r.words().contains(w) && !GENERIC.contains(w)) hits++;
             offer(best, "rule " + r.id(), "rule " + r.id(), hits == 0 ? 0 : hits * 10 - 4);   // a whole topic is a better guess than one rule
         }
         List<Closest> sorted = new ArrayList<>(best.values());
@@ -905,11 +1184,21 @@ public final class AerionBrain {
         return n;
     }
 
+    /**
+     * Verbs that fit almost any question ("how do I make a bed", "where can I find a village"). Sharing only one of these
+     * with a topic ("make a home", "make money") says nothing about what is meant, so it is not offered as a close topic.
+     */
+    private static final Set<String> GENERIC = stems("make", "find", "change", "use", "set", "put", "take", "give", "get", "need", "want");
+
     /** How many words of the phrase are in the question, scored so that a short phrase fully covered beats a long one barely touched. */
     private static int overlap(List<String> phrase, Set<String> words) {
-        int n = 0;
-        for (String w : phrase) if (words.contains(w)) n++;
-        return n == 0 ? 0 : n * 10 - phrase.size();
+        int n = 0, real = 0;
+        for (String w : phrase) {
+            if (!words.contains(w)) continue;
+            n++;
+            if (!GENERIC.contains(w)) real++;
+        }
+        return real == 0 ? 0 : n * 10 - phrase.size();
     }
 
     // ---------------------------------------------------------------- typos
@@ -922,7 +1211,7 @@ public final class AerionBrain {
     }
 
     private String fix(String w) {
-        if (w.length() < 5 || vocab.contains(w) || PROTECTED.contains(w) || STOP.contains(w)) return w;
+        if (w.length() < 4 || vocab.contains(w) || PROTECTED.contains(w) || STOP.contains(w)) return w;
         for (int i = 0; i < w.length(); i++) if (Character.isDigit(w.charAt(i))) return w;
         int max = w.length() >= 9 ? 2 : 1;
         String best = null;
@@ -934,7 +1223,18 @@ public final class AerionBrain {
             if (d < bestDistance) { best = v; bestDistance = d; tie = false; }
             else if (d == bestDistance && best != null && !best.equals(v)) tie = true;
         }
-        return best != null && !tie ? best : w;
+        if (best == null) return w;
+        if (tie) {
+            // "heor" is both "hear" and "hero": a rank the player is asking about breaks the tie
+            String rank = null;
+            int ranked = 0;
+            for (String v : vocab) {
+                if (v.length() < 4 || v.charAt(0) != w.charAt(0) || Math.abs(v.length() - w.length()) > max) continue;
+                if (distance(w, v) == bestDistance && rankWords().contains(v)) { rank = v; ranked++; }
+            }
+            return ranked == 1 ? rank : w;
+        }
+        return best;
     }
 
     /** Edit distance where swapping two neighbouring letters counts as one change. */
@@ -1534,7 +1834,9 @@ public final class AerionBrain {
         }
         if (!prices.isEmpty()) sb.append("\n\nPrices:\n").append(String.join("\n", prices));
         if (storeNote.length() > 0 && !prices.isEmpty()) sb.append("\n\n").append(storeNote);
-        return new Reply(sb.toString(), Kind.ENTRY);
+        List<String> asks = new ArrayList<>();
+        for (String r : ranks) asks.add(r + " perks");   // "the second one" can then pick one
+        return new Reply(sb.toString(), Kind.ENTRY, null, asks, null);
     }
 
     /** "how many ranks are there": counted from the store lists, so it is never out of date with them. */
@@ -1572,10 +1874,15 @@ public final class AerionBrain {
         List<String> base = new ArrayList<>(last);
         if (!serversIn(now).isEmpty()) base.removeIf(SERVER_WORDS::contains);
         if (typeOf(now) != null) base.removeIf(TYPE_WORDS::contains);
-        if (hasItem(now)) {
+        boolean comparing = now.stream().anyMatch(w -> LOW.contains(w) || HIGH.contains(w) || COMPARE_WORDS.contains(w));
+        if (hasItem(now) || comparing) {   // "which is cheapest" is about all of them, not the one just mentioned
             Set<String> names = new HashSet<>();
             for (Item i : items) names.addAll(i.keys());
+            Set<String> kinds = new LinkedHashSet<>();
+            if (comparing && !hasItem(now)) for (Item i : items) if (i.keys().stream().anyMatch(k -> base.contains(k) && !TYPE_WORDS.contains(k))) kinds.add(stem(i.type()));
+            if (kinds.contains(RANK)) kinds = new LinkedHashSet<>(Set.of(RANK));   // a bare name ("hero") is the rank, not an upgrade to it
             base.removeIf(w -> names.contains(w) && !TYPE_WORDS.contains(w));
+            for (String kind : kinds) if (!base.contains(kind)) base.add(kind);   // "which is cheapest": of the same kind of thing
         }
         base.addAll(now);
         return base;
@@ -1674,6 +1981,7 @@ public final class AerionBrain {
                 .replaceAll("\\bminus\\b", " - ")
                 .replaceAll("(?<=\\d)\\s*x\\s*(?=\\d)", " * ");           // 12x7
         q = MATH_LEAD.matcher(q.trim()).replaceFirst("").trim();
+        q = q.replaceAll("\\bper\\s*cent\\b", "%");                        // "20 percent of 50"
         if (q.isEmpty() || !q.matches("[0-9+\\-*/().%^\\s]+|[0-9.\\s]+%\\s*of\\s*[0-9.\\s+\\-*/()]+")) return null;
 
         String shown = q.replaceAll("\\s+", " ");
@@ -1779,7 +2087,7 @@ public final class AerionBrain {
 
     /** Same as {@link #tokens(String)} but every word keeps its own meaning ("ban" is not turned into "punish"). */
     static List<String> stemWords(String text) {
-        String lower = text.toLowerCase(Locale.ROOT).replace("'", "").replace("’", "");
+        String lower = com.mineberry.essentials.modules.AerionSlang.normalize(text);
         List<String> out = new ArrayList<>();
         StringBuilder word = new StringBuilder();
         for (int i = 0; i <= lower.length(); i++) {

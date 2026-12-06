@@ -16,13 +16,13 @@ Chat shortcuts, safety tools, tournament mode, evidence reports, waypoints, a gr
 
 <br>
 
-![Version](https://img.shields.io/badge/version-1.8.0-e76f00)
+![Version](https://img.shields.io/badge/version-1.9.0-e76f00)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.2-62b47a)
 ![Loader](https://img.shields.io/badge/Fabric-0.20.1%2B-dbd0b4)
 ![Java](https://img.shields.io/badge/Java-25%2B-e76f00)
-![License](https://img.shields.io/badge/License-MIT-blue)
+![License](https://img.shields.io/badge/License-AGPL--3.0-blue)
 
-<a href="#whats-new-in-180">What's New</a> &nbsp;·&nbsp;
+<a href="#whats-new-in-190">What's New</a> &nbsp;·&nbsp;
 <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
 <a href="#features">Features</a> &nbsp;·&nbsp;
 <a href="#default-keybinds">Keybinds</a> &nbsp;·&nbsp;
@@ -53,68 +53,46 @@ Chat shortcuts, safety tools, tournament mode, evidence reports, waypoints, a gr
 
 ---
 
-## What's New in 1.8.0
+## What's New in 1.9.0
 
-**Meet Aerion.** A new tab in the Control Center with a guide you can chat with, fully offline. Ask about MineBerry store prices, rules and punishments, or tell it to `turn off compass`.
-
-<div align="center">
-<img src="https://raw.githubusercontent.com/aerys-ex/mineberry-essentials/main/screenshots/aerion-mini-chat.png" alt="Aerion mini chat answering Where am I" width="520">
-</div>
+**Aerion understands you.** She now reads the whole sentence instead of reacting to a keyword, so `don't turn off the compass` leaves the compass alone and `could you possibly hide the compass for me` just works.
 
 | | |
 |---|---|
-| **Aerion everywhere**<br>Mini chat on `` ` ``, `!aerion` in normal chat, or the new slice in the radial menu. | **Aerion does things**<br>Toggle modules, manage waypoints, convert coords, show server stats with `/gc`. |
-| **Airdrop Helper**<br>Live countdown and coords in the mini chat, one key to set a waypoint. | **Color Code Chat**<br>Starts every message with your colour code, even without chat colours. |
-| **Freelook and Self Nametag**<br>Hold `Left Alt` to look around without turning. See your own name above your head. | **Liquid Glass theme**<br>Frosted, translucent, rounded. Pick it with **Theme** in the Tools tab. |
+| **Knows what you mean**<br>Questions, how-tos, polite requests and negation are told apart. Typos, plurals and extra words are fine. | **Asks when unsure**<br>`the compass is annoying` gets `Do you want me to turn off Compass?`. Safety modules always ask on a guess. |
+| **Text-speak and chains**<br>`wat is ur ip`, `cud u hide my fps`, `hide the compass and where am i`. | **Follows the conversation**<br>`and the clock too`, `which is cheapest`, `the second one`, `is it bannable?`, `what does it give`. |
 
 <details>
-<summary><b>Read the full 1.8.0 notes</b></summary>
+<summary><b>Read the full 1.9.0 notes</b></summary>
 
-- **Aerion: server stats:** ask `server stats` (or `gc`, `tps`, `check tps`, `is the server lagging`) and Aerion runs `/gc` for you and shows uptime, TPS, memory, entities and chunks. `/gc` needs a rank on the server: without it Aerion tells you that you need a higher rank in-game
-- **Aerion: click to copy:** a command in an Aerion answer (a line that starts with `/`) is copied to your clipboard when you click it, in the mini chat and in the Aerion tab
-- **Aerion: better punishment commands:** give the username and it is in the command (`mute command eli racism` gives `/mute eli 1w racism`). No more `server:` by default, only when you ask (`on survival`, `server:opsurv`, `server:*`)
-- **Scrollable mini chat:** scroll the Aerion mini chat with the mouse wheel to read older messages, and a scrollbar shows where you are
-- **Color Code Chat:** a new module that starts every chat message with your colour code (like `&e&l`), for ranks that can type colour codes but have no chat colours. See [Color Code Chat](#color-code-chat)
-- **Aerion fun facts:** Aerion knows a few funny things about the community, for example that Hardmystery is a Jr. mod and also a mouse. Ask `is hardmystery a mouse` to hear it
-- **Freelook:** hold `Left Alt` and move the mouse to look around your character without turning it, like in Lunar Client. The camera goes to third person while you hold the key and snaps back when you let go. It is only visual: your real rotation never changes
-- **Self Nametag:** see your own name above your head in third person, with the same prefix other players see
-- **Liquid Glass theme:** frosted translucent panels with rounded corners, a bright rim light, a soft wavy highlight, glossy buttons and ice-blue switches, also on the Control Center, the client menu, the HUD boxes and the notices. Pick it with the **Theme** button in the Tools tab. The default look stays dark grey with orange
-- **HUD: Shown / Hidden:** the whole HUD is now hidden only from the **HUD: Shown / Hidden** button in the MineBerry Client settings. The `Y` key (and its key bind) is gone, and so is Aerion's `hide the hud` command
-- **Meet Aerion:** a new **Aerion** tab in the Control Center with an info guide you can chat with. Ask about **MineBerry** store prices, the rules and punishments, or just say hi. It works fully **offline**
-- **Aerion does things:** tell it `turn off compass`, `enable keystrokes`, `remove the airdrop waypoint`, `hide waypoint home` or `undo`. It asks `which one?` when a name is unclear and asks before deleting every waypoint
-- **Default Aerion:** choose which Aerion answers `!aerion` and the mini chat. **MineBerry** on first launch; press **Make default** in the Aerion chat or say `make minepeak my default`
-- **Coordinate converter:** `convert 800 64 -1600 to nether`, `convert 100 200 from nether`, `convert my coords to nether`. Add `and add it to waypoints`, or say `add that to waypoints` afterwards
-- **Aerion knows your game:** `where am I`, `how far is home`, `which way is the airdrop`, `nearest waypoint`, `what's my fps`. Several commands at once work too: `turn off compass, fps and ping`
-- **Aerion Alerts:** a new module. Aerion shows short notices at the top of your screen for important things (an update, arriving at a waypoint)
-- **Airdrop Helper:** when the server announces an airdrop, Aerion tells you in her **mini chat** (the message on the left of your HUD, and in the conversation) with the level, a live countdown and the coords, and asks if you want them as a waypoint. Press `[` for yes, `]` for no, or type `yes` / `no` in the mini chat. Ask Aerion `airdrop info` and it runs `/airdrop` for you and tells you what the server says
-- **Aerion everywhere:** press `` ` `` to open a **mini chat** with Aerion on the left of the HUD (press it again or `Esc` to close, `Enter` sends), type `!aerion <message>` in normal chat and the answer shows up only for you, or hold `V` and pick the new **Aerion** slice in the radial menu. It is the same conversation everywhere
-- **Talks like a person, not like an AI:** short, plain answers, small talk (hello, thanks, a joke, who made it), and it never says the same line twice in a row. It tells you honestly that it is a bot with a written guide, not an AI model
-- **Follows the conversation:** after a price question, `and on anarchy?` or `what about crate keys?` just works. If Aerion asks which game mode or which rules, answer with one word
-- **Typewriter and typing dots:** Aerion shows `...` for a moment, then writes its answer letter by letter with a blinking cursor, in the Aerion tab and in the mini chat
-- **Unanswered questions log:** what Aerion cannot answer is saved to `config/mineberry_essentials_aerion_unanswered.txt` on your own computer (nothing is sent anywhere), so the guide can be improved. Delete the file any time
-- **Knows its makers:** ask `who made you` (Aerys and Nice_EX), `aerys discord`, `aerys youtube` or `tutorials`. Aerys' tutorials for MinePeak and MineBerry are on his YouTube channel, Aerys Minecraft (@AerysMC)
-- **Handles more than one question:** `what is the ip? and how much is Legend on Survival` gets both answers. `call me <name>` is remembered until you close the game, and `repeat` says the last answer again
-- **Cheapest and most expensive:** ask `cheapest rank on survival` or `most expensive crate key on anarchy`
-- **Typo-proof:** `lengend rank` and `punishmnet for xray` still work, and so does `killing at spawn`. When Aerion isn't sure it says `[not sure]` and shows the two closest topics, and `yes`, `1` or `2` picks one
-- **Smarter answers:** `legend vs hero` sets two ranks side by side (perks and prices), `legend + avenger` adds the prices up (and shows the cheaper upgrade), `how many ranks are there` counts from the store lists, `what is 12 * 7` or `15% of 200` is worked out, and `what time is it` reads your computer's clock
-- **Understands what you mean:** a real question is no longer taken for small talk (`is it ok if I use a minimap` is not `ok`), `my friend scammed me` gets help from staff instead of the scammer's punishment, `mineberry ip pls` finds the IP, and `tell me about survival` says honestly what it knows about a game mode (the store). An old price is forgotten once you ask about something else
-- **Straight answers on rules:** `can I use xray?` gets a plain no first. Being scammed, hacked or banned, and ban appeals, point you to staff on the Discord
-- **Staff tools:** ask for a punishment command (`mute command eli racism` gives `/mute eli 1w racism`; leave the name out and you get `<player>`). It only adds `server:` when you ask for one: `... on survival`, `server:opsurv` or `server:*` (all servers), a rule by number (`what is rule 1.5`), or which rule covers something (`which rule covers begging`). `and for repeat offenders?` follows on from any of them. The numbered rules are only the ones written in the guide so far
-- **Copy is more patient:** if another program is using the clipboard, the screenshot copy now tries up to four times over a few seconds before giving up. If it still fails, the box and chat line say the clipboard is **busy**
-- **Quiet startup on Windows:** fixed a harmless `Could not save settings` / `Access is denied` warning that appeared in the game log at every launch. The settings file is now saved after it has been closed
-- **Safe Logout and PvP Command Lock read more server formats:** a PvP notice that starts with a label or an arrow (`[PvP] » You've entered PvP mode!`, `Warning: You have entered PvP mode`) now counts. Lines from players still never do
+- **Join our Discord card:** the title screen and the pause menu get a dark card with the Discord logo and `JOIN OUR DISCORD, CLICK HERE`. It sits in the bottom-left corner, lifted above the Minecraft version text, so it never overlaps it or a launcher's own Discord card (FastClient puts its card in the bottom-right). Turn it off with `"showDiscordButton": false` in the config. It stays hidden until the Terms are accepted
+- **Aerion is a she, and funny:** she answers `are you a boy or girl` (she/her), `will you marry me`, `are you single`, `punishment for being cute`, `are you cute` and a few more with a joke. These are only answers in `common.json`, so you can add your own
+- **Reads the sentence:** Aerion tells questions, how-tos, polite requests (`could you...`) and statements apart, and understands negation (`don't turn off the compass`)
+- **Finds the target anywhere in the sentence:** typos, plurals and extra words are fine, using the real module list
+- **Asks when unsure:** `the compass is annoying` gets `Do you want me to turn off Compass?`. Turning off a safety module on a guess always asks first
+- **How-tos become offers:** `how do I turn off the compass?` now offers to do it for you
+- **New questions:** `is the compass on`, `what's my ping`, `is my game lagging`, `which dimension am I in`
+- **Knows the mod:** `what version are you`, `which version do I have`, `is there a new version`, `am I up to date`, `check for updates`. Aerion reads the installed version and checks GitHub for a newer release, with the GitHub and Modrinth links when there is one
+- **Pet names and cuddles:** `babe`, `darling`, `honey`, `can we cuddle`, `give me a hug` and compliments such as `you're pretty` get a joke from her. Real questions still win (`how do I get honey` goes to the guide). Like the other jokes, these are just answers in `common.json`, so you can add your own
+- **Text-speak:** `wat is ur ip`, `cud u hide my fps`, `hw far is home`, `whats ur name`. Only whole words are changed, and `/u`, `!u` and `u2` are left alone
+- **Chained requests:** `hide the compass and where am i` does the first part and answers the second in one reply
+- **Follow-ups on actions:** after `turn off the compass`, `and the clock too`, `same for ping` or `do the same for the clock` does the same to the new thing (within two minutes). Answer a *which one?* with `all of them`, `both`, `the second one` or `the last one`
+- **Follow-ups in the guide:** `which is cheapest` after a rank chat, `ok and anarchy`, `what does it give` (it asks `Which rank do you mean?` if none was mentioned), and vague follow-ups such as `how many can i have` after homes
+- **Knows what "it" means:** after a punishment, `is it bannable?` or `is it allowed?` answers about that punishment. After a rank comparison, `the second one` or `the last one` opens that rank
+- **Two questions in one:** `how much is hero and what is the ip` answers both, even without punctuation
+- **Forgives short typos:** `heor` is Hero, and `whats 20 percent of 50` gives 10
+- **Better short questions:** `how do i join the discord` gives the Discord link (not the server IP), `how many staff` lists and counts the team, and `what about Xaero` or `and fullbright` answer from the mod-rules topic
+- **Guide paraphrases:** a light fallback finds `earn cash quickly` as how to get money. New keywords and answers for `stop people from stealing my stuff` (claims), `what are the server's addresses so I can join`, `make a home so I can teleport back` and `someone destroyed my house`
 - **Fixes:**
-  - The Aerion mini chat no longer closes while you type if its key is bound to a letter or digit (it then closes with `Esc`)
-  - Answering *which one?* in Aerion after your waypoint list changed no longer removes or hides the wrong waypoint
-  - Asking for `server stats` twice no longer leaves the first question hanging, and other players' chat is not mistaken for the server's `/gc` answer
-  - Screenshot copy on Linux says when `xclip` or `wl-clipboard` is missing, instead of blaming a busy clipboard, and no longer replaces your clipboard with the file path
-  - Self Nametag is hidden with `F1` and when you are invisible or a spectator
-  - Freelook works from the third-person front view too
-  - Waypoints are found in the right dimension even if the game changes how it names dimensions
-  - A bad value in one optional setting no longer makes the whole settings file count as broken (that could reset waypoints and profiles). Invalid gradient colors and HUD positions are repaired when the file loads
-  - PvP Command Lock also lets your Admin and Party chat commands through
-  - The default Send Guard word list no longer contains `niger` (a country). Your own list is not changed
-  - Update check: `beta.2` now counts as newer than `beta.1`
+  - `what does undo do` and `how do I undo a ban` no longer undo your last change, and `put the compass back on` turns the compass on
+  - `how do I test an alert` no longer fires a test alert
+  - `show me the server ip` and `show rules` no longer say Aerion has no module with that name
+  - A message that only mentions `airdrop` (`what is an airdrop`) no longer runs `/airdrop` on the server
+  - `get rid of the compass`, `compass off`, `I don't want the clock anymore` and long sentences are no longer ignored
+  - `is it ok to use a minimap mod` answers the mod-rules topic (minimaps are not named in the published rules)
+  - The `COPIED TO CLIPBOARD` popup and the status boxes on the right (Party / Clan / Admin chat badge, Safe Logout, Tournament Mode) no longer drift down the screen and flicker, for example with Party Chat on in Lunar Client
+  - Statements such as `my mods are fine` no longer start a mod scan; only a real question (`are my mods allowed`) or an explicit `check my mods` does
+- **License:** the mod is now under the GNU Affero General Public License v3.0 (AGPL-3.0), so modified versions shared over a network must also publish their source
 
 </details>
 
@@ -276,6 +254,7 @@ An info guide you can chat with. Open the **Aerion** tab in the Control Center a
 - **Quick math and time:** `what is 12 * 7`, `(3 + 4) * 2`, `15% of 200`, `what time is it`
 - **Follow-ups:** after a punishment or rule, `and for repeat offenders?`, `and the command?` or `and on survival?` carry on from the last answer
 - **Punishment commands and rule numbers:** `mute command for insulting others`, `what is rule 1.5`, `which rule covers begging`
+- **Understands what you mean (1.9.0):** Aerion reads the whole sentence, so `don't turn off the compass` does nothing, `could you possibly hide the compass` works, and `the compass is annoying` gets a question first. Text-speak (`wat is ur ip`), chained requests (`hide the compass and where am i`) and follow-ups (`and the clock too`, `all of them`, `which is cheapest`) work too
 - **Commands (Aerion changes the mod for you):** `turn off compass`, `switch on mini chat`, `toggle keystrokes`, `list modules`. HUD elements and modules both work, and `turn it back on` means the last one. For waypoints: `remove waypoint home`, `remove the nearest waypoint`, `remove waypoint 2`, `hide waypoint base`, `list my waypoints`, `remove all waypoints` (asks yes / no first). `undo` takes the last change back. Questions such as `how do I turn off the compass?` are answered, not acted on
 - **Default Aerion:** the star on a card in the Aerion tab marks the Aerion that answers `!aerion` and the mini chat (MineBerry until you change it). Change it with **Make default** inside a chat, or `make minepeak my default`. It is saved in the config as `aerionDefault`
 - **Coordinates:** `convert 800 64 -1600 to nether` (divides X and Z by 8, rounded down), `convert 100 200 from nether` (times 8), `convert my coords to nether`. Y does not change. `and add it to waypoints`, or `add that to waypoints` afterwards, saves the converted spot as a waypoint in the dimension it was converted to (Y 64 if you gave none)
@@ -283,10 +262,10 @@ An info guide you can chat with. Open the **Aerion** tab in the Control Center a
 - **Several at once:** `turn off compass, fps and ping`, `turn on compass and turn off ping`. One `undo` takes them all back
 - **Unanswered questions:** when Aerion does not know, the question is saved to `config/mineberry_essentials_aerion_unanswered.txt` (server, tab, question) so you can see what to add to the guide. It stays on your computer, each question is written once per session and the file stops at 64 KB. Delete it any time
 - **Aerion Alerts:** the module of the same name shows short notices at the top of the screen (a new update, reaching a waypoint). `test alert` shows one; `turn off alerts` silences them
-- **Airdrop info:** any question with `airdrop` in it (`airdrop info`, `when is the next air drop`) makes Aerion run `/airdrop` for you and answer in plain words, with the location and the time left (see [Airdrop Helper](#airdrop-helper)). This one needs the game to be running on the server, and the **Airdrop Helper** module switched on
+- **Airdrop info:** when you ask for the live status (`airdrop info`, `when is the next air drop`), Aerion runs `/airdrop` for you and answer in plain words, with the location and the time left (see [Airdrop Helper](#airdrop-helper)). This one needs the game to be running on the server, and the **Airdrop Helper** module switched on
 - Type a question and press **Enter**, or tap a quick-question button. The chat (and what Aerion remembers) is kept until you close the game, and **Clear chat** starts over
 - Works fully **offline**. The answers come from a guide inside the mod, nothing is sent online
-- The knowledge lives in `assets/mineberry_essentials/aerion/<server>.json` (`entries` for topics and rules, `punishments`, `rules` for numbered rules, `commands` for the `server:` codes, `store` for prices). Small talk shared by every server is in `common.json`. An entry can have several `answers` (one is picked at random), a `title` and a `then` word for follow-ups. To teach Aerion something new, edit those files and rebuild
+- The knowledge lives in `assets/mineberry_essentials/aerion/<server>.json` (`entries` for topics and rules, `punishments`, `rules` for numbered rules, `commands` for the `server:` codes, `store` for prices). Small talk shared by every server is in `common.json`. Two more guides are shared by every server and are loaded after the server's own file, so the server's entries win a tie: `mod.json` (how to use MineBerry Essentials itself: keys, Freelook, waypoints, Safe Logout, blocked commands, screenshots...) and `minecraft.json` (general Java Edition knowledge: recipes, ores, mobs, trading, brewing, farming, structures). They use the same `entries` format. Their topics also take part in `[not sure]` and in finding a topic by meaning, but to keep everyday words ("best", "world", "cook") from picking a topic by themselves, a shared topic is never chosen on a single shared word. An entry can have several `answers` (one is picked at random), a `title` and a `then` word for follow-ups. To teach Aerion something new, edit those files and rebuild
 
 </details>
 
@@ -807,9 +786,59 @@ Rebind it under *Options > Controls > Key Binds*.
 ## Older Versions
 
 <details>
-<summary>Show version history (1.7.3 and earlier)</summary>
+<summary>Show version history (1.8.0 and earlier)</summary>
 
 Earlier release notes. The newest ones are at the top of this page.
+
+### 1.8.0
+
+**Meet Aerion.** A new tab in the Control Center with a guide you can chat with, fully offline. Ask about MineBerry store prices, rules and punishments, or tell it to `turn off compass`.
+
+- **Aerion: server stats:** ask `server stats` (or `gc`, `tps`, `check tps`, `is the server lagging`) and Aerion runs `/gc` for you and shows uptime, TPS, memory, entities and chunks. `/gc` needs a rank on the server: without it Aerion tells you that you need a higher rank in-game
+- **Aerion: click to copy:** a command in an Aerion answer (a line that starts with `/`) is copied to your clipboard when you click it, in the mini chat and in the Aerion tab
+- **Aerion: better punishment commands:** give the username and it is in the command (`mute command eli racism` gives `/mute eli 1w racism`). No more `server:` by default, only when you ask (`on survival`, `server:opsurv`, `server:*`)
+- **Scrollable mini chat:** scroll the Aerion mini chat with the mouse wheel to read older messages, and a scrollbar shows where you are
+- **Color Code Chat:** a new module that starts every chat message with your colour code (like `&e&l`), for ranks that can type colour codes but have no chat colours. See [Color Code Chat](#color-code-chat)
+- **Aerion fun facts:** Aerion knows a few funny things about the community, for example that Hardmystery is a Jr. mod and also a mouse. Ask `is hardmystery a mouse` to hear it
+- **Freelook:** hold `Left Alt` and move the mouse to look around your character without turning it, like in Lunar Client. The camera goes to third person while you hold the key and snaps back when you let go. It is only visual: your real rotation never changes
+- **Self Nametag:** see your own name above your head in third person, with the same prefix other players see
+- **Liquid Glass theme:** frosted translucent panels with rounded corners, a bright rim light, a soft wavy highlight, glossy buttons and ice-blue switches, also on the Control Center, the client menu, the HUD boxes and the notices. Pick it with the **Theme** button in the Tools tab. The default look stays dark grey with orange
+- **HUD: Shown / Hidden:** the whole HUD is now hidden only from the **HUD: Shown / Hidden** button in the MineBerry Client settings. The `Y` key (and its key bind) is gone, and so is Aerion's `hide the hud` command
+- **Meet Aerion:** a new **Aerion** tab in the Control Center with an info guide you can chat with. Ask about **MineBerry** store prices, the rules and punishments, or just say hi. It works fully **offline**
+- **Aerion does things:** tell it `turn off compass`, `enable keystrokes`, `remove the airdrop waypoint`, `hide waypoint home` or `undo`. It asks `which one?` when a name is unclear and asks before deleting every waypoint
+- **Default Aerion:** choose which Aerion answers `!aerion` and the mini chat. **MineBerry** on first launch; press **Make default** in the Aerion chat or say `make minepeak my default`
+- **Coordinate converter:** `convert 800 64 -1600 to nether`, `convert 100 200 from nether`, `convert my coords to nether`. Add `and add it to waypoints`, or say `add that to waypoints` afterwards
+- **Aerion knows your game:** `where am I`, `how far is home`, `which way is the airdrop`, `nearest waypoint`, `what's my fps`. Several commands at once work too: `turn off compass, fps and ping`
+- **Aerion Alerts:** a new module. Aerion shows short notices at the top of your screen for important things (an update, arriving at a waypoint)
+- **Airdrop Helper:** when the server announces an airdrop, Aerion tells you in her **mini chat** (the message on the left of your HUD, and in the conversation) with the level, a live countdown and the coords, and asks if you want them as a waypoint. Press `[` for yes, `]` for no, or type `yes` / `no` in the mini chat. Ask Aerion `airdrop info` and it runs `/airdrop` for you and tells you what the server says
+- **Aerion everywhere:** press `` ` `` to open a **mini chat** with Aerion on the left of the HUD (press it again or `Esc` to close, `Enter` sends), type `!aerion <message>` in normal chat and the answer shows up only for you, or hold `V` and pick the new **Aerion** slice in the radial menu. It is the same conversation everywhere
+- **Talks like a person, not like an AI:** short, plain answers, small talk (hello, thanks, a joke, who made it), and it never says the same line twice in a row. It tells you honestly that it is a bot with a written guide, not an AI model
+- **Follows the conversation:** after a price question, `and on anarchy?` or `what about crate keys?` just works. If Aerion asks which game mode or which rules, answer with one word
+- **Typewriter and typing dots:** Aerion shows `...` for a moment, then writes its answer letter by letter with a blinking cursor, in the Aerion tab and in the mini chat
+- **Unanswered questions log:** what Aerion cannot answer is saved to `config/mineberry_essentials_aerion_unanswered.txt` on your own computer (nothing is sent anywhere), so the guide can be improved. Delete the file any time
+- **Knows its makers:** ask `who made you` (Aerys and Nice_EX), `aerys discord`, `aerys youtube` or `tutorials`. Aerys' tutorials for MinePeak and MineBerry are on his YouTube channel, Aerys Minecraft (@AerysMC)
+- **Handles more than one question:** `what is the ip? and how much is Legend on Survival` gets both answers. `call me <name>` is remembered until you close the game, and `repeat` says the last answer again
+- **Cheapest and most expensive:** ask `cheapest rank on survival` or `most expensive crate key on anarchy`
+- **Typo-proof:** `lengend rank` and `punishmnet for xray` still work, and so does `killing at spawn`. When Aerion isn't sure it says `[not sure]` and shows the two closest topics, and `yes`, `1` or `2` picks one
+- **Smarter answers:** `legend vs hero` sets two ranks side by side (perks and prices), `legend + avenger` adds the prices up (and shows the cheaper upgrade), `how many ranks are there` counts from the store lists, `what is 12 * 7` or `15% of 200` is worked out, and `what time is it` reads your computer's clock
+- **Understands what you mean:** a real question is no longer taken for small talk (`is it ok if I use a minimap` is not `ok`), `my friend scammed me` gets help from staff instead of the scammer's punishment, `mineberry ip pls` finds the IP, and `tell me about survival` says honestly what it knows about a game mode (the store). An old price is forgotten once you ask about something else
+- **Straight answers on rules:** `can I use xray?` gets a plain no first. Being scammed, hacked or banned, and ban appeals, point you to staff on the Discord
+- **Staff tools:** ask for a punishment command (`mute command eli racism` gives `/mute eli 1w racism`; leave the name out and you get `<player>`). It only adds `server:` when you ask for one: `... on survival`, `server:opsurv` or `server:*` (all servers), a rule by number (`what is rule 1.5`), or which rule covers something (`which rule covers begging`). `and for repeat offenders?` follows on from any of them. The numbered rules are only the ones written in the guide so far
+- **Copy is more patient:** if another program is using the clipboard, the screenshot copy now tries up to four times over a few seconds before giving up. If it still fails, the box and chat line say the clipboard is **busy**
+- **Quiet startup on Windows:** fixed a harmless `Could not save settings` / `Access is denied` warning that appeared in the game log at every launch. The settings file is now saved after it has been closed
+- **Safe Logout and PvP Command Lock read more server formats:** a PvP notice that starts with a label or an arrow (`[PvP] » You've entered PvP mode!`, `Warning: You have entered PvP mode`) now counts. Lines from players still never do
+- **Fixes:**
+  - The Aerion mini chat no longer closes while you type if its key is bound to a letter or digit (it then closes with `Esc`)
+  - Answering *which one?* in Aerion after your waypoint list changed no longer removes or hides the wrong waypoint
+  - Asking for `server stats` twice no longer leaves the first question hanging, and other players' chat is not mistaken for the server's `/gc` answer
+  - Screenshot copy on Linux says when `xclip` or `wl-clipboard` is missing, instead of blaming a busy clipboard, and no longer replaces your clipboard with the file path
+  - Self Nametag is hidden with `F1` and when you are invisible or a spectator
+  - Freelook works from the third-person front view too
+  - Waypoints are found in the right dimension even if the game changes how it names dimensions
+  - A bad value in one optional setting no longer makes the whole settings file count as broken (that could reset waypoints and profiles). Invalid gradient colors and HUD positions are repaired when the file loads
+  - PvP Command Lock also lets your Admin and Party chat commands through
+  - The default Send Guard word list no longer contains `niger` (a country). Your own list is not changed
+  - Update check: `beta.2` now counts as newer than `beta.1`
 
 ### 1.7.3
 
@@ -862,7 +891,6 @@ Earlier release notes. The newest ones are at the top of this page.
 
 - **New website link:** the Website button in Mod Menu now opens the new Modrinth page, [modrinth.com/mod/mineberryessentials](https://modrinth.com/mod/mineberryessentials)
 - **New mod description:** *An essential Fabric mod for MineBerry and MinePeak*
-- **WorldEditCUI removed:** the mod no longer includes WorldEditCUI
 
 ### 1.6.1
 
@@ -941,6 +969,6 @@ Earlier release notes. The newest ones are at the top of this page.
 
 Questions, bug reports or ideas? Join our **[Discord](https://discord.gg/ApRvuNsX3j)**.
 
-Made by **Agio12 (ex.aerys)** and **Nice_EX (nice_ex.)** · Licensed under the **MIT License**
+Made by **Agio12 (ae.rys)** and **Nice_EX** · Licensed under the **GNU AGPL-3.0**
 
 </div>

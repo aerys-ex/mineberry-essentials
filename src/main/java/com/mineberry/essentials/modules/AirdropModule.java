@@ -66,6 +66,7 @@ public class AirdropModule extends MineBerryModule {
     private Consumer<String> infoCallback;
     private long infoAskedAt, infoLastLineAt;
     private boolean infoGotLine, infoWaypoint;
+    private CoordConvert.Dim infoConvert;   // convert the airdrop to this dimension when the answer comes (null = no)
 
     private KeyMapping yesKey, noKey;
 
@@ -117,6 +118,15 @@ public class AirdropModule extends MineBerryModule {
 
     /** Same, and with {@code addWaypoint} it also puts the airdrop on your waypoints when there is one to mark. */
     public static void requestInfo(Consumer<String> callback, boolean addWaypoint) {
+        requestInfo(callback, addWaypoint, null);
+    }
+
+    /**
+     * Same, and with {@code convertTo} the answer also gives the airdrop's coordinates in that dimension ("fetch airdrop
+     * coords, convert to nether and add to my waypoints"). When {@code addWaypoint} is set too, the converted spot is
+     * the waypoint, in that dimension, instead of the Overworld one.
+     */
+    public static void requestInfo(Consumer<String> callback, boolean addWaypoint, CoordConvert.Dim convertTo) {
         Minecraft mc = Minecraft.getInstance();
         AirdropModule m = instance;
         if (m == null || !m.enabled()) {
@@ -132,6 +142,7 @@ public class AirdropModule extends MineBerryModule {
             m.infoAskedAt = Clock.ms();
             m.infoGotLine = false;
             m.infoWaypoint = addWaypoint;
+            m.infoConvert = convertTo;
             m.contextUntil = m.infoAskedAt + INFO_TIMEOUT_MS;   // the answer's lines are accepted even without a header
         }
         mc.getConnection().sendCommand("airdrop");   // goes through Tournament Mode / PvP Command Lock like any other command
@@ -193,6 +204,9 @@ public class AirdropModule extends MineBerryModule {
         Consumer<String> done = null;
         String answer = null;
         boolean mark = false, markNow = false;
+        CoordConvert.Dim convertTo = null;
+        int cx = 0, cy = 0, cz = 0;
+        String clevel = "";
         boolean accept = false, skip = false, announce = false, showing;
         synchronized (lock) {
             if (promptActive && !enabled()) promptActive = false;
@@ -214,6 +228,10 @@ public class AirdropModule extends MineBerryModule {
                     mark = infoWaypoint && infoGotLine;
                     infoWaypoint = false;
                     markNow = mark && state.live(now);
+                    convertTo = infoConvert;
+                    infoConvert = null;
+                    cx = state.x; cy = state.y; cz = state.z;
+                    clevel = state.level;
                 }
             }
         }
@@ -228,7 +246,25 @@ public class AirdropModule extends MineBerryModule {
         } else if (skip) {
             say(client, "Okay, no waypoint.", ChatFormatting.GRAY);
         }
-        if (done != null) {
+        if (done != null && convertTo != null) {
+            boolean live;
+            synchronized (lock) { live = infoGotLineSnapshot(now); }
+            if (live) {
+                // Airdrops are always announced in the Overworld, so that is the source dimension. The request names the
+                // target, and convert() takes the source from it (target.other()); OVERWORLD here is the unused fallback.
+                CoordConvert.Result res = CoordConvert.convert(new CoordConvert.Request(convertTo, cx, cy, cz, false, false),
+                        CoordConvert.Dim.OVERWORLD, cx, cy, cz);
+                answer += "\n" + convertTo.label + ": " + res.toX() + ", " + cy + ", " + res.toZ() + "  " + res.how();
+                if (mark) {
+                    addConvertedWaypoint(client, res, cy, clevel);
+                    answer += "\nDone, the " + convertTo.label + " spot is on your waypoints."
+                            + (Config.isEnabled("waypoints") ? " It shows when you're in the " + convertTo.label + "." : " Switch on the Waypoints module to see it in the world.");
+                }
+            } else {
+                answer += "\nThere is no airdrop to convert right now.";
+            }
+            done.accept(answer);
+        } else if (done != null) {
             if (markNow) {
                 addWaypoint(client);
                 answer += "\nDone, the airdrop is on your waypoints."
@@ -238,6 +274,21 @@ public class AirdropModule extends MineBerryModule {
             }
             done.accept(answer);
         }
+    }
+
+    /** Whether the last answer was a live airdrop with a location. Call with the lock held. */
+    private boolean infoGotLineSnapshot(long now) {
+        return state.hasLocation && state.live(now);
+    }
+
+    /** The airdrop's converted spot as a waypoint in the dimension it was converted to. Replaces the previous one. */
+    private void addConvertedWaypoint(Minecraft mc, CoordConvert.Result res, int y, String level) {
+        String name = WAYPOINT_PREFIX + " " + res.to().label + (level.isEmpty() ? "" : " (" + level + ")");
+        Config.waypoints().removeIf(wp -> wp.name.startsWith(WAYPOINT_PREFIX + " " + res.to().label));
+        Config.Waypoint wp = WaypointsModule.add(mc, name, res.toX(), y, res.toZ());
+        wp.dim = res.to().id;   // add() uses the dimension you are in
+        wp.color = WAYPOINT_COLOR;
+        Config.save();           // add() saved before dim/color were set, so save the overrides too
     }
 
     private void addWaypoint(Minecraft mc) {

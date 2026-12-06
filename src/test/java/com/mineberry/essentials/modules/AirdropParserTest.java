@@ -121,4 +121,21 @@ class AirdropParserTest {
         assertTrue(s.boss);
         assertFalse(s.hasLocation);
     }
+
+    @Test void convertRequests() {
+        String q = "Fetch airdrop coords and then convert them into nether and add em to my waypoint";
+        assertTrue(AirdropParser.wantsLiveInfo(q));
+        assertTrue(AirdropParser.wantsConvert(q));
+        assertTrue(AirdropParser.wantsWaypoint(q));
+        assertTrue(AirdropParser.wantsConvert("airdrop nether coords"));
+        assertTrue(AirdropParser.wantsConvert("convert the airdrop to nether"));
+        assertTrue(AirdropParser.wantsConvert("get airdrop coords, convert to nether, save as waypoint"));
+    }
+
+    @Test void convertIsNotGuessedFromTalkAboutTheNether() {
+        assertFalse(AirdropParser.wantsConvert("are airdrops in the nether?"));
+        assertFalse(AirdropParser.wantsLiveInfo("are airdrops in the nether?"));
+        assertFalse(AirdropParser.wantsConvert("airdrop info"));
+        assertFalse(AirdropParser.wantsConvert("convert 800 64 -1600 to nether"));   // no airdrop: CoordConvert's job
+    }
 }

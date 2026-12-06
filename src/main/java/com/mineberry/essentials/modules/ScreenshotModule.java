@@ -339,7 +339,7 @@ public class ScreenshotModule extends MineBerryModule {
         int titleColor = ok ? 0xFF7DFFA6 : 0xFFFFE08A;
         int w = Math.max(font.width(title), font.width(subtitle)) + 18;
         int x = mc.getWindow().getGuiScaledWidth() - w - 6;
-        int y = com.mineberry.essentials.StatusStack.take(29);
+        int y = com.mineberry.essentials.StatusStack.take(g, 29);
         if (!com.mineberry.essentials.Ui.toast(g, x, y, w, 29, accent, 1f)) {
             g.fill(x - 1, y - 1, x + w + 1, y + 30, 0x66000000);
             g.fill(x, y, x + w, y + 29, bg);

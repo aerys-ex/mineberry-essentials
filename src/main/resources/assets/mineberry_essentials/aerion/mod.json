@@ -1,0 +1,688 @@
+{
+ "entries": [
+  {
+   "keywords": [
+    "what is mineberry essentials",
+    "what is this mod",
+    "what is the mod",
+    "what does this mod do",
+    "what does the mod do",
+    "about the mod",
+    "mod features",
+    "mineberry essentials",
+    "what is essentials"
+   ],
+   "answer": "MineBerry Essentials is the Fabric mod I live in, made for MineBerry and MinePeak. It adds chat shortcuts, safety tools (Safe Logout, PvP Command Lock, Send Guard), Tournament Mode, an evidence recorder, waypoints, a gradient generator, a coordinate converter, a configurable HUD and me. Everything is optional: press Right Control to open the Control Center and switch on what you want.",
+   "title": "the mod"
+  },
+  {
+   "keywords": [
+    "control center",
+    "control centre",
+    "open the control center",
+    "how to open the control center",
+    "open the menu",
+    "how do i open the menu",
+    "open control panel",
+    "how do i open the mod menu",
+    "open mod settings",
+    "where are the mod settings",
+    "right control",
+    "what does right control do",
+    "modmenu"
+   ],
+   "answer": "Press Right Control to open the Control Center. It has a card for every module with an Enabled / Disabled button, tabs for All, Chat, Safety and Tools, plus Screenshots and Aerion. Hover a card to see what it does, and use the gear on cards that have settings. Right Shift opens the MineBerry Client (HUD) menu, and Mod Menu works too if you have it. Nothing opens? You may have clicked I Disagree in the Terms window: press the key again and click I Agree.",
+   "title": "Control Center"
+  },
+  {
+   "keywords": [
+    "keybinds",
+    "key binds",
+    "keybindings",
+    "key bindings",
+    "default keys",
+    "what keys",
+    "what are the keys",
+    "hotkeys",
+    "keyboard shortcuts",
+    "what keybinds are there",
+    "list of keybinds",
+    "mod keys",
+    "rebind keys",
+    "change keybinds",
+    "how to rebind",
+    "change a key",
+    "key clashes with another mod"
+   ],
+   "answer": "Default keys:\n- Right Control: Control Center\n- Right Shift: MineBerry Client (HUD) menu\n- J / K / X: Clan / Admin / Party chat\n- R: Quick Reply (/r)\n- V (hold): Radial Menu\n- Left Alt (hold): Freelook\n- F2: screenshot, copied to your clipboard\n- F8: Chat Search\n- B / N: add a waypoint here / open the waypoint list\n- Minus / Equals: confirm / skip an Abuse Alert\n- [ / ]: yes / no to an airdrop waypoint\n- ` (under Esc): Aerion mini chat\nEvery key can be rebound under Options > Controls > Key Binds.",
+   "title": "keybinds"
+  },
+  {
+   "keywords": [
+    "how to install the mod",
+    "install the mod",
+    "install mineberry essentials",
+    "how do i install the mod",
+    "download the mod",
+    "where to download the mod",
+    "mod download",
+    "mod requirements",
+    "what do i need for the mod",
+    "does the mod need fabric api",
+    "fabric api",
+    "fabric loader",
+    "which java for the mod",
+    "what minecraft version does the mod need",
+    "mod version requirements",
+    "modrinth",
+    "install fabric",
+    "mods folder",
+    "where do i put the mod",
+    "where to put the mod",
+    "how do i get the mod",
+    "get the mod",
+    "how do i add the mod",
+    "add the mod",
+    "install mods",
+    "how to install mods",
+    "fabric version",
+    "what fabric version",
+    "which fabric version",
+    "what version of fabric",
+    "what java version"
+   ],
+   "answer": "Install Fabric Loader (0.20.1 or newer) for Minecraft 26.2, put Fabric API and MineBerry - Essentials in your mods folder, make sure you run Java 25 or newer, then launch the game and join. Mod Menu is optional. Download: https://modrinth.com/mod/mineberryessentials or https://github.com/aerys-ex/mineberry-essentials/releases. Those numbers are for the current release, so check the Modrinth page for the latest.",
+   "title": "installing the mod"
+  },
+  {
+   "keywords": [
+    "terms of use",
+    "terms window",
+    "i agree",
+    "i disagree",
+    "clicked i disagree",
+    "clicked disagree",
+    "agreement window",
+    "agree window",
+    "mod not working",
+    "the mod is not working",
+    "mod does nothing",
+    "mod keys not working",
+    "terms popup",
+    "mod is off",
+    "mod does not open",
+    "mod wont open",
+    "menu wont open",
+    "control center wont open",
+    "right control does not work",
+    "nothing happens when i press right control"
+   ],
+   "answer": "The Terms of Use window opens the first time you start the game with the mod. Click I Agree and the mod works. I Disagree (or Esc) keeps everything off: no module, key, HUD box or update check. Clicked it by mistake? Press any of the mod's keys (like Right Control) and the window opens again. The short version: the mod is free and community-made, provided as is, your settings stay on your computer, and the only thing it contacts is GitHub to check for updates.",
+   "title": "Terms of Use window"
+  },
+  {
+   "keywords": [
+    "hud",
+    "mineberry client",
+    "hud menu",
+    "how to edit the hud",
+    "edit the hud",
+    "move the hud",
+    "move hud elements",
+    "move the fps counter",
+    "resize the hud",
+    "hud layout",
+    "edit hud layout",
+    "hud profiles",
+    "customize the hud",
+    "hud settings",
+    "right shift"
+   ],
+   "answer": "Press Right Shift to open the MineBerry Client (HUD) menu. Switch HUD modules on or off with their cards, and use Edit HUD Layout to drag boxes anywhere (they snap to edges and to each other), scroll over a box to resize it (50% to 250%) and right-click one to put it back. Profiles keep several HUD setups. To hide the whole HUD use the HUD: Shown / Hidden button in the Settings tab.",
+   "title": "HUD menu"
+  },
+  {
+   "keywords": [
+    "hud elements",
+    "hud modules",
+    "what can the hud show",
+    "what hud modules are there",
+    "what hud elements are there",
+    "keystrokes",
+    "cps counter",
+    "armor status",
+    "potion effects hud",
+    "biome time",
+    "watermark",
+    "sprint status",
+    "what is keystrokes",
+    "fps counter",
+    "ping counter",
+    "see fps",
+    "show fps",
+    "how do i see fps",
+    "see ping",
+    "show ping"
+   ],
+   "answer": "The HUD can show FPS, Ping, Coordinates, Sprint Status, Clock, Keystrokes / CPS (WASD, mouse buttons and clicks per second), Armor Status (durability left), Potion Effects (time left), a Compass (with your waypoints), Biome / Time, the Scoreboard and a Watermark. Keystrokes, Armor Status, Potion Effects, Compass and Biome / Time are off by default: turn them on from their cards in the HUD menu (Right Shift), or just tell me, like \"turn on compass\".",
+   "title": "HUD elements"
+  },
+  {
+   "keywords": [
+    "hide the scoreboard",
+    "scoreboard",
+    "scoreboard size",
+    "resize the scoreboard",
+    "remove the scoreboard",
+    "scoreboard on the right",
+    "make the scoreboard smaller",
+    "move the scoreboard"
+   ],
+   "answer": "The scoreboard is a module in the MineBerry Client menu (Right Shift). Switch it off with its Enabled button to hide it, and set its size there or in Edit HUD Layout (the Scoreboard row at the bottom). It has no corner to pick, only the switch and a size.",
+   "title": "scoreboard"
+  },
+  {
+   "keywords": [
+    "gradient",
+    "gradient generator",
+    "gradient text",
+    "rainbow text",
+    "colored text",
+    "colorful chat",
+    "colorful text",
+    "how do i make gradient text",
+    "gradient chat",
+    "gradient format",
+    "gradient not working",
+    "hex color chat",
+    "hex colors in chat",
+    "color picker"
+   ],
+   "answer": "Open the Gradient generator from the Tools tab in the Control Center. Type your text (up to 64 characters), pick 2 to 6 colors (hex codes or the color picker) or one of the presets, choose Bold / Italic / Underline / Strikethrough, then press Copy and paste it into chat. The Format button cycles the four output formats: &#RRGGBB, <#RRGGBB>, &x&R&R&G&G&B&B and MiniMessage. If chat shows raw codes instead of colors, that server doesn't understand the format, so try another. Chat is limited to 256 characters and every colored letter adds codes, so keep it short: the counter turns red when it's too long.",
+   "title": "gradient generator"
+  },
+  {
+   "keywords": [
+    "color code chat",
+    "colour code chat",
+    "color codes",
+    "colour codes",
+    "chat color",
+    "chat colour",
+    "chat in color",
+    "chat in colour",
+    "colored chat",
+    "coloured chat",
+    "how to type in color",
+    "how to change chat color"
+   ],
+   "answer": "Color Code Chat types your color code in front of every normal message for you, so you can chat in color even when your rank has no chat colors. It only works if the server lets your rank type color codes. Switch it on in the Control Center, press its gear, type your code (like &e&l for yellow bold) and Save. Commands are never touched. For multi-color text use the Gradient generator in the Tools tab.",
+   "title": "Color Code Chat"
+  },
+  {
+   "keywords": [
+    "clan chat key",
+    "toggle clan chat",
+    "clan chat shortcut",
+    "clan chat hotkey",
+    "admin chat key",
+    "toggle admin chat",
+    "party chat",
+    "party chat key",
+    "chat shortcut",
+    "chat shortcuts",
+    "chat mode key",
+    "how do i switch chat",
+    "switch chat mode",
+    "j key",
+    "k key",
+    "clan admin party chat"
+   ],
+   "answer": "These switch your normal chat into a channel with one key: J = Clan Chat (/cc), K = Admin Chat (/ac), X = Party Chat (/pc, made for mini games). A badge shows which one is on (green Clan, red Admin, blue Party), only one can be on at a time, and commands you type yourself are never touched. Press the key again to switch it off. The commands can be changed in the config file, and the keys under Options > Controls > Key Binds.",
+   "title": "Clan, Admin and Party chat keys"
+  },
+  {
+   "keywords": [
+    "quick reply",
+    "reply key",
+    "r key",
+    "reply to a private message",
+    "reply to private messages",
+    "how to reply to a dm",
+    "reply to dms",
+    "reply fast",
+    "quick reply key"
+   ],
+   "answer": "Press R to open chat with /r already typed, so you can answer a private message fast. Quick Reply is its own module, so you can switch it off without losing mention highlight or timestamps. Rebind it under Options > Controls > Key Binds.",
+   "title": "Quick Reply"
+  },
+  {
+   "keywords": [
+    "chat search",
+    "search chat",
+    "search the chat",
+    "find in chat",
+    "find something in chat",
+    "find a message in chat",
+    "find coordinates in chat",
+    "search old messages",
+    "f8",
+    "what does f8 do",
+    "search chat history"
+   ],
+   "answer": "Press F8 to open Chat Search. Type a word, a player name or coordinates: results update as you type, newest first, and a line must contain every word you typed. Copy puts the full line on your clipboard, handy for coordinates. It remembers the last 3000 lines in memory only: nothing is saved to disk, it's cleared when you leave a server, and it can't see chat from before the game started.",
+   "title": "Chat Search"
+  },
+  {
+   "keywords": [
+    "chat timestamps",
+    "timestamps",
+    "timestamp",
+    "mention highlight",
+    "mention sound",
+    "highlight my name",
+    "sound when someone says my name",
+    "chat extras",
+    "name ping sound",
+    "show time in chat"
+   ],
+   "answer": "Chat Extras: when someone says your name it's shown in bold gold and a sound plays (add more words that count with mentionNames in the config). The Chat timestamps card in the Control Center puts [HH:mm] in front of chat lines. Both work on messages the server sends as system messages, which is what most chat plugins use.",
+   "title": "mention highlight and timestamps"
+  },
+  {
+   "keywords": [
+    "radial menu",
+    "pie menu",
+    "quick command menu",
+    "what does v do",
+    "what happens when i press v",
+    "what does the v key do",
+    "how do i use the radial menu",
+    "v key",
+    "radial",
+    "command wheel"
+   ],
+   "answer": "Hold V and a pie menu appears around your crosshair. Move the mouse towards a slice and let go of the key to run it (let go in the middle or press Esc to cancel). The slices are /spawn, /tpa <player>, /tpaccept, /rtp and Aerion, and they can't be changed. /tpa opens chat with \"/tpa \" typed so you only add the name. Let go and nothing happens? Tournament Mode is on or you're in PvP mode, and the command was blocked: a chat line tells you.",
+   "title": "Radial Menu"
+  },
+  {
+   "keywords": [
+    "freelook",
+    "free look",
+    "left alt",
+    "what does left alt do",
+    "what does alt do",
+    "alt key",
+    "look around without turning",
+    "look behind me",
+    "look around my character",
+    "alt to look around",
+    "how do i use freelook",
+    "freelook key",
+    "turn camera without turning"
+   ],
+   "answer": "Hold Left Alt and move the mouse: only the camera turns, your character keeps facing the same way. The camera switches to the third-person back view while you hold the key and goes back when you let go. It's purely visual, so nothing different is sent to the server, and it stops by itself when a menu opens. Rebind it under Options > Controls > Key Binds. Whether a client feature is okay on the server is a rules question, so ask staff if you're unsure.",
+   "title": "Freelook"
+  },
+  {
+   "keywords": [
+    "self nametag",
+    "own nametag",
+    "see my own name",
+    "my nametag",
+    "nametag in third person",
+    "name above my head"
+   ],
+   "answer": "Self Nametag shows your own name above your head in third person (F5), the same name other players see, so the server's prefix or suffix is included. It's hidden in first person, with F1 (hidden GUI), and when you're invisible or a spectator.",
+   "title": "Self Nametag"
+  },
+  {
+   "keywords": [
+    "safe logout",
+    "cant quit the game",
+    "cant disconnect",
+    "disconnect blocked",
+    "cant leave the game",
+    "cant log out",
+    "quit blocked",
+    "alt f4 blocked",
+    "im safe unlock",
+    "unlock button",
+    "in pvp mode box",
+    "red in pvp mode",
+    "why cant i quit",
+    "why cant i logout",
+    "safe logout mode",
+    "quit during pvp"
+   ],
+   "answer": "Safe Logout stops you quitting by accident in a fight. From the server's \"You've entered PvP mode!\" message until \"You're out of PvP mode!\" the pause menu Disconnect button and Alt+F4 are guarded, and a red IN PVP MODE box shows on the HUD. In warn mode (the default) the first try is refused and a second click quits. In block mode quitting is blocked until the server says you're out (switch the mode with the gear on the Safe Logout card). Fight over and still stuck? Press Esc and click \"I'm safe - unlock\". It also lets go by itself after 180 seconds.",
+   "title": "Safe Logout"
+  },
+  {
+   "keywords": [
+    "pvp command lock",
+    "pvp lock",
+    "commands locked in pvp",
+    "commands blocked in pvp",
+    "which commands work in pvp",
+    "cant use commands in pvp",
+    "cant use commands while fighting",
+    "command blocked pvp mode",
+    "commands during pvp"
+   ],
+   "answer": "PvP Command Lock stops commands from teleporting you out of a fight. While the server has you in PvP mode only a few commands work: /r, /reply, /msg, /m, /w, /tell and your clan, admin and party chat commands. Everything else is blocked until the server says \"You're out of PvP mode!\", and a chat line tells you what was blocked. It lets go by itself after 3 minutes at most, or right away with \"I'm safe - unlock\" in the pause menu. It works even if Safe Logout is off, and only on servers.",
+   "title": "PvP Command Lock"
+  },
+  {
+   "keywords": [
+    "command was blocked",
+    "commands are blocked",
+    "my commands are blocked",
+    "every command is blocked",
+    "every command does nothing",
+    "command does nothing",
+    "why was my command blocked",
+    "commands dont work",
+    "command blocked",
+    "commands blocked"
+   ],
+   "answer": "If a command does nothing and a chat line says it was blocked, it's one of two things from the mod. Tournament Mode blocks every command: switch it off on its card in the Safety tab, or allow a command with tournamentAllowedCommands in the config. PvP Command Lock: the server has you in PvP mode, so only /r, /msg and a few others work until it says you're out (3 minutes at most, or press \"I'm safe - unlock\" in the pause menu). If nothing says \"blocked\", it may be the server itself, like a rank or permission.",
+   "title": "blocked commands"
+  },
+  {
+   "keywords": [
+    "tournament mode",
+    "what is tournament mode",
+    "how to use tournament mode",
+    "tournament safety",
+    "block commands during tournament",
+    "no commands tournament"
+   ],
+   "answer": "Tournament Mode is a card in the Safety tab (off by default) that blocks every command until you switch it off: commands you type, ones from clickable chat messages and the ones the mod sends itself. Normal chat messages still work. A red TOURNAMENT MODE box on the HUD reminds you it's on, and a chat line says which command was blocked. Let specific commands through with tournamentAllowedCommands in the config file.",
+   "title": "Tournament Mode"
+  },
+  {
+   "keywords": [
+    "send guard",
+    "message was not sent",
+    "message not sent",
+    "my message wasnt sent",
+    "command wasnt sent",
+    "send it again",
+    "yellow line send again",
+    "send again within 5 seconds",
+    "guarded words",
+    "guarded commands",
+    "message held back",
+    "why was my message blocked"
+   ],
+   "answer": "That's Send Guard (Safety tab, on by default). The first time you send a guarded command (/suicide by default) or a message with a guarded word (a short list of slurs that get players muted or banned), nothing is sent and a yellow chat line tells you. Send the exact same thing again within 5 seconds (press Up, then Enter) and it goes through. Change what it guards with guardedCommands, guardedWords and guardConfirmSeconds in config/mineberry_essentials.json, or switch the card off.",
+   "title": "Send Guard"
+  },
+  {
+   "keywords": [
+    "tournament hud",
+    "tournament players",
+    "friends alive",
+    "which friends are alive",
+    "track friends in tournament",
+    "alive counter",
+    "tournament friends",
+    "tournament tracker"
+   ],
+   "answer": "The Tournament HUD (Tools tab, off by default) shows which of your friends are still alive. Press its gear to add friends by username (up to 30). A HUD box lists each friend who is in the match as alive, dead (in-game), dead (left) or left, with an Alive 3/5 counter and their last 3 chat messages, which fade out by themselves. It only reads what you already receive and sends nothing. Press Reset statuses in the friends screen to start fresh.",
+   "title": "Tournament HUD"
+  },
+  {
+   "keywords": [
+    "evidence recorder",
+    "evidence report",
+    "evidence log",
+    "evidence folder",
+    "abuse alert",
+    "tp kill alert",
+    "possible tp kill",
+    "rg abuse",
+    "report zip",
+    "how to make a report with evidence",
+    "testimony folder",
+    "where are my evidence reports saved",
+    "export evidence",
+    "tpahere abuse"
+   ],
+   "answer": "The Evidence Recorder and Abuse Alert build a staff report for you. If the server announces PvP mode right after you accept a /tpahere, a red POSSIBLE TP KILL / RG ABUSE DETECTED alert appears: press - to confirm (screenshots and the report are saved at once) or = to skip. Each incident gets screenshots, a log.txt with the time and your coordinates, and a report zip with HOW_TO_REPORT.txt, ready to attach to a ticket. The reported player's name is copied to your clipboard. Files are in your game's screenshots folder (testimony, reports and tpaheres), and Export in the Tools tab rebuilds the latest report.",
+   "title": "Evidence Recorder and Abuse Alert"
+  },
+  {
+   "keywords": [
+    "screenshot",
+    "screenshots",
+    "take a screenshot",
+    "copy screenshot",
+    "screenshot to clipboard",
+    "paste screenshot in discord",
+    "copied to clipboard",
+    "screenshot gallery",
+    "what does f2 do",
+    "screenshot not copied",
+    "screenshot copy failed",
+    "f2 screenshot",
+    "where are my screenshots"
+   ],
+   "answer": "Press F2 (the normal screenshot key) and the mod also copies the screenshot to your clipboard as an image, so Ctrl+V pastes it straight into Discord. A small \"Copied to clipboard\" box shows for a moment, or a yellow \"Copy failed\" one if it didn't work. The Screenshots tab in the Control Center is a gallery: right-click a picture to Copy image, Open, Show folder or Delete. Not copying? Check the Screenshot module is on and you agreed to the Terms. Another program may be holding the clipboard (a clipboard manager, remote desktop tool or another screenshot mod), and on Linux you need xclip or wl-copy installed.",
+   "title": "screenshots"
+  },
+  {
+   "keywords": [
+    "waypoint",
+    "waypoints",
+    "how to set a waypoint",
+    "how do i set a waypoint",
+    "how to add a waypoint",
+    "add a waypoint",
+    "make a waypoint",
+    "create a waypoint",
+    "save a location",
+    "save coordinates",
+    "mark a location",
+    "waypoint key",
+    "waypoint beam",
+    "waypoint list",
+    "how to delete a waypoint"
+   ],
+   "answer": "Press B to add a waypoint where you stand and N to open the waypoint list, where you can add one by name and X/Y/Z, show, hide or delete them. Waypoints are drawn as outlined boxes with a tall beam you can see through walls, a HUD list shows an arrow and the distance to the nearest ones, and the Compass shows them as markers. They're saved per dimension and are only markers for you, they don't teleport you. You can also ask me: \"list my waypoints\", \"remove waypoint home\" or \"hide waypoint base\".",
+   "title": "waypoints"
+  },
+  {
+   "keywords": [
+    "overworld nether converter",
+    "nether converter",
+    "coordinate converter",
+    "convert coordinates",
+    "convert coords",
+    "nether coordinates",
+    "convert to nether",
+    "nether coords",
+    "overworld to nether",
+    "nether to overworld",
+    "nether calculator",
+    "divide by 8",
+    "portal coordinates calculator"
+   ],
+   "answer": "Overworld X and Z divided by 8 give the Nether spot, and Nether X and Z times 8 give the Overworld one. Y doesn't change. The mod has a converter in the Tools tab: enter X/Z and click once. You can also ask me with numbers, like \"convert 800 64 -1600 to nether\" or \"convert my coords to nether\", and \"add that to waypoints\" saves the result.",
+   "title": "Overworld / Nether converter"
+  },
+  {
+   "keywords": [
+    "aerion mini chat",
+    "mini chat",
+    "how do i open aerion",
+    "how to talk to you in game",
+    "talk to aerion in game",
+    "aerion key",
+    "aerion in chat",
+    "ask aerion in chat",
+    "aerion command",
+    "aerion shortcut",
+    "open aerion",
+    "how do i talk to aerion"
+   ],
+   "answer": "There are three ways to reach me: the Aerion tab in the Control Center, the mini chat (press ` , the key under Esc, to open a small chat on the left of the HUD, and Esc closes it) and normal chat, by typing !aerion and your question. That answer shows only for you and is never sent to the server. It's one conversation everywhere, so I remember what you asked. The Radial Menu (hold V) has an Aerion slice too.",
+   "title": "talking to Aerion"
+  },
+  {
+   "keywords": [
+    "default aerion",
+    "make minepeak default",
+    "which aerion answers",
+    "change default aerion",
+    "minepeak aerion",
+    "switch to minepeak guide"
+   ],
+   "answer": "The star on a card in the Aerion tab marks the default Aerion, the one that answers !aerion and the mini chat (MineBerry until you change it). Press Make default inside a chat, or say \"make minepeak my default\". It's saved as aerionDefault in the config.",
+   "title": "default Aerion"
+  },
+  {
+   "keywords": [
+    "what is an airdrop",
+    "what are airdrops",
+    "airdrop helper",
+    "airdrop alert",
+    "airdrop waypoint",
+    "airdrop notification",
+    "airdrop message never shows",
+    "airdrop countdown",
+    "airdrop alerts"
+   ],
+   "answer": "The server announces an airdrop in chat (\"Airdrop + Boss will be spawned in 5 minutes\") with a location and a level. The Airdrop Helper module (Tools tab, on by default) makes me tell you in the mini chat with a live countdown and the coordinates, and ask if you want them as a waypoint: press [ for yes and ] for no (or type yes / no in the mini chat). To check one any time, ask me \"airdrop info\" and I run /airdrop for you. It only reacts to the server's own messages, and no message at all usually means the Airdrop Helper card is off or you haven't agreed to the Terms.",
+   "title": "what is an airdrop"
+  },
+  {
+   "keywords": [
+    "update popup",
+    "update notification",
+    "update notifications",
+    "update reminder",
+    "stop update reminders",
+    "disable update check",
+    "turn off update check",
+    "dont remind me",
+    "whats new popup",
+    "changelog popup",
+    "turn off changelog",
+    "couldnt reach github",
+    "update check failed",
+    "how to update the mod"
+   ],
+   "answer": "When the game starts the mod checks GitHub for a newer release. If there is one you get a popup on the title screen with GitHub, Modrinth and Later buttons. Nothing is downloaded for you: you only get links, and updating means putting the new file in your mods folder. Tick \"Don't remind me\" to skip that version, or set \"checkForUpdates\": false in config/mineberry_essentials.json to turn the check off. \"Couldn't reach GitHub\" means you're offline or GitHub is blocked. You can check by hand with Check for updates in the Tools tab. The What's New popup after an update can be turned off with \"showChangelog\": false.",
+   "title": "updates and the What's New popup"
+  },
+  {
+   "keywords": [
+    "config file",
+    "mod config",
+    "configuration",
+    "where is the config",
+    "where are my settings saved",
+    "edit the config",
+    "config json",
+    "mineberry_essentials json",
+    "mod settings file",
+    "reset terms",
+    "reset the terms window",
+    "see the terms again",
+    "show the terms again",
+    "reopen the terms window",
+    "how do i see the terms again"
+   ],
+   "answer": "Settings live in config/mineberry_essentials.json in your game folder. You can change the chat commands, mention names, theme (panelTheme), colorCode, Safe Logout mode and patterns, the allowed commands for PvP Command Lock and Tournament Mode, Send Guard words and commands, Tournament HUD friends, the update and What's New popups, your waypoints and more. Edit it with the game closed. Setting termsAcceptedVersion back to 0 shows the Terms window again.",
+   "title": "config file"
+  },
+  {
+   "keywords": [
+    "theme",
+    "themes",
+    "change theme",
+    "change the theme",
+    "change the look",
+    "liquid glass",
+    "aurora theme",
+    "ember theme",
+    "midnight theme",
+    "dark theme",
+    "how to change the ui color",
+    "ui style",
+    "panel theme"
+   ],
+   "answer": "Press the Theme button in the Tools tab of the Control Center. The themes are the default dark grey with orange, Liquid Glass (frosted glass panels), Aurora, Ember and Midnight. Your pick is saved (panelTheme in the config) and also styles the HUD boxes, the client menu and the Radial Menu.",
+   "title": "themes"
+  },
+  {
+   "keywords": [
+    "does it work on other servers",
+    "other servers",
+    "does the mod work on hypixel",
+    "work on any server",
+    "is the mod only for mineberry",
+    "does it work on singleplayer",
+    "does the mod work elsewhere"
+   ],
+   "answer": "The general tools (waypoints, converter, gradient generator, themes) work anywhere. The features that react to server commands or chat messages, like Safe Logout, PvP Command Lock, the Abuse Alert, airdrops and the Tournament HUD, are made for MineBerry and MinePeak and may not trigger on other servers.",
+   "title": "other servers"
+  },
+  {
+   "keywords": [
+    "is the mod safe",
+    "is the mod a virus",
+    "does the mod collect data",
+    "does the mod send data",
+    "does the mod spy",
+    "mod privacy",
+    "does the mod log my chat",
+    "what does the mod send",
+    "is it safe to use",
+    "is the mod legit",
+    "is the mod malware",
+    "does the mod steal",
+    "does the mod record my screen",
+    "does the mod record me",
+    "does the mod take screenshots by itself"
+   ],
+   "answer": "Here's what the mod does: your settings stay on your computer, I work fully offline, Chat Search only keeps chat in memory, and the only thing it contacts outside the game is GitHub, to check for a new version (switch that off with checkForUpdates in the config). The code is on GitHub under the AGPL-3.0 license: https://github.com/aerys-ex/mineberry-essentials. Whether a mod is allowed on the server is a rules question, so check the rules or ask staff.",
+   "title": "is the mod safe"
+  },
+  {
+   "keywords": [
+    "mod github",
+    "mod source code",
+    "is the mod open source",
+    "mod license",
+    "report a mod bug",
+    "mod bug",
+    "mod suggestion",
+    "suggest a feature for the mod",
+    "mod feedback",
+    "mod discord",
+    "mod support",
+    "found a bug in the mod"
+   ],
+   "answer": "Bugs and ideas for the mod go to its Discord: https://discord.gg/ApRvuNsX3j. The code is on GitHub (https://github.com/aerys-ex/mineberry-essentials) under the AGPL-3.0 license. It's made by Agio12 (ae.rys) and Nice_EX.",
+   "title": "mod bugs and ideas"
+  },
+  {
+   "keywords": [
+    "does aerion save my questions",
+    "does aerion log my questions",
+    "unanswered questions file",
+    "what does aerion do with my questions",
+    "does aerion send my questions",
+    "does aerion need internet",
+    "does aerion use the internet",
+    "does aerion work offline",
+    "aerion privacy"
+   ],
+   "answer": "I work fully offline: my answers come from a guide inside the mod and nothing you ask is sent anywhere. When I can't answer, the question is saved in config/mineberry_essentials_aerion_unanswered.txt on your own computer (once per session, up to 64 KB) so the guide can be improved. Delete the file any time.",
+   "title": "Aerion's privacy"
+  }
+ ]
+}

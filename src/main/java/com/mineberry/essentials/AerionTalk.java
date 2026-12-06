@@ -106,8 +106,9 @@ public final class AerionTalk {
             reply(s, done.get(), onAnswer);
             return;
         }
-        if (AirdropParser.asksAboutAirdrop(text)) {
-            AirdropModule.requestInfo(answer -> reply(s, answer, onAnswer), AirdropParser.wantsWaypoint(text));
+        if (AirdropParser.wantsLiveInfo(text)) {   // not "what is an airdrop" or "how do I turn off the airdrop helper": those are for the guide
+            AirdropModule.requestInfo(answer -> reply(s, answer, onAnswer), AirdropParser.wantsWaypoint(text),
+                    AirdropParser.wantsConvert(text) ? com.mineberry.essentials.modules.CoordConvert.Dim.NETHER : null);
         } else if (ServerStats.asks(text)) {
             ServerStats.requestStats(answer -> reply(s, answer, onAnswer));   // runs /gc in game, so the answer comes a moment later
         } else {

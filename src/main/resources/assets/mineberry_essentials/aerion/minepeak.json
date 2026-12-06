@@ -1,7 +1,7 @@
 {
  "server": "MinePeak",
  "greeting": "Hey, I'm Aerion. My MinePeak guide is still empty, it's coming soon. We can chat in the meantime.",
- "fallback": "I don't have MinePeak information yet. It is coming soon.",
+ "fallback": "I don't have MinePeak information yet. It is coming soon. I can already help with the MineBerry Essentials mod and Minecraft basics, like \"what keybinds are there\" or \"how do I make a furnace\".",
  "clarify": "Which game mode do you mean?",
  "suggestions": [],
  "entries": [
