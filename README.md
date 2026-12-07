@@ -659,6 +659,8 @@ All keys can be rebound under *Options > Controls > Key Binds*. The Gradient Gen
 3. Put both Fabric API and **MineBerry - Essentials** into your `mods` folder.
 4. Launch the game and join the server.
 
+This branch is the **Minecraft 26.2** build. Every Minecraft version has its own release on the [releases page](https://github.com/aerys-ex/mineberry-essentials/releases) — download the one that matches your game version.
+
 *Mod Menu* is supported if you want quick access to the settings.
 
 ### Requirements
