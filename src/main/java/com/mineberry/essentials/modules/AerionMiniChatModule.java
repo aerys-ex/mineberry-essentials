@@ -48,7 +48,7 @@ public class AerionMiniChatModule extends MineBerryModule {
         HudElementRegistry.addLast(MineBerryEssentials.id("aerion_toast"), (g, delta) -> drawToast(g));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (key.consumeClick()) {
-                if (enabled() && mc.player != null && mc.level != null && mc.gui.screen() == null) open(mc);
+                if (enabled() && mc.player != null && mc.level != null && mc.screen == null) open(mc);
             }
         });
     }
@@ -56,7 +56,7 @@ public class AerionMiniChatModule extends MineBerryModule {
     /** Opens the mini chat (also used by the radial menu's Aerion slice). */
     public static void open(Minecraft mc) {
         if (mc.player == null || mc.level == null) return;
-        mc.gui.setScreen(new AerionMiniScreen());
+        mc.setScreen(new AerionMiniScreen());
     }
 
     /** The GLFW key code that closes the chat again: the open key, wherever the player bound it. */
@@ -89,7 +89,7 @@ public class AerionMiniChatModule extends MineBerryModule {
     public static void toast(String text) {
         AerionMiniChatModule m = instance;
         if (m == null || text == null || text.isBlank()) return;
-        if (Minecraft.getInstance().gui.screen() instanceof AerionMiniScreen) return;   // the open chat already shows it
+        if (Minecraft.getInstance().screen instanceof AerionMiniScreen) return;   // the open chat already shows it
         m.toast = text;
         m.toastAt = Clock.ms();
     }
@@ -121,7 +121,7 @@ public class AerionMiniChatModule extends MineBerryModule {
         String shown = pin != null ? pin.get() : (toast != null && Clock.ms() - toastAt <= TOAST_MS ? toast : null);
         if (shown == null) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.gui.screen() instanceof AerionMiniScreen) return;
+        if (mc.player == null || mc.screen instanceof AerionMiniScreen) return;
         var font = mc.font;
 
         List<String> lines = AerionTalk.wrap(font, shown, TOAST_MAX_W);
@@ -139,3 +139,4 @@ public class AerionMiniChatModule extends MineBerryModule {
         for (String s : lines) { g.text(font, s, x + 12, ty, 0xFFFFFFFF, false); ty += 10; }
     }
 }
+

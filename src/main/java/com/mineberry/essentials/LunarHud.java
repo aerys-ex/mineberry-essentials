@@ -69,14 +69,14 @@ public final class LunarHud {
                 "key.mineberry_essentials.lunar_menu", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
-                if (client.gui.screen() == null) client.gui.setScreen(new LunarMenu(null));
+                if (client.screen == null) client.setScreen(new LunarMenu(null));
             }
         });
     }
 
     private static void draw(GuiGraphicsExtractor g, DeltaTracker tick) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || Config.hudHidden() || mc.gui.screen() instanceof HudEditScreen) return;
+        if (mc.player == null || Config.hudHidden() || mc.screen instanceof HudEditScreen) return;
         if (!logged) { logged = true; MineBerryEssentials.LOGGER.debug("HUD is drawing"); }
         Ui.applyTheme();
         Font font = mc.font;
@@ -145,3 +145,4 @@ public final class LunarHud {
         Config.setActiveProfile(name);
     }
 }
+

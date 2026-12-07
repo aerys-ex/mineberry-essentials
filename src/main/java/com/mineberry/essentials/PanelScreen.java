@@ -153,19 +153,19 @@ public class PanelScreen extends Screen {
             Runnable gearAction = null;
             if (module.id().equals("waypoints")) {
                 gearHint = "Open the waypoint list";
-                gearAction = () -> this.minecraft.gui.setScreen(new WaypointScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new WaypointScreen(this));
             } else if (module.id().equals("chat_search")) {
                 gearHint = "Open chat search";
-                gearAction = () -> this.minecraft.gui.setScreen(new ChatSearchScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new ChatSearchScreen(this));
             } else if (module.id().equals("tournament_hud")) {
                 gearHint = "Edit your friends list";
-                gearAction = () -> this.minecraft.gui.setScreen(new TournamentHudScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new TournamentHudScreen(this));
             } else if (module.id().equals("screenshot")) {
                 gearHint = "Open your screenshots";
-                gearAction = () -> this.minecraft.gui.setScreen(new ScreenshotScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new ScreenshotScreen(this));
             } else if (module.id().equals("color_code_chat")) {
                 gearHint = "Set your colour code";
-                gearAction = () -> this.minecraft.gui.setScreen(new ColorCodeScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new ColorCodeScreen(this));
             } else if (module.id().equals("safe_logout")) {
                 gearHint = "Switch mode: warn or block";
                 gearAction = () -> {
@@ -194,7 +194,7 @@ public class PanelScreen extends Screen {
         for (int i = 0; i < names.length; i++) {
             final int target = i;
             int w = this.font.width(names[i]) + 24;
-            pageTabs.add(add(Button.builder(Component.literal(names[i]), button -> { if (target == 3) this.minecraft.gui.setScreen(new ScreenshotScreen(this)); else switchPage(target); })
+            pageTabs.add(add(Button.builder(Component.literal(names[i]), button -> { if (target == 3) this.minecraft.setScreen(new ScreenshotScreen(this)); else switchPage(target); })
                     .bounds(x, topY, w, TOP_H).build()));
             x += w + 4;
         }
@@ -281,10 +281,10 @@ public class PanelScreen extends Screen {
             Ui.applyTheme();
             button.setMessage(Component.literal("Theme: " + Ui.themeName()));
         }).bounds(left, py + APP_Y, 100, BTN_H).build());
-        addPlain(Button.builder(Component.literal("Gradient"), button -> this.minecraft.gui.setScreen(new GradientScreen(this)))
+        addPlain(Button.builder(Component.literal("Gradient"), button -> this.minecraft.setScreen(new GradientScreen(this)))
                 .bounds(left + 104, py + APP_Y, 80, BTN_H).build());
         if (Changelog.hasEntries()) {
-            addPlain(Button.builder(Component.literal("What's New"), button -> this.minecraft.gui.setScreen(Changelog.screen(this)))
+            addPlain(Button.builder(Component.literal("What's New"), button -> this.minecraft.setScreen(Changelog.screen(this)))
                     .bounds(left + 188, py + APP_Y, 90, BTN_H).build());
         }
         // updates: manual check, plus the GitHub and Modrinth buttons once a newer version is known
@@ -309,7 +309,7 @@ public class PanelScreen extends Screen {
         for (int i = 0; i < AERION_SERVERS.length; i++) {
             final String id = AERION_SERVERS[i][0];
             aerionCards.add(add(Button.builder(Component.literal(AERION_SERVERS[i][1]),
-                            button -> this.minecraft.gui.setScreen(new AerionScreen(this, id)))
+                            button -> this.minecraft.setScreen(new AerionScreen(this, id)))
                     .bounds(left + i * (cardW + GAP), py + AER_CARDS_Y, cardW, AER_CARD_H).build()));
         }
     }
@@ -663,6 +663,7 @@ public class PanelScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }
+

@@ -32,8 +32,9 @@ public class MineBerryHudClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
-                if (client.gui.screen() == null) client.gui.setScreen(new ClientMenu(null));
+                if (client.screen == null) client.setScreen(new ClientMenu(null));
             }
         });
     }
 }
+

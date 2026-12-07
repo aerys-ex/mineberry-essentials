@@ -233,12 +233,13 @@ public class TermsScreen extends Screen {
 
     private void agree() {
         Terms.accept(this.minecraft);
-        this.minecraft.gui.setScreen(next != null ? next : parent);
+        this.minecraft.setScreen(next != null ? next : parent);
     }
 
     /** "I Disagree" and Esc: back to where the player came from. Nothing is saved, so the mod stays off. */
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }
+

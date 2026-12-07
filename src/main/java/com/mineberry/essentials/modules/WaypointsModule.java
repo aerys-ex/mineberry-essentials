@@ -74,7 +74,7 @@ public class WaypointsModule extends MineBerryModule {
                 }
             }
             while (menuKey.consumeClick()) {
-                if (enabled() && client.gui.screen() == null) client.gui.setScreen(new WaypointScreen(null));
+                if (enabled() && client.screen == null) client.setScreen(new WaypointScreen(null));
             }
         });
     }
@@ -203,3 +203,4 @@ public class WaypointsModule extends MineBerryModule {
         return right ? "\u2198" : "\u2199";
     }
 }
+

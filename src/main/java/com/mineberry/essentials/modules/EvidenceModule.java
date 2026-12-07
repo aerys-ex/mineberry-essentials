@@ -175,7 +175,7 @@ public class EvidenceModule extends MineBerryModule {
     /** True while the world is not actually visible: no level/player yet, or a loading/connecting screen is open. */
     private static boolean isLoading(Minecraft mc) {
         if (mc.level == null || mc.player == null) return true;
-        Object screen = mc.gui.screen();
+        Object screen = mc.screen;
         if (screen == null) return false;
         String n = screen.getClass().getSimpleName();
         return n.contains("Loading") || n.contains("Receiving") || n.contains("Progress")
@@ -363,7 +363,7 @@ public class EvidenceModule extends MineBerryModule {
                     p.incident.lastWhere = where(mc);
                 }
             }
-            Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), (NativeImage img) -> {
+            Screenshot.takeScreenshot(mc.getMainRenderTarget(), (NativeImage img) -> {
                 Thread t = new Thread(() -> {
                     try (img) { img.writeToFile(file); } catch (Exception e) { MineBerryEssentials.LOGGER.warn("Could not save evidence screenshot", e); }
                     if (p.finalShot && p.incident != null) autoExport(p.incident);
@@ -495,3 +495,5 @@ public class EvidenceModule extends MineBerryModule {
         return b.toString();
     }
 }
+
+

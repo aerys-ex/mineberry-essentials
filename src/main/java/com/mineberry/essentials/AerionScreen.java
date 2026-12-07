@@ -185,7 +185,7 @@ public class AerionScreen extends Screen {
             messages.add(reply);
             AerionTalk.startTyping(reply);
             while (messages.size() > MAX_MESSAGES) messages.remove(0);
-            if (this.minecraft != null && this.minecraft.gui.screen() == this) {
+            if (this.minecraft != null && this.minecraft.screen == this) {
                 rebuildLines();
                 if (stickToBottom) scrollToBottom();
             }
@@ -201,7 +201,7 @@ public class AerionScreen extends Screen {
             messages.add(reply);
             AerionTalk.startTyping(reply);
             while (messages.size() > MAX_MESSAGES) messages.remove(0);
-            if (this.minecraft != null && this.minecraft.gui.screen() == this) {
+            if (this.minecraft != null && this.minecraft.screen == this) {
                 rebuildLines();
                 if (stickToBottom) scrollToBottom();
             }
@@ -411,6 +411,7 @@ public class AerionScreen extends Screen {
     public void onClose() {
         commitPending();
         AerionTalk.finishTyping();
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }
+

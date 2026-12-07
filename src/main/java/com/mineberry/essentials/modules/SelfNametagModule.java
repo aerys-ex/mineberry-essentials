@@ -36,9 +36,10 @@ public class SelfNametagModule extends MineBerryModule {
     public static boolean shouldShow(Entity entity) {
         Minecraft mc = Minecraft.getInstance();
         return entity == mc.player
-                && !mc.gui.hud.isHidden()                // F1: hidden GUI hides names too (26.2: Options.hideGui -> Hud#isHidden)
+                && !mc.options.hideGui                // F1: hidden GUI hides names too (26.2: Options.hideGui -> Hud#isHidden)
                 && !entity.isInvisible() && !entity.isSpectator()
                 && mc.options.getCameraType() != CameraType.FIRST_PERSON
                 && on();
     }
 }
+

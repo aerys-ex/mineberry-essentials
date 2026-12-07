@@ -29,9 +29,10 @@ public class QuickReplyModule extends MineBerryModule {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (quickReplyKey.consumeClick()) {
-                if (!enabled() || client.player == null || client.gui.screen() != null) continue;
-                client.gui.setScreen(new ChatScreen("/r ", false));
+                if (!enabled() || client.player == null || client.screen != null) continue;
+                client.setScreen(new ChatScreen("/r ", false));
             }
         });
     }
 }
+

@@ -110,7 +110,7 @@ public final class ClientHud {
                 "key.mineberry_essentials.client_menu", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
-                if (client.gui.screen() == null) client.gui.setScreen(new ClientMenu(null));
+                if (client.screen == null) client.setScreen(new ClientMenu(null));
             }
         });
     }
@@ -118,7 +118,7 @@ public final class ClientHud {
     private static void draw(GuiGraphicsExtractor g, DeltaTracker tick) {
         Minecraft mc = Minecraft.getInstance();
         StatusStack.begin(g, EDGE);   // the status boxes on the right stack below whatever the HUD uses in the top corners
-        if (mc.player == null || !Terms.accepted() || Config.hudHidden() || mc.gui.screen() instanceof HudEditScreen) return;
+        if (mc.player == null || !Terms.accepted() || Config.hudHidden() || mc.screen instanceof HudEditScreen) return;
         if (!logged) { logged = true; MineBerryEssentials.LOGGER.debug("HUD is drawing"); }
         Ui.applyTheme();
         Font font = mc.font;
@@ -262,3 +262,4 @@ public final class ClientHud {
         Config.setActiveProfile(name);
     }
 }
+

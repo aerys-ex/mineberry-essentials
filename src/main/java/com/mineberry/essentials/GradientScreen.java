@@ -623,6 +623,7 @@ public class GradientScreen extends Screen {
             colors.add(c >= 0 ? String.format(Locale.ROOT, "#%06X", c) : "#FFFFFF");
         }
         Config.setGradient(colors, format, styles);
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }
+

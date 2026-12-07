@@ -325,7 +325,7 @@ public class SafeLogoutModule extends MineBerryModule {
     /** Called every tick: shows the real button when it is safe (or armed), the look-alike when it is not. */
     private void syncPauseGuard(Minecraft mc) {
         Guard g = guard;
-        if (g == null || mc.gui.screen() != g.screen) return;
+        if (g == null || mc.screen != g.screen) return;
 
         long now = Clock.ms();
         boolean guarded = guarding(mc);
@@ -443,3 +443,4 @@ public class SafeLogoutModule extends MineBerryModule {
         if (!nowEnabled) reset();
     }
 }
+

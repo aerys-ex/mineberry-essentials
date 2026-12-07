@@ -71,17 +71,17 @@ public final class Terms {
         for (KeyMapping key : KEYS) {
             while (key.consumeClick()) pressed = true;     // swallowed: the feature behind the key must not run
         }
-        if (pressed && mc.gui.screen() == null) {
-            mc.gui.setScreen(new TermsScreen(null, null));
+        if (pressed && mc.screen == null) {
+            mc.setScreen(new TermsScreen(null, null));
             return;
         }
 
         // the first-launch prompt: once per terms version, on the title screen
         Screen t = title;
-        if (t != null && mc.gui.screen() == t && Config.termsPromptedVersion() < VERSION) {
+        if (t != null && mc.screen == t && Config.termsPromptedVersion() < VERSION) {
             Config.setTermsPromptedVersion(VERSION);
             title = null;
-            mc.gui.setScreen(new TermsScreen(t, null));
+            mc.setScreen(new TermsScreen(t, null));
         }
     }
 
@@ -96,3 +96,4 @@ public final class Terms {
         }
     }
 }
+

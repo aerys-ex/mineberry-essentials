@@ -532,6 +532,7 @@ public class ScreenshotScreen extends Screen {
     @Override
     public void onClose() {
         if (menuIndex >= 0) { menuIndex = -1; return; }       // Esc closes the menu first
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }
+

@@ -83,7 +83,7 @@ public class ScreenshotModule extends MineBerryModule {
                 if (enabled() && client.player != null && client.level != null) capture(client);
             }
             while (menuKey.consumeClick()) {
-                if (enabled() && client.gui.screen() == null) client.gui.setScreen(new ScreenshotScreen(null));
+                if (enabled() && client.screen == null) client.setScreen(new ScreenshotScreen(null));
             }
         });
         HudElementRegistry.addLast(MineBerryEssentials.id("screenshot_copied"), (g, delta) -> drawPopup(g));
@@ -167,7 +167,7 @@ public class ScreenshotModule extends MineBerryModule {
             say(mc, "Couldn't create the screenshots folder", ChatFormatting.RED);
             return;
         }
-        Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), (NativeImage img) -> {
+        Screenshot.takeScreenshot(mc.getMainRenderTarget(), (NativeImage img) -> {
             Thread t = new Thread(() -> {
                 try (img) {
                     img.writeToFile(file);
@@ -359,3 +359,5 @@ public class ScreenshotModule extends MineBerryModule {
         });
     }
 }
+
+

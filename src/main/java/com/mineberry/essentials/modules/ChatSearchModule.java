@@ -54,8 +54,8 @@ public class ChatSearchModule extends MineBerryModule {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (searchKey.consumeClick()) {
-                if (enabled() && client.player != null && client.gui.screen() == null) {
-                    client.gui.setScreen(new ChatSearchScreen(null));
+                if (enabled() && client.player != null && client.screen == null) {
+                    client.setScreen(new ChatSearchScreen(null));
                 }
             }
         });
@@ -109,3 +109,4 @@ public class ChatSearchModule extends MineBerryModule {
         synchronized (LINES) { return LINES.size(); }
     }
 }
+

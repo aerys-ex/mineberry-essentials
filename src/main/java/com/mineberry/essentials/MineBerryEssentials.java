@@ -101,8 +101,8 @@ public class MineBerryEssentials implements ClientModInitializer {
 			if (hurt && !wasHurt) closePanelForDanger(client);
 			wasHurt = hurt;
 			while (openPanelKey.consumeClick()) {
-				if (client.gui.screen() == null) {
-					client.gui.setScreen(new PanelScreen(null));
+				if (client.screen == null) {
+					client.setScreen(new PanelScreen(null));
 				}
 			}
 		});
@@ -129,8 +129,8 @@ public class MineBerryEssentials implements ClientModInitializer {
 
 	/** Closes only our Control Center, and only when the player enabled the safety option. */
 	public static void closePanelForDanger(Minecraft client) {
-		if (Config.autoClosePanelOnDanger() && client.gui.screen() instanceof PanelScreen) {
-			client.gui.setScreen(null);
+		if (Config.autoClosePanelOnDanger() && client.screen instanceof PanelScreen) {
+			client.setScreen(null);
 		}
 	}
 
@@ -138,3 +138,4 @@ public class MineBerryEssentials implements ClientModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 }
+

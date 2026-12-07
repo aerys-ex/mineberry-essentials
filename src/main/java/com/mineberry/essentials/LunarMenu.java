@@ -70,7 +70,7 @@ public class LunarMenu extends Screen {
             final int index = i;
             tabX[i] = tx; tabW[i] = this.font.width(names[i]) + 20;
             add(Button.builder(Component.literal(names[i]), b -> {
-                if (index == 2) { this.minecraft.gui.setScreen(new WaypointScreen(this)); return; }
+                if (index == 2) { this.minecraft.setScreen(new WaypointScreen(this)); return; }
                 tab = index; this.rebuildWidgets();
             }).bounds(tx, py + 3, tabW[i], 16).build());
             tx += tabW[i] + 6;
@@ -103,7 +103,7 @@ public class LunarMenu extends Screen {
             this.rebuildWidgets();
         }).bounds(x, py + ph - PAD - 18 - 22, SIDE_W, 18).build());
         save.active = room;
-        Button edit = add(Button.builder(Component.literal("EDIT HUD LAYOUT"), btn -> this.minecraft.gui.setScreen(new HudEditScreen(this)))
+        Button edit = add(Button.builder(Component.literal("EDIT HUD LAYOUT"), btn -> this.minecraft.setScreen(new HudEditScreen(this)))
                 .bounds(x, py + ph - PAD - 18, SIDE_W, 18).build());
         fancy.put(edit, 2);
     }
@@ -180,10 +180,10 @@ public class LunarMenu extends Screen {
             b.setMessage(Component.literal("HUD: " + (Config.hudHidden() ? "Hidden" : "Shown")));
         }).bounds(x, y, w, 20).build());
         y += 26;
-        add(Button.builder(Component.literal("Control Center"), b -> this.minecraft.gui.setScreen(new PanelScreen(this)))
+        add(Button.builder(Component.literal("Control Center"), b -> this.minecraft.setScreen(new PanelScreen(this)))
                 .bounds(x, y, w, 20).build());
         y += 26;
-        add(Button.builder(Component.literal("Gradient Generator"), b -> this.minecraft.gui.setScreen(new GradientScreen(this)))
+        add(Button.builder(Component.literal("Gradient Generator"), b -> this.minecraft.setScreen(new GradientScreen(this)))
                 .bounds(x, y, w, 20).build());
     }
 
@@ -297,6 +297,7 @@ public class LunarMenu extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }
+

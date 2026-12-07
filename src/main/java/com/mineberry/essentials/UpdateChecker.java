@@ -91,10 +91,10 @@ public final class UpdateChecker {
         Result r = result;
         Screen t = title;
         if (popupShown || r == null || !r.updateAvailable() || t == null || skipped(r)) return;
-        if (mc.gui.screen() != t || !Terms.accepted()) return;  // wait until the title screen is free again
+        if (mc.screen != t || !Terms.accepted()) return;  // wait until the title screen is free again
         popupShown = true;
         title = null;
-        mc.gui.setScreen(new UpdateScreen(t, r));
+        mc.setScreen(new UpdateScreen(t, r));
     }
 
     /** The finished result, or null if the check is disabled, still running, or failed (offline, rate limited, no releases). */
@@ -305,3 +305,4 @@ public final class UpdateChecker {
         return out;
     }
 }
+

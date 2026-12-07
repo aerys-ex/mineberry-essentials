@@ -50,7 +50,7 @@ public class RadialMenuScreen extends Screen {
         done = true;
         Minecraft mc = this.minecraft != null ? this.minecraft : Minecraft.getInstance();
         Config.RadialSlice chosen = hovered >= 0 && hovered < slices.size() ? slices.get(hovered) : null;
-        mc.gui.setScreen(null);
+        mc.setScreen(null);
         if (chosen != null) RadialMenuModule.run(mc, chosen);
     }
 
@@ -171,3 +171,4 @@ public class RadialMenuScreen extends Screen {
         return cut >= 0 ? "/" + c.substring(0, cut).trim() + " ..." : "/" + c;
     }
 }
+
