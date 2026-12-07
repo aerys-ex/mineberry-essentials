@@ -77,9 +77,9 @@ public class AirdropModule extends MineBerryModule {
     public void init() {
         instance = this;
         yesKey = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.airdrop_yes", InputConstants.Type.KEY_SYM, InputConstants.KEY_LEFT_BRACKET, MineBerryEssentials.CATEGORY));
+                "key.mineberry_essentials.airdrop_yes", InputConstants.Type.KEYBOARD, InputConstants.KEY_LBRACKET, MineBerryEssentials.CATEGORY));
         noKey = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.airdrop_no", InputConstants.Type.KEY_SYM, InputConstants.KEY_RIGHT_BRACKET, MineBerryEssentials.CATEGORY));
+                "key.mineberry_essentials.airdrop_no", InputConstants.Type.KEYBOARD, InputConstants.KEY_RBRACKET, MineBerryEssentials.CATEGORY));
 
         // system messages only: a player can type anything in chat, but not a server message
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> { if (!overlay) onLine(message.getString()); });
@@ -365,6 +365,7 @@ public class AirdropModule extends MineBerryModule {
         return Optional.of("Okay, no waypoint.");
     }
 }
+
 
 
 

@@ -41,7 +41,7 @@ public class ClanChatModule extends MineBerryModule {
         instance = this;
         toggleKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.toggle_clan",
-                InputConstants.Type.KEY_SYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_J,
                 MineBerryEssentials.CATEGORY));
 
@@ -96,6 +96,7 @@ public class ClanChatModule extends MineBerryModule {
         g.text(font, title, x + 8, y + 6, 0xFF68F09D, true);
     }
 }
+
 
 
 

@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -212,8 +211,7 @@ public class ScreenshotScreen extends Screen {
 
     /** Asks GLFW whether a mouse button is physically down (Minecraft does not track held buttons while a screen is open). */
     private static boolean mouseDown(int button) {
-        long window = Minecraft.getInstance().getWindow().getWindow();
-        return window != 0L && org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, button) == 1;
+        return Inputs.mouseDown(button);
     }
 
     private void handleMouse(int mx, int my) {
@@ -535,6 +533,9 @@ public class ScreenshotScreen extends Screen {
         this.minecraft.gui.setScreen(parent);
     }
 }
+
+
+
 
 
 

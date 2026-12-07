@@ -1,5 +1,7 @@
 package com.mineberry.essentials;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import com.mineberry.essentials.AerionTalk.Msg;
 import com.mineberry.essentials.AerionTalk.Session;
 import com.mineberry.essentials.modules.AirdropModule;
@@ -12,7 +14,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -307,14 +308,11 @@ public class AerionScreen extends Screen {
     // ---------------------------------------------------------------- Enter key
 
     private static boolean enterDown() {
-        long window = Minecraft.getInstance().getWindow().getWindow();
-        return window != 0L && (InputConstants.isKeyDown(window, InputConstants.KEY_ENTER) == 1
-                || InputConstants.isKeyDown(window, InputConstants.KEY_KP_ENTER) == 1);
+        return Inputs.keyDown(InputConstants.KEY_RETURN) || Inputs.keyDown(InputConstants.KEY_NUMPADENTER);
     }
 
     private static boolean mouseDown() {
-        long window = Minecraft.getInstance().getWindow().getWindow();
-        return window != 0L && org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, 0) == 1;
+        return Inputs.mouseDown(0);
     }
 
     private void pollEnter() {
@@ -414,6 +412,10 @@ public class AerionScreen extends Screen {
         this.minecraft.gui.setScreen(parent);
     }
 }
+
+
+
+
 
 
 

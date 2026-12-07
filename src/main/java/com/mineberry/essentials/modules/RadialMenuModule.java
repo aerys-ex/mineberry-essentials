@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Radial menu: hold a key and a pie menu opens around the crosshair with a few quick commands (spawn, tpa,
@@ -36,7 +35,7 @@ public class RadialMenuModule extends MineBerryModule {
     public void init() {
         radialKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.radial_menu",
-                InputConstants.Type.KEY_SYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_V,
                 MineBerryEssentials.CATEGORY));
 
@@ -57,16 +56,14 @@ public class RadialMenuModule extends MineBerryModule {
 
     /** True while the radial key (or mouse button) is physically held down. */
     private boolean held() {
-        long window = Minecraft.getInstance().getWindow().getWindow();
-        if (window == 0L) return false;
         InputConstants.Key bound = KeyMappingHelper.getBoundKeyOf(radialKey);
         int code = bound.getValue();
         if (code < 0) return false;                       // unbound
         if (bound.getType() == InputConstants.Type.MOUSE) {
-            return org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, code) == 1;
+            return com.mineberry.essentials.Inputs.mouseDown(code);
         }
-        if (bound.getType() == InputConstants.Type.KEY_SYM) {
-            return InputConstants.isKeyDown(window, code) == 1;
+        if (bound.getType() == InputConstants.Type.KEYBOARD) {
+            return com.mineberry.essentials.Inputs.keyDown(code);
         }
         return false;
     }
@@ -90,6 +87,8 @@ public class RadialMenuModule extends MineBerryModule {
         if (mc.getConnection() != null) mc.getConnection().sendCommand(command);
     }
 }
+
+
 
 
 

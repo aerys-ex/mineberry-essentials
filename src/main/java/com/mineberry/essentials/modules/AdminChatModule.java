@@ -42,7 +42,7 @@ public class AdminChatModule extends MineBerryModule {
         instance = this;
         toggleKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.toggle_admin",
-                InputConstants.Type.KEY_SYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_K,
                 MineBerryEssentials.CATEGORY));
 
@@ -97,6 +97,7 @@ public class AdminChatModule extends MineBerryModule {
         g.text(font, title, x + 8, y + 6, 0xFFFF8A94, true);
     }
 }
+
 
 
 

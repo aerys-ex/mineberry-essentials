@@ -43,7 +43,7 @@ public class AerionMiniChatModule extends MineBerryModule {
     public void init() {
         instance = this;
         key = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.aerion_chat", InputConstants.Type.KEY_SYM, InputConstants.KEY_GRAVE_ACCENT, MineBerryEssentials.CATEGORY));
+                "key.mineberry_essentials.aerion_chat", InputConstants.Type.KEYBOARD, InputConstants.KEY_GRAVE, MineBerryEssentials.CATEGORY));
         HudElementRegistry.addLast(MineBerryEssentials.id("aerion_toast"), (g, delta) -> drawToast(g));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (key.consumeClick()) {
@@ -61,9 +61,9 @@ public class AerionMiniChatModule extends MineBerryModule {
     /** The GLFW key code that closes the chat again: the open key, wherever the player bound it. */
     public static int closeKeyCode() {
         AerionMiniChatModule m = instance;
-        if (m == null) return InputConstants.KEY_GRAVE_ACCENT;
+        if (m == null) return InputConstants.KEY_GRAVE;
         InputConstants.Key bound = KeyMappingHelper.getBoundKeyOf(m.key);
-        return bound.getType() == InputConstants.Type.KEY_SYM && bound.getValue() >= 0 ? bound.getValue() : InputConstants.KEY_GRAVE_ACCENT;
+        return bound.getType() == InputConstants.Type.KEYBOARD && bound.getValue() >= 0 ? bound.getValue() : InputConstants.KEY_GRAVE;
     }
 
     /**
@@ -72,9 +72,9 @@ public class AerionMiniChatModule extends MineBerryModule {
      */
     public static boolean closesWithKey() {
         int code = closeKeyCode();
-        boolean typesCharacter = (code >= InputConstants.KEY_SPACE && code < InputConstants.KEY_GRAVE_ACCENT)
-                || code == InputConstants.KEY_WORLD_1 || code == InputConstants.KEY_WORLD_2
-                || (code >= InputConstants.KEY_KP_0 && code <= InputConstants.KEY_KP_EQUAL);
+        boolean typesCharacter = (code >= InputConstants.KEY_SPACE && code < InputConstants.KEY_GRAVE)
+                || code == -1 || code == -1
+                || (code >= InputConstants.KEY_NUMPAD0 && code <= InputConstants.KEY_NUMPADEQUALS);
         return !typesCharacter;
     }
 
@@ -138,6 +138,7 @@ public class AerionMiniChatModule extends MineBerryModule {
         for (String s : lines) { g.text(font, s, x + 12, ty, 0xFFFFFFFF, false); ty += 10; }
     }
 }
+
 
 
 

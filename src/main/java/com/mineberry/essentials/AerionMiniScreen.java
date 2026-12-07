@@ -1,5 +1,7 @@
 package com.mineberry.essentials;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import com.mineberry.essentials.modules.AerionMiniChatModule;
 import com.mineberry.essentials.modules.AirdropParser;
 import com.mineberry.essentials.modules.ServerStats;
@@ -8,7 +10,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,17 +79,15 @@ public class AerionMiniScreen extends Screen {
     // ---------------------------------------------------------------- keys
 
     private static boolean down(int key) {
-        long window = Minecraft.getInstance().getWindow().getWindow();
-        return window != 0L && InputConstants.isKeyDown(window, key) == 1;
+        return Inputs.keyDown(key);
     }
 
     private static boolean enterDown() {
-        return down(InputConstants.KEY_ENTER) || down(InputConstants.KEY_KP_ENTER);
+        return down(InputConstants.KEY_RETURN) || down(InputConstants.KEY_NUMPADENTER);
     }
 
     private static boolean mouseDown() {
-        long window = Minecraft.getInstance().getWindow().getWindow();
-        return window != 0L && org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, 0) == 1;
+        return Inputs.mouseDown(0);
     }
 
     private static boolean closeDown() {
@@ -250,6 +249,10 @@ public class AerionMiniScreen extends Screen {
         Minecraft.getInstance().gui.setScreen(null);
     }
 }
+
+
+
+
 
 
 

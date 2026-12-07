@@ -22,7 +22,7 @@ public class QuickReplyModule extends MineBerryModule {
     public void init() {
         quickReplyKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.quick_reply",
-                InputConstants.Type.KEY_SYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_R,
                 MineBerryEssentials.CATEGORY));
 
@@ -34,6 +34,7 @@ public class QuickReplyModule extends MineBerryModule {
         });
     }
 }
+
 
 
 

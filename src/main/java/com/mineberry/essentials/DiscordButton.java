@@ -61,7 +61,7 @@ public final class DiscordButton {
 
         Card(int x, int y, int w, int h) {
             super(x, y, w, h, Component.literal("Join our Discord"),
-                    b -> net.minecraft.util.Util.getPlatform().openUri(INVITE.toString()), DEFAULT_NARRATION);
+                    b -> Links.open(INVITE.toString()), DEFAULT_NARRATION);
         }
 
         // NOTE: the one method that depends on the 26.2 widget render API (like the blit line in ScreenshotScreen).
@@ -103,4 +103,5 @@ public final class DiscordButton {
         }
     }
 }
+
 

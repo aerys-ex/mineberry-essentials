@@ -54,10 +54,10 @@ public class UpdateScreen extends Screen {
 
         // the popup stays open after a click, so the player can still pick the other site
         add(Button.builder(Component.literal("GitHub"), button ->
-                net.minecraft.util.Util.getPlatform().openUri(update.url()))
+                Links.open(update.url()))
                 .bounds(left, linkY, btnW, BTN_H).build());
         add(Button.builder(Component.literal("Modrinth"), button ->
-                net.minecraft.util.Util.getPlatform().openUri(UpdateChecker.modrinthUrl()))
+                Links.open(UpdateChecker.modrinthUrl()))
                 .bounds(right - btnW, linkY, btnW, BTN_H).build());
         add(Button.builder(Component.literal("Later"), button -> onClose())
                 .bounds(left, laterY, right - left, BTN_H).build());
@@ -114,4 +114,5 @@ public class UpdateScreen extends Screen {
         this.minecraft.gui.setScreen(parent);
     }
 }
+
 

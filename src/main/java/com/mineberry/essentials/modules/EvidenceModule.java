@@ -130,13 +130,13 @@ public class EvidenceModule extends MineBerryModule {
     public void init() {
         confirmKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.confirm_abuse",
-                InputConstants.Type.KEY_SYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_MINUS,
                 MineBerryEssentials.CATEGORY));
         skipKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.skip_abuse",
-                InputConstants.Type.KEY_SYM,
-                InputConstants.KEY_EQUAL,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_EQUALS,
                 MineBerryEssentials.CATEGORY));
 
         HudElementRegistry.addLast(MineBerryEssentials.id("abuse_alert"), (g, delta) -> drawAlert(g));
@@ -494,6 +494,7 @@ public class EvidenceModule extends MineBerryModule {
         return b.toString();
     }
 }
+
 
 
 

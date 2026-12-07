@@ -41,7 +41,7 @@ public class PartyChatModule extends MineBerryModule {
         instance = this;
         toggleKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.toggle_party",
-                InputConstants.Type.KEY_SYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_X,
                 MineBerryEssentials.CATEGORY));
 
@@ -96,6 +96,7 @@ public class PartyChatModule extends MineBerryModule {
         g.text(font, title, x + 8, y + 6, 0xFF8FDBFF, true);
     }
 }
+
 
 
 

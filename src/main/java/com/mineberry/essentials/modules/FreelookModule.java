@@ -34,8 +34,8 @@ public class FreelookModule extends MineBerryModule {
     public void init() {
         key = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.freelook",
-                InputConstants.Type.KEY_SYM,
-                InputConstants.KEY_LEFT_ALT,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_LALT,
                 MineBerryEssentials.CATEGORY));
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
     }
@@ -76,6 +76,7 @@ public class FreelookModule extends MineBerryModule {
         pitch = Math.max(-90.0F, Math.min(90.0F, pitch + (float) dy * 0.15F));
     }
 }
+
 
 
 

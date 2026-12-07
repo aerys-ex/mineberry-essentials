@@ -19,7 +19,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 import java.util.regex.Pattern;
@@ -150,7 +149,7 @@ public class SafeLogoutModule extends MineBerryModule {
     private String pvpModeSource, combatEndSource;
 
     private boolean closeHookInstalled;
-    private net.minecraft.client.Window.CloseCallback closeCallback;      // kept so it is never garbage collected
+    private Runnable closeCallback;      // kept so it is never garbage collected
     private Guard guard;                                // the pause menu currently open, if any
 
     /** The vanilla Disconnect button and the look-alike that stands in front of it. */
@@ -357,27 +356,27 @@ public class SafeLogoutModule extends MineBerryModule {
 
     // ---------------------------------------------------------------- window close (X button / Alt+F4)
 
-    /** Hooks the window's close request once, on the render thread. A cancelled request is undone the way GLFW intends. */
+    /** Hooks the window's close request once, on the render thread. */
     private void installCloseHook() {
         if (closeHookInstalled) return;
         var window = Minecraft.getInstance().getWindow();
-        if (window.getWindow() == 0L) return;               // not ready yet, try again next tick
+        if (window == null) return;                         // not ready yet, try again next tick
         closeHookInstalled = true;
-        closeCallback = w -> {
+        closeCallback = () -> {
             Minecraft mc = Minecraft.getInstance();
-            if (!guarding(mc)) return false;
+            if (!guarding(mc)) return;
             long now = Clock.ms();
             boolean block = Config.safeLogoutMode().equals("block");
-            if (!block && closeArmedUntil > now) return false; // second try in time: let it close
+            if (!block && closeArmedUntil > now) return;    // second try in time: let it close
+            window.shouldClose = false;                     // cancel this close request
             if (block) {
                 say(mc, "You're in PvP mode - can't close the game until the server says you're out (or press Esc and click \"I'm safe - unlock\")", ChatFormatting.RED);
             } else {
                 closeArmedUntil = now + ARM_MS;
                 say(mc, "You're in PvP mode! Close again within " + (ARM_MS / 1000) + "s to quit anyway", ChatFormatting.RED);
             }
-            return true; // cancel this close request
         };
-        window.setCloseCallback(closeCallback);
+        window.setWindowCloseCallback(closeCallback);
     }
 
     // ---------------------------------------------------------------- HUD + helpers
@@ -440,4 +439,6 @@ public class SafeLogoutModule extends MineBerryModule {
         if (!nowEnabled) reset();
     }
 }
+
+
 

@@ -68,13 +68,13 @@ public class ScreenshotModule extends MineBerryModule {
     public void init() {
         shotKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.screenshot",
-                InputConstants.Type.KEY_SYM,
-                InputConstants.KEY_UNKNOWN,         // F2 does the job through the watcher below; this is an optional extra key
+                InputConstants.Type.KEYBOARD,
+                -1,         // F2 does the job through the watcher below; this is an optional extra key
                 MineBerryEssentials.CATEGORY));
         menuKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.screenshots_menu",
-                InputConstants.Type.KEY_SYM,
-                InputConstants.KEY_UNKNOWN,
+                InputConstants.Type.KEYBOARD,
+                -1,
                 MineBerryEssentials.CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -358,6 +358,7 @@ public class ScreenshotModule extends MineBerryModule {
         });
     }
 }
+
 
 
 

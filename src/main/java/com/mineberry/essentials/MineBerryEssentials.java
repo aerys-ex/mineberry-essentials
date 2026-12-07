@@ -65,8 +65,8 @@ public class MineBerryEssentials implements ClientModInitializer {
 
 		openPanelKey = Terms.registerKey(new KeyMapping(
 				"key.mineberry_essentials.open_panel",
-				InputConstants.Type.KEY_SYM,
-				InputConstants.KEY_RIGHT_CONTROL,
+				InputConstants.Type.KEYBOARD,
+				InputConstants.KEY_RCONTROL,
 				CATEGORY));
 
 		// To add a new feature: create a MineBerryModule subclass and register it here.
@@ -137,6 +137,7 @@ public class MineBerryEssentials implements ClientModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 }
+
 
 
 

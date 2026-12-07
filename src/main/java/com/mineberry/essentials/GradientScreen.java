@@ -1,5 +1,7 @@
 package com.mineberry.essentials;
 
+import net.minecraft.client.Minecraft;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -8,7 +10,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -403,8 +404,7 @@ public class GradientScreen extends Screen {
     // ---------------------------------------------------------------- color picker
 
     private static boolean mouseDown(int button) {
-        long window = Minecraft.getInstance().getWindow().getWindow();
-        return window != 0L && org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, button) == 1;
+        return Inputs.mouseDown(button);
     }
 
     private void layoutPopup() {
@@ -626,6 +626,10 @@ public class GradientScreen extends Screen {
         this.minecraft.gui.setScreen(parent);
     }
 }
+
+
+
+
 
 
 

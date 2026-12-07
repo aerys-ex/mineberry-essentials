@@ -28,7 +28,7 @@ public class MineBerryHudClient implements ClientModInitializer {
         registered = true;
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("mineberry_essentials", "client_menu"));
         openMenu = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.client_menu", InputConstants.Type.KEY_SYM, InputConstants.KEY_RSHIFT, category));
+                "key.mineberry_essentials.client_menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, category));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
@@ -37,4 +37,5 @@ public class MineBerryHudClient implements ClientModInitializer {
         });
     }
 }
+
 

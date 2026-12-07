@@ -43,7 +43,7 @@ public class ChatSearchModule extends MineBerryModule {
     public void init() {
         searchKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.chat_search",
-                InputConstants.Type.KEY_SYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_F8,
                 MineBerryEssentials.CATEGORY));
 
@@ -108,6 +108,7 @@ public class ChatSearchModule extends MineBerryModule {
         synchronized (LINES) { return LINES.size(); }
     }
 }
+
 
 
 
