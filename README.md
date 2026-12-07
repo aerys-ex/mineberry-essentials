@@ -17,7 +17,7 @@ Chat shortcuts, safety tools, tournament mode, evidence reports, waypoints, a gr
 <br>
 
 ![Version](https://img.shields.io/badge/version-1.9.0-e76f00)
-![Minecraft](https://img.shields.io/badge/Minecraft-26.2-62b47a)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.11-62b47a)
 ![Loader](https://img.shields.io/badge/Fabric-0.20.1%2B-dbd0b4)
 ![Java](https://img.shields.io/badge/Java-25%2B-e76f00)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-blue)
@@ -654,10 +654,12 @@ All keys can be rebound under *Options > Controls > Key Binds*. The Gradient Gen
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for Minecraft 26.2.
-2. Download [Fabric API](https://modrinth.com/mod/fabric-api) and make sure you are running Java 25 or newer.
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for Minecraft 1.21.11.
+2. Download [Fabric API](https://modrinth.com/mod/fabric-api) and make sure you are running Java 21 or newer.
 3. Put both Fabric API and **MineBerry - Essentials** into your `mods` folder.
 4. Launch the game and join the server.
+
+This branch is the **Minecraft 1.21.11** build. Every Minecraft version has its own release on the [releases page](https://github.com/aerys-ex/mineberry-essentials/releases) — download the one that matches your game version.
 
 *Mod Menu* is supported if you want quick access to the settings.
 
@@ -665,10 +667,10 @@ All keys can be rebound under *Options > Controls > Key Binds*. The Gradient Gen
 
 | Requirement | Version |
 |---|---|
-| Minecraft | 26.2 |
+| Minecraft | 1.21.11 |
 | Fabric Loader | 0.20.1 or newer |
 | Fabric API | Required |
-| Java | 25 or newer |
+| Java | 21 or newer |
 | Mod Menu | Optional |
 
 ---
