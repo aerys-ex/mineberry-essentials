@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.mineberry.essentials'
-version = '1.9.0'
+version = '1.9.0+26.2'
 
 java {
     toolchain {
