@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Freelook: hold Alt and move the mouse to look around your character without turning it (like Lunar Client).
@@ -35,8 +34,8 @@ public class FreelookModule extends MineBerryModule {
     public void init() {
         key = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.freelook",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_LEFT_ALT,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_LEFT_ALT,
                 MineBerryEssentials.CATEGORY));
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
     }
@@ -77,3 +76,6 @@ public class FreelookModule extends MineBerryModule {
         pitch = Math.max(-90.0F, Math.min(90.0F, pitch + (float) dy * 0.15F));
     }
 }
+
+
+

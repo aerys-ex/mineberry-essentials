@@ -33,7 +33,6 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
-import org.lwjgl.glfw.GLFW;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -131,13 +130,13 @@ public class EvidenceModule extends MineBerryModule {
     public void init() {
         confirmKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.confirm_abuse",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_MINUS,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_MINUS,
                 MineBerryEssentials.CATEGORY));
         skipKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.skip_abuse",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_EQUAL,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_EQUAL,
                 MineBerryEssentials.CATEGORY));
 
         HudElementRegistry.addLast(MineBerryEssentials.id("abuse_alert"), (g, delta) -> drawAlert(g));
@@ -495,3 +494,6 @@ public class EvidenceModule extends MineBerryModule {
         return b.toString();
     }
 }
+
+
+

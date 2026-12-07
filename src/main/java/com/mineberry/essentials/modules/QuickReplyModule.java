@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.ChatScreen;
-import org.lwjgl.glfw.GLFW;
 
 /** Press R (rebindable) to open chat with "/r " already typed. Has its own switch in the panel. */
 public class QuickReplyModule extends MineBerryModule {
@@ -23,8 +22,8 @@ public class QuickReplyModule extends MineBerryModule {
     public void init() {
         quickReplyKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.quick_reply",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_R,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_R,
                 MineBerryEssentials.CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -35,3 +34,6 @@ public class QuickReplyModule extends MineBerryModule {
         });
     }
 }
+
+
+

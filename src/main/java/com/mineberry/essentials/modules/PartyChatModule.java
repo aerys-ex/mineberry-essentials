@@ -15,7 +15,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Press X (rebindable) to switch between MAIN chat (normal) and PARTY chat (mini games).
@@ -42,8 +41,8 @@ public class PartyChatModule extends MineBerryModule {
         instance = this;
         toggleKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.toggle_party",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_X,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_X,
                 MineBerryEssentials.CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -97,3 +96,6 @@ public class PartyChatModule extends MineBerryModule {
         g.text(font, title, x + 8, y + 6, 0xFF8FDBFF, true);
     }
 }
+
+
+

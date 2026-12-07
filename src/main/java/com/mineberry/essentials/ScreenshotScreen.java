@@ -138,8 +138,8 @@ public class ScreenshotScreen extends Screen {
         px = (this.width - pw) / 2;
         py = Math.max(6, (this.height - ph) / 2);
 
-        prevLeft = mouseDown(GLFW.GLFW_MOUSE_BUTTON_LEFT);                // the click that opened this screen must not select
-        prevRight = mouseDown(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+        prevLeft = mouseDown(0);                // the click that opened this screen must not select
+        prevRight = mouseDown(1);
 
         this.addRenderableOnly((g, mouseX, mouseY, delta) -> {
             uploadReady();
@@ -212,13 +212,13 @@ public class ScreenshotScreen extends Screen {
 
     /** Asks GLFW whether a mouse button is physically down (Minecraft does not track held buttons while a screen is open). */
     private static boolean mouseDown(int button) {
-        long window = GLFW.glfwGetCurrentContext();
-        return window != 0L && GLFW.glfwGetMouseButton(window, button) == GLFW.GLFW_PRESS;
+        long window = Minecraft.getInstance().getWindow().getWindow();
+        return window != 0L && org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, button) == 1;
     }
 
     private void handleMouse(int mx, int my) {
-        boolean left = mouseDown(GLFW.GLFW_MOUSE_BUTTON_LEFT);
-        boolean right = mouseDown(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+        boolean left = mouseDown(0);
+        boolean right = mouseDown(1);
         boolean leftPress = left && !prevLeft, rightPress = right && !prevRight;
         prevLeft = left;
         prevRight = right;
@@ -535,3 +535,8 @@ public class ScreenshotScreen extends Screen {
         this.minecraft.gui.setScreen(parent);
     }
 }
+
+
+
+
+

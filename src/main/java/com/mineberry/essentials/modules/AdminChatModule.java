@@ -15,7 +15,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Press K (rebindable) to switch between MAIN chat (normal) and ADMIN chat.
@@ -43,8 +42,8 @@ public class AdminChatModule extends MineBerryModule {
         instance = this;
         toggleKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.toggle_admin",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_K,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_K,
                 MineBerryEssentials.CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -98,3 +97,6 @@ public class AdminChatModule extends MineBerryModule {
         g.text(font, title, x + 8, y + 6, 0xFFFF8A94, true);
     }
 }
+
+
+

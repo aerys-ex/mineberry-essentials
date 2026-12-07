@@ -47,8 +47,8 @@ public class HudEditScreen extends Screen {
         this.addRenderableOnly((g, mx, my, d) -> Ui.ghostAll(this));   // first thing drawn: hides the vanilla buttons before THEY are drawn (no flash on open)
         widgets.clear();
         grabbed = null;
-        prevLeft = mouseDown(GLFW.GLFW_MOUSE_BUTTON_LEFT);   // the click that opened this screen must not start a drag
-        prevRight = mouseDown(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+        prevLeft = mouseDown(0);   // the click that opened this screen must not start a drag
+        prevRight = mouseDown(1);
 
         this.addRenderableOnly((g, mx, my, d) -> {
             Ui.fill(g, 0, 0, this.width, this.height, Ui.DIM);
@@ -131,13 +131,13 @@ public class HudEditScreen extends Screen {
 
     /** Asks GLFW whether a mouse button is physically down (Minecraft does not track held buttons while a screen is open). */
     private static boolean mouseDown(int button) {
-        long window = GLFW.glfwGetCurrentContext();
-        return window != 0L && GLFW.glfwGetMouseButton(window, button) == GLFW.GLFW_PRESS;
+        long window = Minecraft.getInstance().getWindow().getWindow();
+        return window != 0L && org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, button) == 1;
     }
 
     private void handleMouse(int mx, int my) {
-        boolean left = mouseDown(GLFW.GLFW_MOUSE_BUTTON_LEFT);
-        boolean right = mouseDown(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+        boolean left = mouseDown(0);
+        boolean right = mouseDown(1);
         boolean overButton = false;
         for (AbstractWidget b : widgets) if (b.isMouseOver(mx, my)) overButton = true;
 
@@ -265,3 +265,8 @@ public class HudEditScreen extends Screen {
         this.minecraft.gui.setScreen(parent);
     }
 }
+
+
+
+
+

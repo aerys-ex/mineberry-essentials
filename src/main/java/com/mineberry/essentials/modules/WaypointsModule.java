@@ -19,7 +19,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,9 +57,9 @@ public class WaypointsModule extends MineBerryModule {
     @Override
     public void init() {
         addKey = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.add_waypoint", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, MineBerryEssentials.CATEGORY));
+                "key.mineberry_essentials.add_waypoint", InputConstants.Type.KEY_SYM, InputConstants.KEY_B, MineBerryEssentials.CATEGORY));
         menuKey = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.waypoint_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, MineBerryEssentials.CATEGORY));
+                "key.mineberry_essentials.waypoint_menu", InputConstants.Type.KEY_SYM, InputConstants.KEY_N, MineBerryEssentials.CATEGORY));
 
         HudElementRegistry.addLast(MineBerryEssentials.id("waypoints_hud"), (g, delta) -> drawHud(g));
         LevelRenderEvents.BEFORE_GIZMOS.register(context -> render());
@@ -203,3 +202,6 @@ public class WaypointsModule extends MineBerryModule {
         return right ? "\u2198" : "\u2199";
     }
 }
+
+
+

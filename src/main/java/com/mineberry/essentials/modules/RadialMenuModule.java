@@ -36,8 +36,8 @@ public class RadialMenuModule extends MineBerryModule {
     public void init() {
         radialKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.radial_menu",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_V,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_V,
                 MineBerryEssentials.CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
@@ -57,16 +57,16 @@ public class RadialMenuModule extends MineBerryModule {
 
     /** True while the radial key (or mouse button) is physically held down. */
     private boolean held() {
-        long window = GLFW.glfwGetCurrentContext();
+        long window = Minecraft.getInstance().getWindow().getWindow();
         if (window == 0L) return false;
         InputConstants.Key bound = KeyMappingHelper.getBoundKeyOf(radialKey);
         int code = bound.getValue();
         if (code < 0) return false;                       // unbound
         if (bound.getType() == InputConstants.Type.MOUSE) {
-            return GLFW.glfwGetMouseButton(window, code) == GLFW.GLFW_PRESS;
+            return org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, code) == 1;
         }
-        if (bound.getType() == InputConstants.Type.KEYSYM) {
-            return GLFW.glfwGetKey(window, code) == GLFW.GLFW_PRESS;
+        if (bound.getType() == InputConstants.Type.KEY_SYM) {
+            return InputConstants.isKeyDown(window, code) == 1;
         }
         return false;
     }
@@ -90,3 +90,8 @@ public class RadialMenuModule extends MineBerryModule {
         if (mc.getConnection() != null) mc.getConnection().sendCommand(command);
     }
 }
+
+
+
+
+

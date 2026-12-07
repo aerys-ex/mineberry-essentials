@@ -15,7 +15,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -78,9 +77,9 @@ public class AirdropModule extends MineBerryModule {
     public void init() {
         instance = this;
         yesKey = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.airdrop_yes", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_BRACKET, MineBerryEssentials.CATEGORY));
+                "key.mineberry_essentials.airdrop_yes", InputConstants.Type.KEY_SYM, InputConstants.KEY_LEFT_BRACKET, MineBerryEssentials.CATEGORY));
         noKey = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.airdrop_no", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_BRACKET, MineBerryEssentials.CATEGORY));
+                "key.mineberry_essentials.airdrop_no", InputConstants.Type.KEY_SYM, InputConstants.KEY_RIGHT_BRACKET, MineBerryEssentials.CATEGORY));
 
         // system messages only: a player can type anything in chat, but not a server message
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> { if (!overlay) onLine(message.getString()); });
@@ -366,3 +365,6 @@ public class AirdropModule extends MineBerryModule {
         return Optional.of("Okay, no waypoint.");
     }
 }
+
+
+

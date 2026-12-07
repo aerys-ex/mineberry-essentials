@@ -15,7 +15,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Press J (rebindable) to switch between MAIN chat (normal) and CLAN chat.
@@ -42,8 +41,8 @@ public class ClanChatModule extends MineBerryModule {
         instance = this;
         toggleKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.toggle_clan",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_J,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_J,
                 MineBerryEssentials.CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -97,3 +96,6 @@ public class ClanChatModule extends MineBerryModule {
         g.text(font, title, x + 8, y + 6, 0xFF68F09D, true);
     }
 }
+
+
+

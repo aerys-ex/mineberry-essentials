@@ -307,14 +307,14 @@ public class AerionScreen extends Screen {
     // ---------------------------------------------------------------- Enter key
 
     private static boolean enterDown() {
-        long window = GLFW.glfwGetCurrentContext();
-        return window != 0L && (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_ENTER) == GLFW.GLFW_PRESS
-                || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_KP_ENTER) == GLFW.GLFW_PRESS);
+        long window = Minecraft.getInstance().getWindow().getWindow();
+        return window != 0L && (InputConstants.isKeyDown(window, InputConstants.KEY_ENTER) == 1
+                || InputConstants.isKeyDown(window, InputConstants.KEY_KP_ENTER) == 1);
     }
 
     private static boolean mouseDown() {
-        long window = GLFW.glfwGetCurrentContext();
-        return window != 0L && GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+        long window = Minecraft.getInstance().getWindow().getWindow();
+        return window != 0L && org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, 0) == 1;
     }
 
     private void pollEnter() {
@@ -414,3 +414,9 @@ public class AerionScreen extends Screen {
         this.minecraft.gui.setScreen(parent);
     }
 }
+
+
+
+
+
+

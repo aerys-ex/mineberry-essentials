@@ -11,7 +11,6 @@ import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -44,8 +43,8 @@ public class ChatSearchModule extends MineBerryModule {
     public void init() {
         searchKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.chat_search",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_F8,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_F8,
                 MineBerryEssentials.CATEGORY));
 
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> { if (!overlay) record(message); });
@@ -109,3 +108,6 @@ public class ChatSearchModule extends MineBerryModule {
         synchronized (LINES) { return LINES.size(); }
     }
 }
+
+
+

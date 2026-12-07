@@ -16,7 +16,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.File;
 import java.io.IOException;
@@ -69,13 +68,13 @@ public class ScreenshotModule extends MineBerryModule {
     public void init() {
         shotKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.screenshot",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,         // F2 does the job through the watcher below; this is an optional extra key
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_UNKNOWN,         // F2 does the job through the watcher below; this is an optional extra key
                 MineBerryEssentials.CATEGORY));
         menuKey = Terms.registerKey(new KeyMapping(
                 "key.mineberry_essentials.screenshots_menu",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.Type.KEY_SYM,
+                InputConstants.KEY_UNKNOWN,
                 MineBerryEssentials.CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -359,3 +358,6 @@ public class ScreenshotModule extends MineBerryModule {
         });
     }
 }
+
+
+

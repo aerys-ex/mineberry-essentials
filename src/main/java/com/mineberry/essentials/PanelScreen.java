@@ -293,10 +293,10 @@ public class PanelScreen extends Screen {
                 .bounds(left, uy, 120, BTN_H).build());
         updateBtn = addPlain(Button.builder(Component.literal("GitHub"), button -> {
             UpdateChecker.Result r = UpdateChecker.result();
-            if (r != null) net.minecraft.util.Util.getPlatform().openUri(java.net.URI.create(r.url()));
+            if (r != null) net.minecraft.util.Util.getPlatform().openUri(r.url());
         }).bounds(right - 130, uy, 60, BTN_H).build());
         modrinthBtn = addPlain(Button.builder(Component.literal("Modrinth"), button ->
-                net.minecraft.util.Util.getPlatform().openUri(java.net.URI.create(UpdateChecker.modrinthUrl())))
+                net.minecraft.util.Util.getPlatform().openUri(UpdateChecker.modrinthUrl()))
                 .bounds(right - 66, uy, 66, BTN_H).build());
         updateBtn.visible = false;
         modrinthBtn.visible = false;

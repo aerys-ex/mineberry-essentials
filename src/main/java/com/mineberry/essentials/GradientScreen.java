@@ -107,7 +107,7 @@ public class GradientScreen extends Screen {
         java.util.Arrays.fill(hexBoxes, null);
         pick = -1;
         drag = 0;
-        prevLeft = mouseDown(GLFW.GLFW_MOUSE_BUTTON_LEFT);   // the click that opened this screen must not count
+        prevLeft = mouseDown(0);   // the click that opened this screen must not count
 
         pw = Math.min(PANEL_W, this.width - 20);
         textLabelY = HEADER_H + 10;
@@ -403,8 +403,8 @@ public class GradientScreen extends Screen {
     // ---------------------------------------------------------------- color picker
 
     private static boolean mouseDown(int button) {
-        long window = GLFW.glfwGetCurrentContext();
-        return window != 0L && GLFW.glfwGetMouseButton(window, button) == GLFW.GLFW_PRESS;
+        long window = Minecraft.getInstance().getWindow().getWindow();
+        return window != 0L && org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, button) == 1;
     }
 
     private void layoutPopup() {
@@ -483,7 +483,7 @@ public class GradientScreen extends Screen {
     }
 
     private void handleMouse(int mx, int my) {
-        boolean left = mouseDown(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+        boolean left = mouseDown(0);
         boolean press = left && !prevLeft;
         prevLeft = left;
 
@@ -626,3 +626,7 @@ public class GradientScreen extends Screen {
         this.minecraft.gui.setScreen(parent);
     }
 }
+
+
+
+

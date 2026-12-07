@@ -31,7 +31,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -66,8 +65,8 @@ public class MineBerryEssentials implements ClientModInitializer {
 
 		openPanelKey = Terms.registerKey(new KeyMapping(
 				"key.mineberry_essentials.open_panel",
-				InputConstants.Type.KEYSYM,
-				GLFW.GLFW_KEY_RIGHT_CONTROL,
+				InputConstants.Type.KEY_SYM,
+				InputConstants.KEY_RIGHT_CONTROL,
 				CATEGORY));
 
 		// To add a new feature: create a MineBerryModule subclass and register it here.
@@ -138,3 +137,6 @@ public class MineBerryEssentials implements ClientModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 }
+
+
+

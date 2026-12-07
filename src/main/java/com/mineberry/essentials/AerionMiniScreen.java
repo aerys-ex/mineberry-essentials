@@ -78,17 +78,17 @@ public class AerionMiniScreen extends Screen {
     // ---------------------------------------------------------------- keys
 
     private static boolean down(int key) {
-        long window = GLFW.glfwGetCurrentContext();
-        return window != 0L && GLFW.glfwGetKey(window, key) == GLFW.GLFW_PRESS;
+        long window = Minecraft.getInstance().getWindow().getWindow();
+        return window != 0L && InputConstants.isKeyDown(window, key) == 1;
     }
 
     private static boolean enterDown() {
-        return down(GLFW.GLFW_KEY_ENTER) || down(GLFW.GLFW_KEY_KP_ENTER);
+        return down(InputConstants.KEY_ENTER) || down(InputConstants.KEY_KP_ENTER);
     }
 
     private static boolean mouseDown() {
-        long window = GLFW.glfwGetCurrentContext();
-        return window != 0L && GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+        long window = Minecraft.getInstance().getWindow().getWindow();
+        return window != 0L && org.lwjgl.glfw.GLFW.glfwGetMouseButton(window, 0) == 1;
     }
 
     private static boolean closeDown() {
@@ -250,3 +250,9 @@ public class AerionMiniScreen extends Screen {
         Minecraft.getInstance().gui.setScreen(null);
     }
 }
+
+
+
+
+
+

@@ -66,7 +66,7 @@ public final class LunarHud {
     private static void registerKeys() {
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("mineberry_essentials", "lunar_menu"));
         KeyMapping openMenu = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.lunar_menu", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, category));
+                "key.mineberry_essentials.lunar_menu", InputConstants.Type.KEY_SYM, InputConstants.KEY_RSHIFT, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
                 if (client.gui.screen() == null) client.gui.setScreen(new LunarMenu(null));
@@ -145,3 +145,4 @@ public final class LunarHud {
         Config.setActiveProfile(name);
     }
 }
+
