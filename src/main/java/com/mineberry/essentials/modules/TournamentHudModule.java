@@ -120,8 +120,8 @@ public class TournamentHudModule extends MineBerryModule {
             String text = nowEnabled
                     ? (noFriends ? "Tournament HUD ON - add your friends with the gear button on its card" : "Tournament HUD ON")
                     : "Tournament HUD OFF";
-            mc.player.sendSystemMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
-                    .append(Component.literal(text).withStyle(nowEnabled ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
+            mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+                    .append(Component.literal(text).withStyle(nowEnabled ? ChatFormatting.GREEN : ChatFormatting.GRAY)), false);
         });
     }
 

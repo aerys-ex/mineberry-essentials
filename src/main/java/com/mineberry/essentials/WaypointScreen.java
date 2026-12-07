@@ -2,7 +2,7 @@ package com.mineberry.essentials;
 
 import com.mineberry.essentials.modules.WaypointsModule;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -155,7 +155,7 @@ public class WaypointScreen extends Screen {
 
     // ---------------------------------------------------------------- drawing
 
-    private void drawDecor(GuiGraphicsExtractor g) {
+    private void drawDecor(GuiGraphics g) {
         int left = px + MARGIN, right = px + pw - MARGIN;
 
         Ui.fill(g, 0, 0, this.width, this.height, Ui.DIM);
@@ -212,6 +212,6 @@ public class WaypointScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

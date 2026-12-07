@@ -6,7 +6,7 @@ import com.mineberry.essentials.Terms;
 import com.mineberry.essentials.MineBerryModule;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.KeyMapping;
@@ -54,8 +54,8 @@ public class ChatSearchModule extends MineBerryModule {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (searchKey.consumeClick()) {
-                if (enabled() && client.player != null && client.gui.screen() == null) {
-                    client.gui.setScreen(new ChatSearchScreen(null));
+                if (enabled() && client.player != null && client.screen == null) {
+                    client.setScreen(new ChatSearchScreen(null));
                 }
             }
         });

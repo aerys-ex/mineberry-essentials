@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
@@ -290,7 +290,7 @@ public class SafeLogoutModule extends MineBerryModule {
     /** Swaps the Disconnect button for a look-alike at the same spot; syncPauseGuard decides which of the two shows. */
     private void installGuard(Screen screen) {
         guard = null;
-        List<AbstractWidget> buttons = Screens.getWidgets(screen);
+        List<AbstractWidget> buttons = Screens.getButtons(screen);
         Button original = null;
         for (AbstractWidget widget : buttons) {
             if (widget instanceof Button button && isQuitLabel(button.getMessage().getString())) { original = button; break; }
@@ -325,7 +325,7 @@ public class SafeLogoutModule extends MineBerryModule {
     /** Called every tick: shows the real button when it is safe (or armed), the look-alike when it is not. */
     private void syncPauseGuard(Minecraft mc) {
         Guard g = guard;
-        if (g == null || mc.gui.screen() != g.screen) return;
+        if (g == null || mc.screen != g.screen) return;
 
         long now = Clock.ms();
         boolean guarded = guarding(mc);
@@ -385,7 +385,7 @@ public class SafeLogoutModule extends MineBerryModule {
 
     // ---------------------------------------------------------------- HUD + helpers
 
-    private void drawHud(GuiGraphicsExtractor g) {
+    private void drawHud(GuiGraphics g) {
         if (MineBerryEssentials.hudHidden() || !enabled()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.isLocalServer() || !inCombat()) return;
@@ -400,15 +400,15 @@ public class SafeLogoutModule extends MineBerryModule {
             g.fill(x, y, x + w, y + 29, 0xE0341212);
             g.fill(x + w - 3, y, x + w, y + 29, 0xFFFF4D4D);
         }
-        g.text(font, title, x + 8, y + 5, 0xFFFF7A7A, true);
-        g.text(font, subtitle, x + 8, y + 17, 0xFFE0E0E0, false);
+        g.drawString(font, title, x + 8, y + 5, 0xFFFF7A7A, true);
+        g.drawString(font, subtitle, x + 8, y + 17, 0xFFE0E0E0, false);
     }
 
     private static void say(Minecraft mc, String text, ChatFormatting color) {
         mc.execute(() -> {
             if (mc.player == null) return;
-            mc.player.sendSystemMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
-                    .append(Component.literal(text).withStyle(color)));
+            mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+                    .append(Component.literal(text).withStyle(color)), false);
         });
     }
 

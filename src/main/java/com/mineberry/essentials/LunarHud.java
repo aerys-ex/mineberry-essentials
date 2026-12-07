@@ -2,14 +2,14 @@ package com.mineberry.essentials;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 
 import java.time.LocalTime;
@@ -69,14 +69,14 @@ public final class LunarHud {
                 "key.mineberry_essentials.lunar_menu", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
-                if (client.gui.screen() == null) client.gui.setScreen(new LunarMenu(null));
+                if (client.screen == null) client.setScreen(new LunarMenu(null));
             }
         });
     }
 
-    private static void draw(GuiGraphicsExtractor g, DeltaTracker tick) {
+    private static void draw(GuiGraphics g, DeltaTracker tick) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || Config.hudHidden() || mc.gui.screen() instanceof HudEditScreen) return;
+        if (mc.player == null || Config.hudHidden() || mc.screen instanceof HudEditScreen) return;
         if (!logged) { logged = true; MineBerryEssentials.LOGGER.debug("HUD is drawing"); }
         Ui.applyTheme();
         Font font = mc.font;

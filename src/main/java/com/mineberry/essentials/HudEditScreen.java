@@ -232,7 +232,7 @@ public class HudEditScreen extends Screen {
 
     // ---------------------------------------------------------------- drawing
 
-    private void drawBoxes(net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my) {
+    private void drawBoxes(net.minecraft.client.gui.GuiGraphics g, int mx, int my) {
         int guide = (0x90 << 24) | (Ui.ACCENT & 0xFFFFFF);
         for (int gx : guideX) Ui.fill(g, gx, 0, gx + 1, this.height, guide);
         for (int gy : guideY) Ui.fill(g, 0, gy, this.width, gy + 1, guide);
@@ -253,7 +253,7 @@ public class HudEditScreen extends Screen {
         }
     }
 
-    private static void outline(net.minecraft.client.gui.GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int color) {
+    private static void outline(net.minecraft.client.gui.GuiGraphics g, int x1, int y1, int x2, int y2, int color) {
         Ui.fill(g, x1, y1, x2, y1 + 1, color);
         Ui.fill(g, x1, y2 - 1, x2, y2, color);
         Ui.fill(g, x1, y1, x1 + 1, y2, color);
@@ -262,6 +262,6 @@ public class HudEditScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

@@ -5,7 +5,7 @@ import com.mineberry.essentials.MineBerryEssentials;
 import com.mineberry.essentials.Terms;
 import com.mineberry.essentials.MineBerryModule;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.ChatScreen;
 import org.lwjgl.glfw.GLFW;
@@ -29,8 +29,8 @@ public class QuickReplyModule extends MineBerryModule {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (quickReplyKey.consumeClick()) {
-                if (!enabled() || client.player == null || client.gui.screen() != null) continue;
-                client.gui.setScreen(new ChatScreen("/r ", false));
+                if (!enabled() || client.player == null || client.screen != null) continue;
+                client.setScreen(new ChatScreen("/r ", false));
             }
         });
     }

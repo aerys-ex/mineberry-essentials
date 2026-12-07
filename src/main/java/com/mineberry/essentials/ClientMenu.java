@@ -1,6 +1,6 @@
 package com.mineberry.essentials;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -70,7 +70,7 @@ public class ClientMenu extends Screen {
             final int index = i;
             tabX[i] = tx; tabW[i] = this.font.width(names[i]) + 20;
             add(Button.builder(Component.literal(names[i]), b -> {
-                if (index == 2) { this.minecraft.gui.setScreen(new WaypointScreen(this)); return; }
+                if (index == 2) { this.minecraft.setScreen(new WaypointScreen(this)); return; }
                 tab = index; this.rebuildWidgets();
             }).bounds(tx, py + 3, tabW[i], 16).build());
             tx += tabW[i] + 6;
@@ -114,7 +114,7 @@ public class ClientMenu extends Screen {
             this.rebuildWidgets();
         }).bounds(x, py + ph - PAD - 18 - 22, SIDE_W, 18).build());
         save.active = room;
-        Button edit = add(Button.builder(Component.literal("EDIT HUD LAYOUT"), btn -> this.minecraft.gui.setScreen(new HudEditScreen(this)))
+        Button edit = add(Button.builder(Component.literal("EDIT HUD LAYOUT"), btn -> this.minecraft.setScreen(new HudEditScreen(this)))
                 .bounds(x, py + ph - PAD - 18, SIDE_W, 18).build());
         fancy.put(edit, 2);
     }
@@ -193,10 +193,10 @@ public class ClientMenu extends Screen {
             b.setMessage(Component.literal(hudLabel()));
         }).bounds(x, y, w, 20).build());
         y += 26;
-        add(Button.builder(Component.literal("Control Center"), b -> this.minecraft.gui.setScreen(new PanelScreen(this)))
+        add(Button.builder(Component.literal("Control Center"), b -> this.minecraft.setScreen(new PanelScreen(this)))
                 .bounds(x, y, w, 20).build());
         y += 26;
-        add(Button.builder(Component.literal("Gradient Generator"), b -> this.minecraft.gui.setScreen(new GradientScreen(this)))
+        add(Button.builder(Component.literal("Gradient Generator"), b -> this.minecraft.setScreen(new GradientScreen(this)))
                 .bounds(x, y, w, 20).build());
     }
 
@@ -228,7 +228,7 @@ public class ClientMenu extends Screen {
 
     // ---------------------------------------------------------------- drawing
 
-    private void drawDecor(GuiGraphicsExtractor g) {
+    private void drawDecor(GuiGraphics g) {
         Ui.fill(g, 0, 0, this.width, this.height, Ui.DIM);
         Ui.frame(g, px, py, pw, ph, HEADER_H);
         Ui.txt(g, this.font, "MINEBERRY", px + PAD + 2, py + 1 + (HEADER_H - 8) / 2, Ui.ACCENT, false);
@@ -258,7 +258,7 @@ public class ClientMenu extends Screen {
     }
 
     /** Small pixel icons, drawn with rectangles (centered on cxm, top at y; about 28 x 28). */
-    private void icon(GuiGraphicsExtractor g, String id, int cxm, int y, int c) {
+    private void icon(GuiGraphics g, String id, int cxm, int y, int c) {
         int x = cxm - 14;
         switch (id) {
             case "fps" -> { Ui.fill(g, x + 2, y + 18, x + 8, y + 28, c); Ui.fill(g, x + 11, y + 10, x + 17, y + 28, c); Ui.fill(g, x + 20, y + 2, x + 26, y + 28, c); }
@@ -292,7 +292,7 @@ public class ClientMenu extends Screen {
     }
 
     /** Draws chips, ENABLED buttons, profile rows and the blue layout button over the vanilla widgets, then the rest. */
-    private void overlay(GuiGraphicsExtractor g, int mx, int my) {
+    private void overlay(GuiGraphics g, int mx, int my) {
         Ui.buttons(g, this.font, widgets.stream().filter(w -> !fancy.containsKey(w)).toList(), new HashMap<>(), mx, my);
         for (var child : this.children()) if (child instanceof Button vanilla) Ui.ghost(vanilla);
         int solid = Ui.BG | 0xFF000000;
@@ -318,6 +318,6 @@ public class ClientMenu extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

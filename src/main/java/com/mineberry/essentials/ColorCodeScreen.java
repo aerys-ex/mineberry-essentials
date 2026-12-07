@@ -1,7 +1,7 @@
 package com.mineberry.essentials;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -103,7 +103,7 @@ public class ColorCodeScreen extends Screen {
         return Component.literal(SAMPLE).withStyle(style);
     }
 
-    private void drawDecor(GuiGraphicsExtractor g) {
+    private void drawDecor(GuiGraphics g) {
         int left = px + MARGIN, right = px + pw - MARGIN;
         boolean on = MineBerryEssentials.modules().stream().anyMatch(m -> m.id().equals("color_code_chat") && m.enabled());
 
@@ -122,7 +122,7 @@ public class ColorCodeScreen extends Screen {
         }
 
         Ui.section(g, this.font, left, right, py + previewY, "PREVIEW");
-        g.text(this.font, preview(codeBox.getValue().trim()), left + 4, py + previewY + 16, 0xFFFFFFFF, false);
+        g.drawString(this.font, preview(codeBox.getValue().trim()), left + 4, py + previewY + 16, 0xFFFFFFFF, false);
 
         Ui.txt(g, this.font, "Colours: &0 to &9 and &a to &f", left, py + helpY, Ui.MUTED, false);
         Ui.txt(g, this.font, "Styles: &l bold, &o italic, &n underline, &m strike, &k magic, &r reset", left, py + helpY + 12, Ui.MUTED, false);
@@ -138,6 +138,6 @@ public class ColorCodeScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

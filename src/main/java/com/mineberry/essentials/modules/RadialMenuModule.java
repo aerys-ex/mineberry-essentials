@@ -8,7 +8,7 @@ import com.mineberry.essentials.Terms;
 import com.mineberry.essentials.MineBerryModule;
 import com.mineberry.essentials.RadialMenuScreen;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
@@ -45,12 +45,12 @@ public class RadialMenuModule extends MineBerryModule {
 
     private void tick(Minecraft mc) {
         while (radialKey.consumeClick()) {
-            if (enabled() && mc.player != null && mc.level != null && mc.gui.screen() == null) {
-                mc.gui.setScreen(new RadialMenuScreen());
+            if (enabled() && mc.player != null && mc.level != null && mc.screen == null) {
+                mc.setScreen(new RadialMenuScreen());
             }
         }
-        if (mc.gui.screen() instanceof RadialMenuScreen radial) {
-            if (mc.player == null) mc.gui.setScreen(null);
+        if (mc.screen instanceof RadialMenuScreen radial) {
+            if (mc.player == null) mc.setScreen(null);
             else if (!held()) radial.release();
         }
     }
@@ -59,7 +59,7 @@ public class RadialMenuModule extends MineBerryModule {
     private boolean held() {
         long window = GLFW.glfwGetCurrentContext();
         if (window == 0L) return false;
-        InputConstants.Key bound = KeyMappingHelper.getBoundKeyOf(radialKey);
+        InputConstants.Key bound = KeyBindingHelper.getBoundKeyOf(radialKey);
         int code = bound.getValue();
         if (code < 0) return false;                       // unbound
         if (bound.getType() == InputConstants.Type.MOUSE) {
@@ -77,14 +77,14 @@ public class RadialMenuModule extends MineBerryModule {
         if (command.isEmpty() || mc.player == null) return;
 
         if (command.equalsIgnoreCase("@aerion")) {   // not a command: the Aerion slice opens the main chat of your default Aerion
-            mc.gui.setScreen(new AerionScreen(null, Config.aerionDefault()));
+            mc.setScreen(new AerionScreen(null, Config.aerionDefault()));
             return;
         }
 
         int placeholder = command.indexOf('<');
         if (placeholder >= 0) {
             String typed = command.substring(0, placeholder).stripTrailing();
-            mc.gui.setScreen(new ChatScreen("/" + typed + (typed.isEmpty() ? "" : " "), false));
+            mc.setScreen(new ChatScreen("/" + typed + (typed.isEmpty() ? "" : " "), false));
             return;
         }
         if (mc.getConnection() != null) mc.getConnection().sendCommand(command);

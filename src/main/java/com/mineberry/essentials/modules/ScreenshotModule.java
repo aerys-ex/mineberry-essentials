@@ -7,14 +7,14 @@ import com.mineberry.essentials.ScreenshotScreen;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
@@ -83,7 +83,7 @@ public class ScreenshotModule extends MineBerryModule {
                 if (enabled() && client.player != null && client.level != null) capture(client);
             }
             while (menuKey.consumeClick()) {
-                if (enabled() && client.gui.screen() == null) client.gui.setScreen(new ScreenshotScreen(null));
+                if (enabled() && client.screen == null) client.setScreen(new ScreenshotScreen(null));
             }
         });
         HudElementRegistry.addLast(MineBerryEssentials.id("screenshot_copied"), (g, delta) -> drawPopup(g));
@@ -167,7 +167,7 @@ public class ScreenshotModule extends MineBerryModule {
             say(mc, "Couldn't create the screenshots folder", ChatFormatting.RED);
             return;
         }
-        Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), (NativeImage img) -> {
+        Screenshot.takeScreenshot(mc.getMainRenderTarget(), (NativeImage img) -> {
             Thread t = new Thread(() -> {
                 try (img) {
                     img.writeToFile(file);
@@ -326,7 +326,7 @@ public class ScreenshotModule extends MineBerryModule {
                 : "Screenshot saved, but the clipboard is busy (another app is using it), so the image couldn't be copied. Try again", ChatFormatting.YELLOW);
     }
 
-    private static void drawPopup(GuiGraphicsExtractor g) {
+    private static void drawPopup(GuiGraphics g) {
         if (System.currentTimeMillis() >= popupUntil || MineBerryEssentials.hudHidden()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
@@ -345,8 +345,8 @@ public class ScreenshotModule extends MineBerryModule {
             g.fill(x, y, x + w, y + 29, bg);
             g.fill(x + w - 3, y, x + w, y + 29, accent);
         }
-        g.text(font, title, x + 8, y + 5, titleColor, true);
-        g.text(font, subtitle, x + 8, y + 17, 0xFFE0E0E0, false);
+        g.drawString(font, title, x + 8, y + 5, titleColor, true);
+        g.drawString(font, subtitle, x + 8, y + 17, 0xFFE0E0E0, false);
     }
 
     // ---------------------------------------------------------------- chat feedback
@@ -354,8 +354,8 @@ public class ScreenshotModule extends MineBerryModule {
     private static void say(Minecraft mc, String text, ChatFormatting color) {
         mc.execute(() -> {
             if (mc.player == null) return;
-            mc.player.sendSystemMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
-                    .append(Component.literal(text).withStyle(color)));
+            mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+                    .append(Component.literal(text).withStyle(color)), false);
         });
     }
 }

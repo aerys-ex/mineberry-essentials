@@ -52,8 +52,8 @@ public class SendGuardModule extends MineBerryModule {
         String how = " Send it again within " + Config.guardConfirmSeconds() + "s to confirm (press Up, then Enter).";
         mc.execute(() -> {
             if (mc.player == null) return;
-            mc.player.sendSystemMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
-                    .append(Component.literal(what + how).withStyle(ChatFormatting.YELLOW)));
+            mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+                    .append(Component.literal(what + how).withStyle(ChatFormatting.YELLOW)), false);
         });
         return false;
     }

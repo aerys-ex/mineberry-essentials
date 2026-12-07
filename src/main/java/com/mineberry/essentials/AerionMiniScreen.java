@@ -4,7 +4,7 @@ import com.mineberry.essentials.modules.AerionMiniChatModule;
 import com.mineberry.essentials.modules.AirdropParser;
 import com.mineberry.essentials.modules.ServerStats;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -163,7 +163,7 @@ public class AerionMiniScreen extends Screen {
 
     // ---------------------------------------------------------------- drawing
 
-    private void drawDecor(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    private void drawDecor(GuiGraphics g, int mouseX, int mouseY) {
         pollKeys();
         List<AerionTalk.Msg> all = session.messages();
         if (builtFor != all.size() || builtWaiting != waiting || (all.isEmpty() ? null : all.get(all.size() - 1)) != builtLast) rebuildLines();
@@ -247,6 +247,6 @@ public class AerionMiniScreen extends Screen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().gui.setScreen(null);
+        Minecraft.getInstance().setScreen(null);
     }
 }

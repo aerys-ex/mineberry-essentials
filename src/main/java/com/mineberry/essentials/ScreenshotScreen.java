@@ -3,7 +3,7 @@ package com.mineberry.essentials;
 import com.mineberry.essentials.modules.ScreenshotModule;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -447,7 +447,7 @@ public class ScreenshotScreen extends Screen {
         }
     }
 
-    private void drawDecor(GuiGraphicsExtractor g, int mx, int my) {
+    private void drawDecor(GuiGraphics g, int mx, int my) {
         int left = px + MARGIN, right = px + pw - MARGIN;
 
         Ui.fill(g, 0, 0, this.width, this.height, Ui.DIM);
@@ -495,7 +495,7 @@ public class ScreenshotScreen extends Screen {
     }
 
     /** The thumbnail centred inside the box (aspect ratio kept), or a short note while it loads. */
-    private void drawThumb(GuiGraphicsExtractor g, Path file, int x, int y, int w, int h) {
+    private void drawThumb(GuiGraphics g, Path file, int x, int y, int w, int h) {
         Thumb t = thumbs.get(file);
         if (t == null) {
             request(file);
@@ -506,11 +506,11 @@ public class ScreenshotScreen extends Screen {
         double s = Math.min((double) w / t.w(), (double) h / t.h());
         int dw = Math.max(1, (int) Math.round(t.w() * s)), dh = Math.max(1, (int) Math.round(t.h() * s));
         int dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
-        // NOTE: the one line that depends on the 26.2 GuiGraphicsExtractor API. Adjust the name or arguments if the compiler complains.
+        // NOTE: the one line that depends on the 26.2 GuiGraphics API. Adjust the name or arguments if the compiler complains.
         g.blit(RenderPipelines.GUI_TEXTURED, t.id(), dx, dy, 0f, 0f, dw, dh, t.w(), t.h(), t.w(), t.h());
     }
 
-    private void drawMenu(GuiGraphicsExtractor g, int mx, int my) {
+    private void drawMenu(GuiGraphics g, int mx, int my) {
         if (menuIndex < 0) return;
         Action[] all = Action.values();
         int h = all.length * MENU_ITEM_H + 2 * MENU_PAD;
@@ -532,6 +532,6 @@ public class ScreenshotScreen extends Screen {
     @Override
     public void onClose() {
         if (menuIndex >= 0) { menuIndex = -1; return; }       // Esc closes the menu first
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

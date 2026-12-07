@@ -5,7 +5,7 @@ import com.mineberry.essentials.modules.TournamentHudModule;
 import com.mineberry.essentials.modules.WaypointsModule;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -38,7 +38,7 @@ final class HudWidgets {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor g, Minecraft mc, Font font, int x, int y) {
+        public void draw(GuiGraphics g, Minecraft mc, Font font, int x, int y) {
             Ui.txt(g, font, MINE, x, y + 1, WHITE, true);
             x += font.width(MINE);
             Ui.txt(g, font, BERRY, x, y + 1, 0xFF000000 | Ui.ACCENT, true);
@@ -66,7 +66,7 @@ final class HudWidgets {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor g, Minecraft mc, Font font, int x, int y) {}
+        public void draw(GuiGraphics g, Minecraft mc, Font font, int x, int y) {}
 
         @Override
         public boolean virtual() {
@@ -97,7 +97,7 @@ final class HudWidgets {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor g, Minecraft mc, Font font, int x, int y) {
+        public void draw(GuiGraphics g, Minecraft mc, Font font, int x, int y) {
             int kx = x + (width - KEYS_W) / 2, step = K + GAP;
             key(g, font, mc.options.keyUp, kx + step, y);
             key(g, font, mc.options.keyLeft, kx, y + step);
@@ -116,22 +116,22 @@ final class HudWidgets {
             Ui.txt(g, font, cps, x + (width - font.width(cps)) / 2, sy + SPACE_H + 3 + 1, SOFT, true);
         }
 
-        private static void key(GuiGraphicsExtractor g, Font font, KeyMapping mapping, int x, int y) {
+        private static void key(GuiGraphics g, Font font, KeyMapping mapping, int x, int y) {
             boolean down = mapping.isDown();
             box(g, x, y, K, K, down);
             label(g, font, mapping.getTranslatedKeyMessage().getString(), x, y, K, K, down);
         }
 
-        private static void mouse(GuiGraphicsExtractor g, Font font, String name, boolean down, int x, int y, int w) {
+        private static void mouse(GuiGraphics g, Font font, String name, boolean down, int x, int y, int w) {
             box(g, x, y, w, K, down);
             label(g, font, name, x, y, w, K, down);
         }
 
-        private static void box(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean down) {
+        private static void box(GuiGraphics g, int x, int y, int w, int h, boolean down) {
             Ui.keyBox(g, x, y, w, h, down);
         }
 
-        private static void label(GuiGraphicsExtractor g, Font font, String text, int x, int y, int w, int h, boolean down) {
+        private static void label(GuiGraphics g, Font font, String text, int x, int y, int w, int h, boolean down) {
             String shown = font.plainSubstrByWidth(text, w - 2);
             Ui.txt(g, font, shown, x + (w - font.width(shown)) / 2, y + (h - 8) / 2 + 1, down ? WHITE : SOFT, false);
         }
@@ -180,10 +180,10 @@ final class HudWidgets {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor g, Minecraft mc, Font font, int x, int y) {
+        public void draw(GuiGraphics g, Minecraft mc, Font font, int x, int y) {
             for (int i = 0; i < count; i++) {
                 int ry = y + i * ROW;
-                g.item(stacks[i], x, ry);
+                g.renderItem(stacks[i], x, ry);
                 if (!labels[i].isEmpty()) Ui.txt(g, font, labels[i], x + 20, ry + 5, colors[i], true);
             }
         }
@@ -233,7 +233,7 @@ final class HudWidgets {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor g, Minecraft mc, Font font, int x, int y) {
+        public void draw(GuiGraphics g, Minecraft mc, Font font, int x, int y) {
             for (int i = 0; i < lines.size(); i++) {
                 Line line = lines.get(i);
                 int ry = y + i * ROW;
@@ -288,7 +288,7 @@ final class HudWidgets {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor g, Minecraft mc, Font font, int x, int y) {
+        public void draw(GuiGraphics g, Minecraft mc, Font font, int x, int y) {
             float half = SPAN / 2f, perDegree = W / SPAN;
             int lineY = y + STRIP_H + 1;
             Ui.fill(g, x, lineY, x + W, lineY + 1, 0x55FFFFFF);
@@ -348,7 +348,7 @@ final class HudWidgets {
             biome = id.isEmpty() ? "Unknown biome" : name(id);
             time = "";
             if (mc.level.dimension().equals(Level.OVERWORLD)) {   // other dimensions have no day and night to show
-                long ticks = mc.level.getDefaultClockTime();
+                long ticks = mc.level.getDayTime();
                 time = HudFormat.clock(ticks) + " " + HudFormat.phase(ticks);
             }
             return new int[]{Math.max(font.width(biome), font.width(time)), time.isEmpty() ? 9 : 19};
@@ -361,7 +361,7 @@ final class HudWidgets {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor g, Minecraft mc, Font font, int x, int y) {
+        public void draw(GuiGraphics g, Minecraft mc, Font font, int x, int y) {
             Ui.txt(g, font, biome, x, y + 1, WHITE, true);
             if (!time.isEmpty()) Ui.txt(g, font, time, x, y + 11, SOFT, true);
         }
@@ -500,7 +500,7 @@ final class HudWidgets {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor g, Minecraft mc, Font font, int x, int y) {
+        public void draw(GuiGraphics g, Minecraft mc, Font font, int x, int y) {
             Ui.txt(g, font, header, x, y + 1, Ui.MUTED, true);
             int ry = y + ROW;
             for (int i = 0; i < rows.size(); i++) {

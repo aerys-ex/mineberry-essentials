@@ -8,14 +8,14 @@ import com.mineberry.essentials.Terms;
 import com.mineberry.essentials.MineBerryModule;
 import com.mineberry.essentials.WaypointScreen;
 import com.mineberry.essentials.render.GizmoDraw;
+import com.mineberry.essentials.render.WorldMarkers;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -63,7 +63,7 @@ public class WaypointsModule extends MineBerryModule {
                 "key.mineberry_essentials.waypoint_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, MineBerryEssentials.CATEGORY));
 
         HudElementRegistry.addLast(MineBerryEssentials.id("waypoints_hud"), (g, delta) -> drawHud(g));
-        LevelRenderEvents.BEFORE_GIZMOS.register(context -> render());
+        WorldMarkers.register(this::render);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (++arriveTick >= 10) { arriveTick = 0; checkArrival(client); }
@@ -74,7 +74,7 @@ public class WaypointsModule extends MineBerryModule {
                 }
             }
             while (menuKey.consumeClick()) {
-                if (enabled() && client.gui.screen() == null) client.gui.setScreen(new WaypointScreen(null));
+                if (enabled() && client.screen == null) client.setScreen(new WaypointScreen(null));
             }
         });
     }
@@ -135,9 +135,9 @@ public class WaypointsModule extends MineBerryModule {
 
     private static void say(Minecraft mc, String text, ChatFormatting color) {
         if (mc.player == null) return;
-        mc.player.sendSystemMessage(
+        mc.player.displayClientMessage(
                 Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
-                        .append(Component.literal(text).withStyle(color)));
+                        .append(Component.literal(text).withStyle(color)), false);
     }
 
     /** Visible waypoints of the current dimension, nearest first. */
@@ -167,7 +167,7 @@ public class WaypointsModule extends MineBerryModule {
 
     // ---------------------------------------------------------------- HUD
 
-    private void drawHud(GuiGraphicsExtractor g) {
+    private void drawHud(GuiGraphics g) {
         if (!enabled() || Config.hudHidden()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
@@ -184,7 +184,7 @@ public class WaypointsModule extends MineBerryModule {
             double dx = wp.x + 0.5 - mc.player.getX(), dz = wp.z + 0.5 - mc.player.getZ();
             String text = arrow(yaw, dx, dz) + " " + wp.name + "  " + formatDistance(distanceTo(mc, wp));
             int x = screenW - font.width(text) - 6;
-            g.text(font, text, x, top + row * 11, wp.color | 0xFF000000, true);
+            g.drawString(font, text, x, top + row * 11, wp.color | 0xFF000000, true);
             row++;
         }
     }

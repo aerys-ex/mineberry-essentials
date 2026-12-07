@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -54,13 +54,13 @@ public class TournamentModeModule extends MineBerryModule {
         Minecraft mc = Minecraft.getInstance();
         mc.execute(() -> {
             if (mc.player == null) return;
-            mc.player.sendSystemMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
-                    .append(Component.literal(text).withStyle(color)));
+            mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+                    .append(Component.literal(text).withStyle(color)), false);
         });
     }
 
     /** A constant reminder, so nobody forgets it is on and wonders why commands do nothing. */
-    private void drawHud(GuiGraphicsExtractor g) {
+    private void drawHud(GuiGraphics g) {
         if (MineBerryEssentials.hudHidden() || !enabled()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
@@ -73,7 +73,7 @@ public class TournamentModeModule extends MineBerryModule {
         g.fill(x - 1, y - 1, x + w + 1, y + 30, 0x66000000);
         g.fill(x, y, x + w, y + 29, 0xE0341212);
         g.fill(x + w - 3, y, x + w, y + 29, 0xFFFF4D4D);
-        g.text(font, title, x + 8, y + 5, 0xFFFF7A7A, true);
-        g.text(font, subtitle, x + 8, y + 17, 0xFFE0E0E0, false);
+        g.drawString(font, title, x + 8, y + 5, 0xFFFF7A7A, true);
+        g.drawString(font, subtitle, x + 8, y + 17, 0xFFE0E0E0, false);
     }
 }

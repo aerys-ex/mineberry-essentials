@@ -6,7 +6,7 @@ import com.mineberry.essentials.modules.AirdropModule;
 import com.mineberry.essentials.modules.AirdropParser;
 import com.mineberry.essentials.modules.ServerStats;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -185,7 +185,7 @@ public class AerionScreen extends Screen {
             messages.add(reply);
             AerionTalk.startTyping(reply);
             while (messages.size() > MAX_MESSAGES) messages.remove(0);
-            if (this.minecraft != null && this.minecraft.gui.screen() == this) {
+            if (this.minecraft != null && this.minecraft.screen == this) {
                 rebuildLines();
                 if (stickToBottom) scrollToBottom();
             }
@@ -201,7 +201,7 @@ public class AerionScreen extends Screen {
             messages.add(reply);
             AerionTalk.startTyping(reply);
             while (messages.size() > MAX_MESSAGES) messages.remove(0);
-            if (this.minecraft != null && this.minecraft.gui.screen() == this) {
+            if (this.minecraft != null && this.minecraft.screen == this) {
                 rebuildLines();
                 if (stickToBottom) scrollToBottom();
             }
@@ -325,7 +325,7 @@ public class AerionScreen extends Screen {
 
     // ---------------------------------------------------------------- drawing
 
-    private void drawDecor(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    private void drawDecor(GuiGraphics g, int mouseX, int mouseY) {
         pollEnter();
         if (pendingText != null && System.currentTimeMillis() >= pendingAt) commitPending();
         int left = px + MARGIN, right = px + pw - MARGIN, chatW = pw - 2 * MARGIN;
@@ -411,6 +411,6 @@ public class AerionScreen extends Screen {
     public void onClose() {
         commitPending();
         AerionTalk.finishTyping();
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

@@ -2,7 +2,7 @@ package com.mineberry.essentials;
 
 import com.mineberry.essentials.modules.RadialMenuModule;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -50,7 +50,7 @@ public class RadialMenuScreen extends Screen {
         done = true;
         Minecraft mc = this.minecraft != null ? this.minecraft : Minecraft.getInstance();
         Config.RadialSlice chosen = hovered >= 0 && hovered < slices.size() ? slices.get(hovered) : null;
-        mc.gui.setScreen(null);
+        mc.setScreen(null);
         if (chosen != null) RadialMenuModule.run(mc, chosen);
     }
 
@@ -84,7 +84,7 @@ public class RadialMenuScreen extends Screen {
         return (Math.max(0, Math.min(255, a)) << 24) | (color & 0x00FFFFFF);
     }
 
-    private static void disk(GuiGraphicsExtractor g, int cx, int cy, int r, int color) {
+    private static void disk(GuiGraphics g, int cx, int cy, int r, int color) {
         for (int oy = -r; oy <= r; oy++) {
             int half = (int) Math.round(Math.sqrt((double) r * r - (double) oy * oy));
             Ui.fill(g, cx - half, cy + oy, cx + half, cy + oy + 1, color);
@@ -93,7 +93,7 @@ public class RadialMenuScreen extends Screen {
 
     // ---------------------------------------------------------------- drawing
 
-    private void draw(GuiGraphicsExtractor g, int mx, int my) {
+    private void draw(GuiGraphics g, int mx, int my) {
         float t = Math.min(1f, (Clock.ms() - openedAt) / (float) ANIM_MS);
         float ease = 1f - (1f - t) * (1f - t) * (1f - t);        // fast start, soft landing
         int cx = this.width / 2, cy = this.height / 2;

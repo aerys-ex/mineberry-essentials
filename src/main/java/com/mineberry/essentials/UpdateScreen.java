@@ -1,6 +1,6 @@
 package com.mineberry.essentials;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -84,7 +84,7 @@ public class UpdateScreen extends Screen {
         Config.setSkippedUpdateVersion(dontRemind ? update.latest() : "");
     }
 
-    private void drawDecor(GuiGraphicsExtractor g, int left, int mouseX, int mouseY) {
+    private void drawDecor(GuiGraphics g, int left, int mouseX, int mouseY) {
         Ui.fill(g, 0, 0, this.width, this.height, Ui.DIM);
         Ui.frame(g, px, py, pw, ph, HEADER_H);
 
@@ -104,13 +104,13 @@ public class UpdateScreen extends Screen {
     }
 
     /** A small tick mark inside the 11x11 box. */
-    private static void drawTick(GuiGraphicsExtractor g, int x, int y) {
+    private static void drawTick(GuiGraphics g, int x, int y) {
         int[][] dots = {{2, 5}, {3, 6}, {4, 7}, {5, 6}, {6, 5}, {7, 4}, {8, 3}};
         for (int[] d : dots) Ui.fill(g, x + d[0], y + d[1], x + d[0] + 1, y + d[1] + 2, Ui.ACCENT);
     }
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

@@ -8,11 +8,11 @@ import com.mineberry.essentials.MineBerryEssentials;
 import com.mineberry.essentials.MineBerryModule;
 import com.mineberry.essentials.Terms;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
@@ -48,7 +48,7 @@ public class AerionMiniChatModule extends MineBerryModule {
         HudElementRegistry.addLast(MineBerryEssentials.id("aerion_toast"), (g, delta) -> drawToast(g));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (key.consumeClick()) {
-                if (enabled() && mc.player != null && mc.level != null && mc.gui.screen() == null) open(mc);
+                if (enabled() && mc.player != null && mc.level != null && mc.screen == null) open(mc);
             }
         });
     }
@@ -56,14 +56,14 @@ public class AerionMiniChatModule extends MineBerryModule {
     /** Opens the mini chat (also used by the radial menu's Aerion slice). */
     public static void open(Minecraft mc) {
         if (mc.player == null || mc.level == null) return;
-        mc.gui.setScreen(new AerionMiniScreen());
+        mc.setScreen(new AerionMiniScreen());
     }
 
     /** The GLFW key code that closes the chat again: the open key, wherever the player bound it. */
     public static int closeKeyCode() {
         AerionMiniChatModule m = instance;
         if (m == null) return GLFW.GLFW_KEY_GRAVE_ACCENT;
-        InputConstants.Key bound = KeyMappingHelper.getBoundKeyOf(m.key);
+        InputConstants.Key bound = KeyBindingHelper.getBoundKeyOf(m.key);
         return bound.getType() == InputConstants.Type.KEYSYM && bound.getValue() >= 0 ? bound.getValue() : GLFW.GLFW_KEY_GRAVE_ACCENT;
     }
 
@@ -89,7 +89,7 @@ public class AerionMiniChatModule extends MineBerryModule {
     public static void toast(String text) {
         AerionMiniChatModule m = instance;
         if (m == null || text == null || text.isBlank()) return;
-        if (Minecraft.getInstance().gui.screen() instanceof AerionMiniScreen) return;   // the open chat already shows it
+        if (Minecraft.getInstance().screen instanceof AerionMiniScreen) return;   // the open chat already shows it
         m.toast = text;
         m.toastAt = Clock.ms();
     }
@@ -115,13 +115,13 @@ public class AerionMiniChatModule extends MineBerryModule {
         if (m != null) m.pinned = null;
     }
 
-    private void drawToast(GuiGraphicsExtractor g) {
+    private void drawToast(GuiGraphics g) {
         if (!enabled()) return;
         Supplier<String> pin = pinned;
         String shown = pin != null ? pin.get() : (toast != null && Clock.ms() - toastAt <= TOAST_MS ? toast : null);
         if (shown == null) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.gui.screen() instanceof AerionMiniScreen) return;
+        if (mc.player == null || mc.screen instanceof AerionMiniScreen) return;
         var font = mc.font;
 
         List<String> lines = AerionTalk.wrap(font, shown, TOAST_MAX_W);
@@ -134,8 +134,8 @@ public class AerionMiniChatModule extends MineBerryModule {
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0x66000000);
         g.fill(x, y, x + w, y + h, 0xE0241024);
         g.fill(x, y, x + 4, y + h, 0xFFE65B93);
-        g.text(font, "Aerion", x + 12, y + 6, 0xFFFF8FBF, true);
+        g.drawString(font, "Aerion", x + 12, y + 6, 0xFFFF8FBF, true);
         int ty = y + 20;
-        for (String s : lines) { g.text(font, s, x + 12, ty, 0xFFFFFFFF, false); ty += 10; }
+        for (String s : lines) { g.drawString(font, s, x + 12, ty, 0xFFFFFFFF, false); ty += 10; }
     }
 }

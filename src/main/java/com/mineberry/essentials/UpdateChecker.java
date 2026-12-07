@@ -91,10 +91,10 @@ public final class UpdateChecker {
         Result r = result;
         Screen t = title;
         if (popupShown || r == null || !r.updateAvailable() || t == null || skipped(r)) return;
-        if (mc.gui.screen() != t || !Terms.accepted()) return;  // wait until the title screen is free again
+        if (mc.screen != t || !Terms.accepted()) return;  // wait until the title screen is free again
         popupShown = true;
         title = null;
-        mc.gui.setScreen(new UpdateScreen(t, r));
+        mc.setScreen(new UpdateScreen(t, r));
     }
 
     /** The finished result, or null if the check is disabled, still running, or failed (offline, rate limited, no releases). */
@@ -214,12 +214,12 @@ public final class UpdateChecker {
         if (announced || popupShown || r == null || !r.updateAvailable() || skipped(r) || mc.player == null) return;
         announced = true;
         AerionNotifier.warn("Update available: v" + r.latest() + " (you have v" + r.current() + "). The links are in your chat.");
-        mc.player.sendSystemMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+        mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
                 .append(Component.literal("Update available: v" + r.latest() + " (you have v" + r.current() + ") ")
                         .withStyle(ChatFormatting.WHITE))
                 .append(link("[GitHub]", r.url()))
                 .append(Component.literal(" "))
-                .append(link("[Modrinth]", MODRINTH_URL)));
+                .append(link("[Modrinth]", MODRINTH_URL)), false);
     }
 
     /** True when the player ticked "Don't remind me" for this version and no newer one has come out since. */

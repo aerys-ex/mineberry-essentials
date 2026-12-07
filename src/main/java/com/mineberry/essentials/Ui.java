@@ -1,7 +1,7 @@
 package com.mineberry.essentials;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -101,21 +101,21 @@ public final class Ui {
 
     // ---------------------------------------------------------------- primitives
 
-    static void fill(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int color) {
+    static void fill(GuiGraphics g, int x1, int y1, int x2, int y2, int color) {
         if ((color >>> 24) == 0) return;
         g.fill(x1, y1, x2, y2, color);
     }
 
-    static void txt(GuiGraphicsExtractor g, Font font, String text, int x, int y, int color, boolean shadow) {
+    static void txt(GuiGraphics g, Font font, String text, int x, int y, int color, boolean shadow) {
         if ((color >>> 24) < 4) return;   // vanilla draws text with alpha < 4 as fully opaque
-        g.text(font, text, x, y, color, shadow);
+        g.drawString(font, text, x, y, color, shadow);
     }
 
     /**
      * Rounded box: 1px border, corners cut in three steps. Pieces never overlap, so translucent fills stay clean.
      * With headerH > 0 the first headerH rows inside the border use headerFill.
      */
-    static void box(GuiGraphicsExtractor g, int x, int y, int w, int h, int border, int fill, int headerFill, int headerH) {
+    static void box(GuiGraphics g, int x, int y, int w, int h, int border, int fill, int headerFill, int headerH) {
         if (GLASS && w >= 8 && h >= 8) {   // real rounded corners, a lit top edge and a faint bottom shade
             roundBox(g, x, y, w, h, h >= 14 ? 3 : 2, border, fill, headerH, headerFill);
             fill(g, x + 3, y + 1, x + w - 3, y + 2, 0x40FFFFFF);
@@ -151,7 +151,7 @@ public final class Ui {
     }
 
     /** Square box: 1px border, flat fill. Pieces never overlap, so translucent fills stay clean. */
-    static void rect(GuiGraphicsExtractor g, int x, int y, int w, int h, int border, int fill) {
+    static void rect(GuiGraphics g, int x, int y, int w, int h, int border, int fill) {
         int x2 = x + w, y2 = y + h;
         fill(g, x, y, x2, y + 1, border);
         fill(g, x, y2 - 1, x2, y2, border);
@@ -161,7 +161,7 @@ public final class Ui {
     }
 
     /** Window frame: rounded outline, flat body, lighter header strip (no line under it). */
-    static void frame(GuiGraphicsExtractor g, int x, int y, int w, int h, int headerH) {
+    static void frame(GuiGraphics g, int x, int y, int w, int h, int headerH) {
         if (GLASS) {
             glassFrame(g, x, y, w, h, headerH);
             return;
@@ -187,12 +187,12 @@ public final class Ui {
     }
 
     /** Hides a vanilla button with a solid patch (flat themes only; Liquid Glass ghosts the button instead). */
-    static void cover(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int solid) {
+    static void cover(GuiGraphics g, int x1, int y1, int x2, int y2, int solid) {
         if (!GLASS) fill(g, x1, y1, x2, y2, solid);
     }
 
     /** A window without a header strip (the Control Center): the glass frame in Liquid Glass, the flat square panel otherwise. */
-    static void window(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+    static void window(GuiGraphics g, int x, int y, int w, int h) {
         if (GLASS) {
             glassFrame(g, x, y, w, h, 0);
             return;
@@ -200,7 +200,7 @@ public final class Ui {
         rect(g, x, y, w, h, BORDER, BG);
     }
 
-    private static void glassFrame(GuiGraphicsExtractor g, int x, int y, int w, int h, int headerH) {
+    private static void glassFrame(GuiGraphics g, int x, int y, int w, int h, int headerH) {
         glassShadow(g, x, y, w, h);
         roundBox(g, x, y, w, h, GLASS_R, BORDER, BG, headerH, HEADER);
         glassDepth(g, x, y, w, h, GLASS_R, headerH);
@@ -216,7 +216,7 @@ public final class Ui {
         return Math.round(0x3A * t * t + 0x04);   // eases in: mostly at the bottom
     }
 
-    private static void glassDepth(GuiGraphicsExtractor g, int x, int y, int w, int h, int r, int headerH) {
+    private static void glassDepth(GuiGraphics g, int x, int y, int w, int h, int r, int headerH) {
         int x2 = x + w, y2 = y + h;
         int top = headerH > 0 ? y + 2 + headerH : y + r, bottom = y2 - r;
         int span = bottom - top;
@@ -244,7 +244,7 @@ public final class Ui {
     }
 
     /** Two faint rings just outside the window so it floats above the world. */
-    private static void glassShadow(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+    private static void glassShadow(GuiGraphics g, int x, int y, int w, int h) {
         int x2 = x + w, y2 = y + h;
         fill(g, x + 4, y - 1, x2 - 4, y, 0x26000000);
         fill(g, x + 4, y2, x2 - 4, y2 + 1, 0x36000000);
@@ -262,7 +262,7 @@ public final class Ui {
     }
 
     /** Text field / checkbox box. focused (or checked) lights the outline. */
-    static void field(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean focused) {
+    static void field(GuiGraphics g, int x, int y, int w, int h, boolean focused) {
         if (GLASS) {
             roundBox(g, x, y, w, h, 3, focused ? STRONG : BTN_BORDER, INSET, 0, 0);
             if (w >= 8 && h >= 8) fill(g, x + 2, y + 1, x + w - 2, y + 2, 0x30000000);   // inset: the top edge is in shadow
@@ -275,7 +275,7 @@ public final class Ui {
      * Button / tab / card surface of the Control Center. Draw it over a solid patch that hides the vanilla button.
      * hoverA and idleA are how much white the flat themes mix into the patch.
      */
-    static void surface(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean hover, float hoverA, float idleA) {
+    static void surface(GuiGraphics g, int x, int y, int w, int h, boolean hover, float hoverA, float idleA) {
         if (GLASS) {
             roundBox(g, x, y, w, h, 3, hover ? BTN_BORDER_HOVER : BTN_BORDER, hover ? BTN_HOVER : BTN, 0, 0);
             if (w >= 8 && h >= 8) fill(g, x + 2, y + 1, x + w - 2, y + 2, hover ? 0x59FFFFFF : 0x33FFFFFF);
@@ -286,7 +286,7 @@ public final class Ui {
     }
 
     /** The selected tab: accent filled in the flat themes, a lit blue glass pill in Liquid Glass. */
-    static void activeTab(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+    static void activeTab(GuiGraphics g, int x, int y, int w, int h) {
         if (GLASS) {
             roundBox(g, x, y, w, h, 3, TRACK_ON_EDGE, TRACK_ON, 0, 0);
             if (w >= 8 && h >= 8) fill(g, x + 2, y + 1, x + w - 2, y + 2, 0x80FFFFFF);
@@ -297,13 +297,13 @@ public final class Ui {
     }
 
     /** The 2px accent line on top of an enabled card (kept clear of the rounded corners in glass). */
-    static void accentLine(GuiGraphicsExtractor g, int x, int y, int w) {
+    static void accentLine(GuiGraphics g, int x, int y, int w) {
         if (GLASS) fill(g, x + 4, y, x + w - 4, y + 2, STRONG);
         else fill(g, x, y, x + w, y + 2, STRONG);
     }
 
     /** Small coloured status pill (the green Enabled / Start chat); translucent in Liquid Glass. */
-    static void pill(GuiGraphicsExtractor g, int x, int y, int w, int h, int edge, int fill) {
+    static void pill(GuiGraphics g, int x, int y, int w, int h, int edge, int fill) {
         if (GLASS) {
             roundBox(g, x, y, w, h, 3, (0xB0 << 24) | (edge & 0xFFFFFF), (0x66 << 24) | (fill & 0xFFFFFF), 0, 0);
             if (w >= 8 && h >= 8) fill(g, x + 2, y + 1, x + w - 2, y + 2, 0x40FFFFFF);
@@ -316,7 +316,7 @@ public final class Ui {
      * The Enabled / Disabled badge on a module card. Flat themes keep the green box with plain text for Disabled; Liquid Glass
      * draws a badge for both states (lit green with a dot when on, a dim outlined one when off) so they look like one control.
      */
-    static void statusPill(GuiGraphicsExtractor g, Font font, int x, int y, int w, int h, boolean on, int edge, int fill, int onText) {
+    static void statusPill(GuiGraphics g, Font font, int x, int y, int w, int h, boolean on, int edge, int fill, int onText) {
         String label = on ? "Enabled" : "Disabled";
         int ty = y + (h - 8) / 2 + 1;
         if (!GLASS) {
@@ -355,7 +355,7 @@ public final class Ui {
         return r - (int) Math.round(Math.sqrt(r * r - dy * dy));
     }
 
-    private static void shaded(GuiGraphicsExtractor g, int xa, int ya, int xb, int yb, int fill, int headerEnd, int headerFill) {
+    private static void shaded(GuiGraphics g, int xa, int ya, int xb, int yb, int fill, int headerEnd, int headerFill) {
         if (xb <= xa || yb <= ya) return;
         if (headerEnd > ya) {
             int mid = Math.min(headerEnd, yb);
@@ -367,7 +367,7 @@ public final class Ui {
     }
 
     /** Rounded box with a circular-ish corner of radius r. Pieces never overlap, so translucent fills stay clean. */
-    static void roundBox(GuiGraphicsExtractor g, int x, int y, int w, int h, int r, int border, int fill, int headerH, int headerFill) {
+    static void roundBox(GuiGraphics g, int x, int y, int w, int h, int r, int border, int fill, int headerH, int headerFill) {
         int x2 = x + w, y2 = y + h;
         r = Math.max(1, Math.min(r, Math.min(w, h) / 2));
         int headerEnd = headerH > 0 ? y + 1 + headerH : Integer.MIN_VALUE;
@@ -396,7 +396,7 @@ public final class Ui {
     }
 
     /** Small frosted glass panel for the HUD and notices: lighter than a window, same bright rim. */
-    static void glassPanel(GuiGraphicsExtractor g, int x, int y, int w, int h, int fill, int border) {
+    static void glassPanel(GuiGraphics g, int x, int y, int w, int h, int fill, int border) {
         int r = Math.min(4, Math.min(w, h) / 2);
         roundBox(g, x, y, w, h, r, border, fill, 0, 0);
         if (w < 10 || h < 10) return;
@@ -411,7 +411,7 @@ public final class Ui {
     }
 
     /** HUD box: a glass panel in the Liquid Glass theme, the usual dark box with an accent edge otherwise. */
-    static void hudPanel(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+    static void hudPanel(GuiGraphics g, int x, int y, int w, int h) {
         if (GLASS) {
             glassPanel(g, x, y, w, h, 0x70141C28, 0x66FFFFFF);
             return;
@@ -421,7 +421,7 @@ public final class Ui {
     }
 
     /** Key / mouse button box of the keystrokes HUD. */
-    static void keyBox(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean down) {
+    static void keyBox(GuiGraphics g, int x, int y, int w, int h, boolean down) {
         if (glassOn()) {
             int edge = down ? ACCENT : 0x80FFFFFF;
             int body = down ? ((ACCENT & 0xFFFFFF) | 0x99000000) : 0x38FFFFFF;
@@ -437,7 +437,7 @@ public final class Ui {
      * tinted with the notice colour and returns true; otherwise it draws nothing and returns false so the caller keeps its own look.
      * alpha fades the whole thing (1 = fully visible).
      */
-    public static boolean toast(GuiGraphicsExtractor g, int x, int y, int w, int h, int accent, float alpha) {
+    public static boolean toast(GuiGraphics g, int x, int y, int w, int h, int accent, float alpha) {
         if (!glassOn()) return false;
         int dark = 0xB0121A26;
         int tint = lerp(dark, (0xB0 << 24) | (accent & 0xFFFFFF), 0.20f);
@@ -451,7 +451,7 @@ public final class Ui {
      * soft side rims fading downwards, a sheen fading out over the first rows, a faint glare in the top-left
      * corner and a soft glow along the bottom. Plain translucent white fills, no shaders.
      */
-    private static void glassSheen(GuiGraphicsExtractor g, int x, int y, int w, int h, int r) {
+    private static void glassSheen(GuiGraphics g, int x, int y, int w, int h, int r) {
         int x2 = x + w, y2 = y + h, in0 = cornerInset(0, r);
         fill(g, x + in0, y, x2 - in0, y + 1, 0xCCFFFFFF);                  // bright top rim
         for (int i = 1; i < r; i++) {                                      // rim light on the rounded top corners
@@ -485,17 +485,17 @@ public final class Ui {
     }
 
     /** Header text on the right edge, muted. */
-    static void headerRight(GuiGraphicsExtractor g, Font font, int right, int y, String text) {
+    static void headerRight(GuiGraphics g, Font font, int right, int y, String text) {
         txt(g, font, text, right - font.width(text), y, MUTED, false);
     }
 
     /** Dim line above the footer buttons. */
-    static void footerLine(GuiGraphicsExtractor g, int x1, int x2, int y) {
+    static void footerLine(GuiGraphics g, int x1, int x2, int y) {
         fill(g, x1, y, x2, y + 1, FOOT);
     }
 
     /** Dark rounded field behind an EditBox (the EditBox itself is drawn without its own border). */
-    static void inputBox(GuiGraphicsExtractor g, EditBox box) {
+    static void inputBox(GuiGraphics g, EditBox box) {
         int x = box.getX() - 4, y = box.getY() - 6, w = box.getWidth() + 8, h = 20;
         if (GLASS) {
             field(g, x, y, w, h, box.isFocused());
@@ -506,7 +506,7 @@ public final class Ui {
     }
 
     /** A glass button: rounded, lit along the top, with a faint shade along the bottom. Same look for cards and buttons. */
-    private static void glassButton(GuiGraphicsExtractor g, int x, int y, int w, int h, int border, int fill, boolean hover) {
+    private static void glassButton(GuiGraphics g, int x, int y, int w, int h, int border, int fill, boolean hover) {
         roundBox(g, x, y, w, h, 3, border, fill, 0, 0);
         if (w < 8 || h < 8) return;
         fill(g, x + 2, y + 1, x + w - 2, y + 2, hover ? 0x70FFFFFF : 0x40FFFFFF);          // top highlight
@@ -517,7 +517,7 @@ public final class Ui {
     // ---------------------------------------------------------------- toggle + cards
 
     /** Small pill switch: knob on the left when off, on the right (accent track) when on. */
-    static void toggle(GuiGraphicsExtractor g, int x, int y, boolean on) {
+    static void toggle(GuiGraphics g, int x, int y, boolean on) {
         if (GLASS) {
             roundBox(g, x, y, TOGGLE_W, TOGGLE_H, 5, on ? TRACK_ON_EDGE : BTN_BORDER, on ? TRACK_ON : TRACK_OFF, 0, 0);
             fill(g, x + 3, y + 1, x + TOGGLE_W - 3, y + 2, on ? 0x80FFFFFF : 0x30FFFFFF);
@@ -532,7 +532,7 @@ public final class Ui {
         fill(g, kx, y + 2, kx + 8, y + TOGGLE_H - 2, on ? TEXT : MUTED);
     }
 
-    static void card(GuiGraphicsExtractor g, Font font, int x, int y, int h, Card card, boolean on, boolean hover) {
+    static void card(GuiGraphics g, Font font, int x, int y, int h, Card card, boolean on, boolean hover) {
         int w = card.fullW();
         if (GLASS) glassButton(g, x, y, w, h, hover ? BTN_BORDER_HOVER : (on ? 0x70A9D3FF : BTN_BORDER), hover ? BTN_HOVER : (on ? 0x2E6FB0FF : BTN), hover);
         else box(g, x, y, w, h, hover ? BTN_BORDER_HOVER : BTN_BORDER, hover ? BTN_HOVER : BTN, 0, 0);
@@ -546,7 +546,7 @@ public final class Ui {
      * Draws the MineBerry look over the vanilla buttons. Call it from a renderable that was added AFTER the widgets,
      * so it lands on top. Widgets listed in cards become module cards; everything else a rounded outlined button.
      */
-    static void buttons(GuiGraphicsExtractor g, Font font, List<AbstractWidget> widgets, Map<AbstractWidget, Card> cards,
+    static void buttons(GuiGraphics g, Font font, List<AbstractWidget> widgets, Map<AbstractWidget, Card> cards,
                         int mouseX, int mouseY) {
         int solid = BG | 0xFF000000;
         for (AbstractWidget w : widgets) {
@@ -574,12 +574,12 @@ public final class Ui {
         }
     }
 
-    static void divider(GuiGraphicsExtractor g, int x1, int x2, int y) {
+    static void divider(GuiGraphics g, int x1, int x2, int y) {
         fill(g, x1, y, x2, y + 1, DIVIDER);
     }
 
     /** Muted label with a thin line running to the right edge. */
-    static void section(GuiGraphicsExtractor g, Font font, int x1, int x2, int y, String label) {
+    static void section(GuiGraphics g, Font font, int x1, int x2, int y, String label) {
         txt(g, font, label, x1, y, MUTED, false);
         int lineX = x1 + font.width(label) + 6;
         if (lineX < x2) divider(g, lineX, x2, y + 4);

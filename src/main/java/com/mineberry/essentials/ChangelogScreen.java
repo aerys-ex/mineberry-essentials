@@ -1,6 +1,6 @@
 package com.mineberry.essentials;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -143,7 +143,7 @@ public class ChangelogScreen extends Screen {
 
     // ---------------------------------------------------------------- drawing
 
-    private void drawDecor(GuiGraphicsExtractor g, int left, int right, int btnY) {
+    private void drawDecor(GuiGraphics g, int left, int right, int btnY) {
         Ui.fill(g, 0, 0, this.width, this.height, Ui.DIM);
         Ui.frame(g, px, py, pw, ph, HEADER_H);
 
@@ -175,7 +175,7 @@ public class ChangelogScreen extends Screen {
         Ui.footerLine(g, px + 1, px + pw - 1, btnY - 6);
     }
 
-    private void drawScrollbar(GuiGraphicsExtractor g, int right) {
+    private void drawScrollbar(GuiGraphics g, int right) {
         int total = totalHeight();
         if (total <= viewH) return;
         int x = right - 3;
@@ -198,6 +198,6 @@ public class ChangelogScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

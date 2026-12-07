@@ -1,6 +1,6 @@
 package com.mineberry.essentials;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -324,7 +324,7 @@ public class GradientScreen extends Screen {
 
     // ---------------------------------------------------------------- drawing
 
-    private void drawDecor(GuiGraphicsExtractor g) {
+    private void drawDecor(GuiGraphics g) {
         int left = px + MARGIN, right = px + pw - MARGIN;
 
         Ui.fill(g, 0, 0, this.width, this.height, Ui.DIM);
@@ -363,7 +363,7 @@ public class GradientScreen extends Screen {
         if (text.isEmpty()) {
             Ui.txt(g, this.font, "Type something above", left + 6, py + previewY + 5, Ui.MUTED, false);
         } else {
-            g.text(this.font, preview(text, stops, right - left - 12), left + 6, py + previewY + 5, 0xFFFFFFFF, false);
+            g.drawString(this.font, preview(text, stops, right - left - 12), left + 6, py + previewY + 5, 0xFFFFFFFF, false);
         }
 
         // output line + length counter
@@ -535,7 +535,7 @@ public class GradientScreen extends Screen {
         }
     }
 
-    private void drawPicker(GuiGraphicsExtractor g, int mx, int my) {
+    private void drawPicker(GuiGraphics g, int mx, int my) {
         if (pick < 0) return;
         layoutPopup();
         Ui.rect(g, popX, popY, PICK_W, PICK_H, Ui.BTN_BORDER, Ui.BG | 0xFF000000);
@@ -623,6 +623,6 @@ public class GradientScreen extends Screen {
             colors.add(c >= 0 ? String.format(Locale.ROOT, "#%06X", c) : "#FFFFFF");
         }
         Config.setGradient(colors, format, styles);
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.mineberry.essentials'
-version = '1.9.0'
+version = '1.8.0'
 
 java {
     toolchain {
@@ -35,7 +35,7 @@ dependencies {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 25
+    it.options.release = 21
 }
 
 test {

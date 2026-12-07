@@ -2,7 +2,7 @@ package com.mineberry.essentials;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -81,7 +81,7 @@ public final class AerionNotifier {
 
     public static void alert(String text) { push(Level.ALERT, text); }
 
-    private static void draw(GuiGraphicsExtractor g) {
+    private static void draw(GuiGraphics g) {
         if (!enabled()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
@@ -135,11 +135,11 @@ public final class AerionNotifier {
             int bx = x + 11, by = y + 6;
             g.fill(bx, by, bx + ICON, by + ICON, fade(n.level.accent, a * 0.30f));
             g.fill(bx + 1, by + 1, bx + ICON - 1, by + ICON - 1, fade(n.level.accent, a * 0.85f));
-            g.text(font, n.level.glyph, bx + (ICON - font.width(n.level.glyph)) / 2 + 1, by + 2, fade(0xFFFFFFFF, a), false);
-            g.text(font, n.level.title, bx + ICON + 6, y + 8, fade(lighten(n.level.accent), a), true);
+            g.drawString(font, n.level.glyph, bx + (ICON - font.width(n.level.glyph)) / 2 + 1, by + 2, fade(0xFFFFFFFF, a), false);
+            g.drawString(font, n.level.title, bx + ICON + 6, y + 8, fade(lighten(n.level.accent), a), true);
 
             int ty = y + 22;
-            for (String s : lines) { g.text(font, s, x + 12, ty, fade(0xFFF4F4F8, a), false); ty += 10; }
+            for (String s : lines) { g.drawString(font, s, x + 12, ty, fade(0xFFF4F4F8, a), false); ty += 10; }
 
             // time left: a thin bar that runs down, so you can tell how long it stays
             int barX = x + 12, barW = w - 24, barY = y + h - 5;

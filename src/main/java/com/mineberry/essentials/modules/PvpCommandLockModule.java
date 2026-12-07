@@ -39,9 +39,9 @@ public class PvpCommandLockModule extends MineBerryModule {
 
             mc.execute(() -> {
                 if (mc.player == null) return;
-                mc.player.sendSystemMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+                mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
                         .append(Component.literal("In PvP mode - /" + root + " is blocked until the server says you're out")
-                                .withStyle(ChatFormatting.RED)));
+                                .withStyle(ChatFormatting.RED)), false);
             });
             return false;
         });

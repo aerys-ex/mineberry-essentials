@@ -1,7 +1,7 @@
 package com.mineberry.essentials;
 
 import com.mineberry.essentials.modules.EvidenceModule;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -153,27 +153,27 @@ public class PanelScreen extends Screen {
             Runnable gearAction = null;
             if (module.id().equals("waypoints")) {
                 gearHint = "Open the waypoint list";
-                gearAction = () -> this.minecraft.gui.setScreen(new WaypointScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new WaypointScreen(this));
             } else if (module.id().equals("chat_search")) {
                 gearHint = "Open chat search";
-                gearAction = () -> this.minecraft.gui.setScreen(new ChatSearchScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new ChatSearchScreen(this));
             } else if (module.id().equals("tournament_hud")) {
                 gearHint = "Edit your friends list";
-                gearAction = () -> this.minecraft.gui.setScreen(new TournamentHudScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new TournamentHudScreen(this));
             } else if (module.id().equals("screenshot")) {
                 gearHint = "Open your screenshots";
-                gearAction = () -> this.minecraft.gui.setScreen(new ScreenshotScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new ScreenshotScreen(this));
             } else if (module.id().equals("color_code_chat")) {
                 gearHint = "Set your colour code";
-                gearAction = () -> this.minecraft.gui.setScreen(new ColorCodeScreen(this));
+                gearAction = () -> this.minecraft.setScreen(new ColorCodeScreen(this));
             } else if (module.id().equals("safe_logout")) {
                 gearHint = "Switch mode: warn or block";
                 gearAction = () -> {
                     boolean block = Config.safeLogoutMode().equals("block");
                     Config.setSafeLogoutMode(block ? "warn" : "block");
                     if (this.minecraft.player != null) {
-                        this.minecraft.player.sendSystemMessage(Component.literal("[MineBerry] Safe Logout mode: "
-                                + (block ? "warn (second click quits)" : "block (quitting is refused in combat)")));
+                        this.minecraft.player.displayClientMessage(Component.literal("[MineBerry] Safe Logout mode: "
+                                + (block ? "warn (second click quits)" : "block (quitting is refused in combat)")), false);
                     }
                 };
             }
@@ -194,7 +194,7 @@ public class PanelScreen extends Screen {
         for (int i = 0; i < names.length; i++) {
             final int target = i;
             int w = this.font.width(names[i]) + 24;
-            pageTabs.add(add(Button.builder(Component.literal(names[i]), button -> { if (target == 3) this.minecraft.gui.setScreen(new ScreenshotScreen(this)); else switchPage(target); })
+            pageTabs.add(add(Button.builder(Component.literal(names[i]), button -> { if (target == 3) this.minecraft.setScreen(new ScreenshotScreen(this)); else switchPage(target); })
                     .bounds(x, topY, w, TOP_H).build()));
             x += w + 4;
         }
@@ -281,10 +281,10 @@ public class PanelScreen extends Screen {
             Ui.applyTheme();
             button.setMessage(Component.literal("Theme: " + Ui.themeName()));
         }).bounds(left, py + APP_Y, 100, BTN_H).build());
-        addPlain(Button.builder(Component.literal("Gradient"), button -> this.minecraft.gui.setScreen(new GradientScreen(this)))
+        addPlain(Button.builder(Component.literal("Gradient"), button -> this.minecraft.setScreen(new GradientScreen(this)))
                 .bounds(left + 104, py + APP_Y, 80, BTN_H).build());
         if (Changelog.hasEntries()) {
-            addPlain(Button.builder(Component.literal("What's New"), button -> this.minecraft.gui.setScreen(Changelog.screen(this)))
+            addPlain(Button.builder(Component.literal("What's New"), button -> this.minecraft.setScreen(Changelog.screen(this)))
                     .bounds(left + 188, py + APP_Y, 90, BTN_H).build());
         }
         // updates: manual check, plus the GitHub and Modrinth buttons once a newer version is known
@@ -309,7 +309,7 @@ public class PanelScreen extends Screen {
         for (int i = 0; i < AERION_SERVERS.length; i++) {
             final String id = AERION_SERVERS[i][0];
             aerionCards.add(add(Button.builder(Component.literal(AERION_SERVERS[i][1]),
-                            button -> this.minecraft.gui.setScreen(new AerionScreen(this, id)))
+                            button -> this.minecraft.setScreen(new AerionScreen(this, id)))
                     .bounds(left + i * (cardW + GAP), py + AER_CARDS_Y, cardW, AER_CARD_H).build()));
         }
     }
@@ -407,7 +407,7 @@ public class PanelScreen extends Screen {
 
     // ---------------------------------------------------------------- drawing: backgrounds and text
 
-    private void drawDecor(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    private void drawDecor(GuiGraphics g, int mouseX, int mouseY) {
         // keep the filter in sync with what is typed in the search box
         if (page == 0 && searchBox != null && !searchBox.getValue().equals(search)) {
             search = searchBox.getValue();
@@ -432,7 +432,7 @@ public class PanelScreen extends Screen {
         else drawAerion(g, mouseX, mouseY);
     }
 
-    private void drawAerion(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    private void drawAerion(GuiGraphics g, int mouseX, int mouseY) {
         int left = px + PAD, right = px + pw - PAD;
         Ui.section(g, this.font, left, right, py + AER_LABEL_Y, "ASK AERION");
         Ui.txt(g, this.font, this.font.plainSubstrByWidth("Pick a server, then ask Aerion your questions.", right - left),
@@ -450,7 +450,7 @@ public class PanelScreen extends Screen {
         Ui.txt(g, this.font, this.font.plainSubstrByWidth(hint, right - left), left, hintY, Ui.MUTED, false);
     }
 
-    private void drawModules(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    private void drawModules(GuiGraphics g, int mouseX, int mouseY) {
         int left = px + PAD, right = px + pw - PAD;
         int fy = py + PAD;
 
@@ -484,7 +484,7 @@ public class PanelScreen extends Screen {
         Ui.txt(g, this.font, this.font.plainSubstrByWidth(hint, right - left), left, py + ph - PAD - 8, Ui.MUTED, false);
     }
 
-    private void drawTools(GuiGraphicsExtractor g) {
+    private void drawTools(GuiGraphics g) {
         int left = px + PAD, right = px + pw - PAD;
 
         // converter
@@ -530,7 +530,7 @@ public class PanelScreen extends Screen {
     }
 
     /** Dark square field behind a borderless EditBox. */
-    private void drawInput(GuiGraphicsExtractor g, EditBox box) {
+    private void drawInput(GuiGraphics g, EditBox box) {
         Ui.field(g, box.getX() - 4, box.getY() - 6, box.getWidth() + 8, 20, box.isFocused());
     }
 
@@ -541,7 +541,7 @@ public class PanelScreen extends Screen {
                 && mouseY >= w.getY() && mouseY < w.getY() + w.getHeight();
     }
 
-    private void paintWidgets(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    private void paintWidgets(GuiGraphics g, int mouseX, int mouseY) {
         int solid = Ui.BG | 0xFF000000;
         for (var child : this.children()) if (child instanceof Button vanilla) Ui.ghost(vanilla);
 
@@ -567,7 +567,7 @@ public class PanelScreen extends Screen {
     }
 
     /** Tab: the selected one is filled with the accent color, the others are outlined. */
-    private void paintTab(GuiGraphicsExtractor g, Button b, boolean active, int mouseX, int mouseY, int solid) {
+    private void paintTab(GuiGraphics g, Button b, boolean active, int mouseX, int mouseY, int solid) {
         int x = b.getX(), y = b.getY(), w = b.getWidth(), h = b.getHeight();
         boolean hover = over(b, mouseX, mouseY);
         Ui.cover(g, x, y, x + w, y + h, solid);   // hide the vanilla button completely
@@ -584,7 +584,7 @@ public class PanelScreen extends Screen {
     }
 
     /** Plain outlined button (Reset, converter, evidence, appearance). */
-    private void paintButton(GuiGraphicsExtractor g, Button b, int mouseX, int mouseY, int solid) {
+    private void paintButton(GuiGraphics g, Button b, int mouseX, int mouseY, int solid) {
         int x = b.getX(), y = b.getY(), w = b.getWidth(), h = b.getHeight();
         boolean hover = b.active && over(b, mouseX, mouseY);
         Ui.cover(g, x, y, x + w, y + h, solid);
@@ -593,7 +593,7 @@ public class PanelScreen extends Screen {
         Ui.txt(g, this.font, label, x + (w - this.font.width(label)) / 2, y + (h - 8) / 2 + 1, b.active ? Ui.TEXT : Ui.MUTED, false);
     }
 
-    private void paintClose(GuiGraphicsExtractor g, Button b, int mouseX, int mouseY, int solid) {
+    private void paintClose(GuiGraphics g, Button b, int mouseX, int mouseY, int solid) {
         int x = b.getX(), y = b.getY(), w = b.getWidth(), h = b.getHeight();
         boolean hover = over(b, mouseX, mouseY);
         Ui.cover(g, x, y, x + w, y + h, solid);
@@ -606,7 +606,7 @@ public class PanelScreen extends Screen {
     }
 
     /** Card: name on top, icon in the middle, settings gear bottom left, Enabled / Disabled bottom right. */
-    private void paintCard(GuiGraphicsExtractor g, Entry entry, int mouseX, int mouseY, int solid) {
+    private void paintCard(GuiGraphics g, Entry entry, int mouseX, int mouseY, int solid) {
         int x = entry.card.getX(), y = entry.card.getY(), w = entry.card.getWidth(), h = entry.card.getHeight();
         boolean on = entry.on.getAsBoolean();
         boolean hover = over(entry.card, mouseX, mouseY);
@@ -633,7 +633,7 @@ public class PanelScreen extends Screen {
     }
 
     /** Aerion server card: name, a line about it, a chat icon and a "Start chat" pill (or "Coming soon" while the guide is empty). */
-    private void paintServerCard(GuiGraphicsExtractor g, Button b, String[] server, int mouseX, int mouseY, int solid) {
+    private void paintServerCard(GuiGraphics g, Button b, String[] server, int mouseX, int mouseY, int solid) {
         int x = b.getX(), y = b.getY(), w = b.getWidth(), h = b.getHeight();
         boolean hover = over(b, mouseX, mouseY);
         boolean ready = AerionBrain.forServer(server[0]).isReady();
@@ -663,6 +663,6 @@ public class PanelScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

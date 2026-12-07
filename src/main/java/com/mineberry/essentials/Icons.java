@@ -1,6 +1,6 @@
 package com.mineberry.essentials;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.Map;
 
@@ -229,7 +229,7 @@ final class Icons {
     }
 
     /** Draws a bitmap with its top-left at (x, y), every pixel scale x scale screen pixels. */
-    static void draw(GuiGraphicsExtractor g, String[] bitmap, int x, int y, int scale, int color) {
+    static void draw(GuiGraphics g, String[] bitmap, int x, int y, int scale, int color) {
         for (int row = 0; row < bitmap.length; row++) {
             String line = bitmap[row];
             int col = 0;

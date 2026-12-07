@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Tiny wrapper around vanilla Gizmos (Minecraft 26.x). Every shape is drawn twice: once normally and once,
  * much fainter, on top of everything so it stays readable through walls.
- * Only call these from inside LevelRenderEvents.BEFORE_GIZMOS.
+ * Only call these from inside {@link WorldMarkers#renderAll()} (i.e. the LevelRenderer gizmo collection hook).
  */
 public final class GizmoDraw {
 

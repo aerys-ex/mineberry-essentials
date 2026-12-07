@@ -1,6 +1,6 @@
 package com.mineberry.essentials;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -168,7 +168,7 @@ public class TermsScreen extends Screen {
 
     // ---------------------------------------------------------------- drawing
 
-    private void drawDecor(GuiGraphicsExtractor g, int left, int right, int btnY) {
+    private void drawDecor(GuiGraphics g, int left, int right, int btnY) {
         Ui.fill(g, 0, 0, this.width, this.height, Ui.DIM);
         Ui.frame(g, px, py, pw, ph, HEADER_H);
 
@@ -202,7 +202,7 @@ public class TermsScreen extends Screen {
     }
 
     /** Draws "I Agree" with the accent colour over the plain button look, so it is the clear main choice. */
-    private void paintAgree(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    private void paintAgree(GuiGraphics g, int mouseX, int mouseY) {
         int x = agreeBtn.getX(), y = agreeBtn.getY(), w = agreeBtn.getWidth(), h = agreeBtn.getHeight();
         boolean hover = mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
         Ui.box(g, x, y, w, h, hover ? Ui.ACCENT : Ui.TRACK_ON_EDGE, hover ? Ui.lerp(Ui.TRACK_ON, Ui.ACCENT, 0.25f) : Ui.TRACK_ON, 0, 0);
@@ -210,7 +210,7 @@ public class TermsScreen extends Screen {
         Ui.txt(g, this.font, label, x + (w - this.font.width(label)) / 2, y + (h - 8) / 2 + 1, Ui.TEXT, false);
     }
 
-    private void drawScrollbar(GuiGraphicsExtractor g, int right) {
+    private void drawScrollbar(GuiGraphics g, int right) {
         int total = totalHeight();
         if (total <= viewH) return;
         int x = right - 3;
@@ -233,12 +233,12 @@ public class TermsScreen extends Screen {
 
     private void agree() {
         Terms.accept(this.minecraft);
-        this.minecraft.gui.setScreen(next != null ? next : parent);
+        this.minecraft.setScreen(next != null ? next : parent);
     }
 
     /** "I Disagree" and Esc: back to where the player came from. Nothing is saved, so the mod stays off. */
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(parent);
+        this.minecraft.setScreen(parent);
     }
 }

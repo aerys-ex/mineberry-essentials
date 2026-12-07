@@ -6,7 +6,7 @@ import com.mineberry.essentials.MineBerryEssentials;
 import com.mineberry.essentials.Terms;
 import com.mineberry.essentials.MineBerryModule;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -77,14 +77,14 @@ public class AdminChatModule extends MineBerryModule {
         Component mode = adminMode
                 ? Component.literal("ADMIN (/" + Config.adminChatCommand() + ")").withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
                 : Component.literal("MAIN").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD);
-        client.player.sendSystemMessage(
+        client.player.displayClientMessage(
                 Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
                         .append(Component.literal("Chat mode: ").withStyle(ChatFormatting.GRAY))
-                        .append(mode));
+                        .append(mode), false);
     }
 
     /** A persistent reminder prevents admin messages being sent by accident. */
-    private void drawHud(net.minecraft.client.gui.GuiGraphicsExtractor g) {
+    private void drawHud(net.minecraft.client.gui.GuiGraphics g) {
         if (MineBerryEssentials.hudHidden() || !enabled() || !adminMode) return;
         Minecraft mc = Minecraft.getInstance();
         var font = mc.font;
@@ -95,6 +95,6 @@ public class AdminChatModule extends MineBerryModule {
         g.fill(x - 1, y - 1, x + w + 1, y + 22, 0x66000000);
         g.fill(x, y, x + w, y + 21, 0xE0301818);
         g.fill(x + w - 3, y, x + w, y + 21, 0xFFFF5566);
-        g.text(font, title, x + 8, y + 6, 0xFFFF8A94, true);
+        g.drawString(font, title, x + 8, y + 6, 0xFFFF8A94, true);
     }
 }

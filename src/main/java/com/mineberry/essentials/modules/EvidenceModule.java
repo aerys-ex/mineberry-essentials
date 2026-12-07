@@ -9,14 +9,14 @@ import com.mineberry.essentials.MineBerryEssentials;
 import com.mineberry.essentials.Terms;
 import com.mineberry.essentials.MineBerryModule;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 import java.io.File;
@@ -175,7 +175,7 @@ public class EvidenceModule extends MineBerryModule {
     /** True while the world is not actually visible: no level/player yet, or a loading/connecting screen is open. */
     private static boolean isLoading(Minecraft mc) {
         if (mc.level == null || mc.player == null) return true;
-        Object screen = mc.gui.screen();
+        Object screen = mc.screen;
         if (screen == null) return false;
         String n = screen.getClass().getSimpleName();
         return n.contains("Loading") || n.contains("Receiving") || n.contains("Progress")
@@ -308,16 +308,16 @@ public class EvidenceModule extends MineBerryModule {
 
     private static void say(Minecraft mc, String text, ChatFormatting color) {
         if (mc.player == null) return;
-        mc.player.sendSystemMessage(
+        mc.player.displayClientMessage(
                 Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
-                        .append(Component.literal(text).withStyle(color)));
+                        .append(Component.literal(text).withStyle(color)), false);
     }
 
     private static String keyName(KeyMapping key) {
         return key.getTranslatedKeyMessage().getString();
     }
 
-    private void drawAlert(GuiGraphicsExtractor g) {
+    private void drawAlert(GuiGraphics g) {
         String suspect = alertSuspect;
         // Danger prompts always remain visible, even when the optional status HUD is hidden with Y.
         if (suspect == null || !enabled()) return;
@@ -337,9 +337,9 @@ public class EvidenceModule extends MineBerryModule {
             g.fill(x, y, x + w, y + h, 0xE0200A12);
             g.fill(x, y, x + 4, y + h, 0xFFE5243B);
         }
-        g.text(font, title, x + 12, y + 7, 0xFFFF5566, true);
-        g.text(font, line2, x + 12, y + 20, 0xFFFFFFFF, false);
-        g.text(font, line3, x + 12, y + 32, 0xFFDDDDDD, false);
+        g.drawString(font, title, x + 12, y + 7, 0xFFFF5566, true);
+        g.drawString(font, line2, x + 12, y + 20, 0xFFFFFFFF, false);
+        g.drawString(font, line3, x + 12, y + 32, 0xFFDDDDDD, false);
     }
 
     private void shoot(String folder, String label, String logLine, boolean finalShot) {
@@ -363,7 +363,7 @@ public class EvidenceModule extends MineBerryModule {
                     p.incident.lastWhere = where(mc);
                 }
             }
-            Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), (NativeImage img) -> {
+            Screenshot.takeScreenshot(mc.getMainRenderTarget(), (NativeImage img) -> {
                 Thread t = new Thread(() -> {
                     try (img) { img.writeToFile(file); } catch (Exception e) { MineBerryEssentials.LOGGER.warn("Could not save evidence screenshot", e); }
                     if (p.finalShot && p.incident != null) autoExport(p.incident);
@@ -421,10 +421,10 @@ public class EvidenceModule extends MineBerryModule {
         mc.execute(() -> {
             if (mc.player == null) return;
             if (zip != null) {
-                mc.player.sendSystemMessage(
+                mc.player.displayClientMessage(
                         Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
                                 .append(Component.literal("Report saved: ").withStyle(ChatFormatting.GRAY))
-                                .append(Component.literal("screenshots/reports/" + zip.getFileName()).withStyle(ChatFormatting.GREEN)));
+                                .append(Component.literal("screenshots/reports/" + zip.getFileName()).withStyle(ChatFormatting.GREEN)), false);
             }
         });
     }

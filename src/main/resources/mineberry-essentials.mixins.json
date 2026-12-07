@@ -5,6 +5,7 @@
   "client": [
     "CameraMixin",
     "EntityTurnMixin",
+    "LevelRendererMixin",
     "LivingEntityRendererMixin"
   ],
   "injectors": {

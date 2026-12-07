@@ -4,7 +4,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -52,7 +52,7 @@ public final class DiscordButton {
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if (!(screen instanceof TitleScreen) && !(screen instanceof PauseScreen)) return;
             if (!Config.showDiscordButton() || !Terms.accepted()) return;
-            Screens.getWidgets(screen).add(new Card(MARGIN, height - LIFT - H, W, H));
+            Screens.getButtons(screen).add(new Card(MARGIN, height - LIFT - H, W, H));
         });
     }
 
@@ -67,7 +67,7 @@ public final class DiscordButton {
         // NOTE: the one method that depends on the 26.2 widget render API (like the blit line in ScreenshotScreen).
         // If the compiler complains, rename it to this version's widget draw method; the body stays the same.
         @Override
-        protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        protected void renderContents(GuiGraphics g, int mouseX, int mouseY, float delta) {
             boolean hover = this.isHoveredOrFocused();
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
             Font font = Minecraft.getInstance().font;

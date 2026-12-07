@@ -43,7 +43,7 @@ public class FreelookModule extends MineBerryModule {
 
     private void tick(Minecraft mc) {
         boolean wanted = enabled() && mc.player != null && mc.level != null
-                && mc.gui.screen() == null && key.isDown();
+                && mc.screen == null && key.isDown();
         if (wanted && !active) start(mc);
         else if (!wanted && active) stop(mc);
     }

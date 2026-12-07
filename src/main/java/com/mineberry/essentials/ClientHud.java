@@ -2,7 +2,7 @@ package com.mineberry.essentials;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -10,7 +10,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 
 import java.time.LocalTime;
@@ -80,13 +80,13 @@ public final class ClientHud {
     private static HudElement wrapScoreboard(HudElement vanilla) {
         return (g, tick) -> {
             if (!Terms.accepted()) {                 // before agreeing the vanilla scoreboard is left completely alone
-                vanilla.extractRenderState(g, tick);
+                vanilla.render(g, tick);
                 return;
             }
             if (!SCOREBOARD.enabled()) return;
             float s = SCOREBOARD.scale();
             if (s == 1f) {
-                vanilla.extractRenderState(g, tick);
+                vanilla.render(g, tick);
                 return;
             }
             Minecraft mc = Minecraft.getInstance();
@@ -96,7 +96,7 @@ public final class ClientHud {
             g.pose().scale(s, s);
             g.pose().translate(-ax, -ay);
             try {
-                vanilla.extractRenderState(g, tick);
+                vanilla.render(g, tick);
             } finally {
                 g.pose().popMatrix();
             }
@@ -110,15 +110,15 @@ public final class ClientHud {
                 "key.mineberry_essentials.client_menu", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
-                if (client.gui.screen() == null) client.gui.setScreen(new ClientMenu(null));
+                if (client.screen == null) client.setScreen(new ClientMenu(null));
             }
         });
     }
 
-    private static void draw(GuiGraphicsExtractor g, DeltaTracker tick) {
+    private static void draw(GuiGraphics g, DeltaTracker tick) {
         Minecraft mc = Minecraft.getInstance();
         StatusStack.begin(g, EDGE);   // the status boxes on the right stack below whatever the HUD uses in the top corners
-        if (mc.player == null || !Terms.accepted() || Config.hudHidden() || mc.gui.screen() instanceof HudEditScreen) return;
+        if (mc.player == null || !Terms.accepted() || Config.hudHidden() || mc.screen instanceof HudEditScreen) return;
         if (!logged) { logged = true; MineBerryEssentials.LOGGER.debug("HUD is drawing"); }
         Ui.applyTheme();
         Font font = mc.font;
@@ -132,7 +132,7 @@ public final class ClientHud {
      */
     record Placed(HudMod mod, int x, int y, int w, int h, String text, int[] size, boolean free, float scale) {}
 
-    static void drawBox(GuiGraphicsExtractor g, Minecraft mc, Font font, Placed p) {
+    static void drawBox(GuiGraphics g, Minecraft mc, Font font, Placed p) {
         float s = p.scale();
         boolean scaled = s != 1f;
         int x = p.x(), y = p.y(), w = p.w(), h = p.h();

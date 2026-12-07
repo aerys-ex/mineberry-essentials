@@ -28,7 +28,7 @@ public final class AerionChat {
     /** One Aerion line in chat. */
     public static void say(Minecraft mc, String text, ChatFormatting color) {
         if (mc.player == null) return;
-        mc.player.sendSystemMessage(prefix().append(body(text, color)));
+        mc.player.displayClientMessage(prefix().append(body(text, color)), false);
     }
 
     /** An answer that may have several lines: the first has the full name, the rest line up under it with a thin bar. */
@@ -38,7 +38,7 @@ public final class AerionChat {
         for (String line : answer.split("\n")) {
             if (line.isBlank()) continue;
             MutableComponent head = first ? prefix() : continuation();
-            mc.player.sendSystemMessage(head.append(body(line, color)));
+            mc.player.displayClientMessage(head.append(body(line, color)), false);
             first = false;
         }
     }
@@ -49,7 +49,7 @@ public final class AerionChat {
         MutableComponent out = Component.literal("you ").withStyle(Style.EMPTY.withColor(SOFT).withItalic(Boolean.TRUE));
         out.append(Component.literal("» ").withStyle(Style.EMPTY.withColor(SOFT)));
         out.append(Component.literal(question).withStyle(Style.EMPTY.withColor(0xB8B8C8).withItalic(Boolean.TRUE)));
-        mc.player.sendSystemMessage(out);
+        mc.player.displayClientMessage(out, false);
     }
 
     private static MutableComponent body(String text, ChatFormatting color) {

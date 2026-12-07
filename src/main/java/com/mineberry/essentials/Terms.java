@@ -1,7 +1,7 @@
 package com.mineberry.essentials;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
@@ -42,7 +42,7 @@ public final class Terms {
 
     /** Registers one of our key binds and remembers it, so a press can open the agreement while it is not accepted. */
     public static KeyMapping registerKey(KeyMapping key) {
-        KeyMapping registered = KeyMappingHelper.registerKeyMapping(key);
+        KeyMapping registered = KeyBindingHelper.registerKeyBinding(key);
         KEYS.add(registered);
         return registered;
     }
@@ -71,17 +71,17 @@ public final class Terms {
         for (KeyMapping key : KEYS) {
             while (key.consumeClick()) pressed = true;     // swallowed: the feature behind the key must not run
         }
-        if (pressed && mc.gui.screen() == null) {
-            mc.gui.setScreen(new TermsScreen(null, null));
+        if (pressed && mc.screen == null) {
+            mc.setScreen(new TermsScreen(null, null));
             return;
         }
 
         // the first-launch prompt: once per terms version, on the title screen
         Screen t = title;
-        if (t != null && mc.gui.screen() == t && Config.termsPromptedVersion() < VERSION) {
+        if (t != null && mc.screen == t && Config.termsPromptedVersion() < VERSION) {
             Config.setTermsPromptedVersion(VERSION);
             title = null;
-            mc.gui.setScreen(new TermsScreen(t, null));
+            mc.setScreen(new TermsScreen(t, null));
         }
     }
 
@@ -90,9 +90,9 @@ public final class Terms {
         Config.setTermsAcceptedVersion(VERSION);
         Config.flushNow();                                  // saved right away, even if the game closes a moment later
         if (mc.player != null) {
-            mc.player.sendSystemMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+            mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
                     .append(Component.literal("Thanks! The mod is ready. Press the open control panel key (Right Control by default) to start.")
-                            .withStyle(ChatFormatting.GREEN)));
+                            .withStyle(ChatFormatting.GREEN)), false);
         }
     }
 }

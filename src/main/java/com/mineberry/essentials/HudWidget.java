@@ -2,7 +2,7 @@ package com.mineberry.essentials;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /**
  * A HUD element that needs more than one line of text (keys, item icons, a compass strip...).
@@ -14,7 +14,7 @@ interface HudWidget {
     int[] size(Minecraft mc, Font font);
 
     /** Draws the content with its top-left corner at x, y. Always called right after size() returned non-null. */
-    void draw(GuiGraphicsExtractor g, Minecraft mc, Font font, int x, int y);
+    void draw(GuiGraphics g, Minecraft mc, Font font, int x, int y);
 
     /** True for elements that draw themselves without the dark box and accent line (the watermark). */
     default boolean plain() {
