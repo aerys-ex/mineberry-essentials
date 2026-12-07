@@ -27,6 +27,9 @@ dependencies {
 	// Mod Menu (compile-time only; optional at runtime)
 	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 
+	// Common module (version-agnostic logic: parsers, Aerion core, rules, config, utils)
+	implementation project(':common')
+
 	// Unit tests (JUnit 5)
 	testImplementation platform("org.junit:junit-bom:5.11.4")
 	testImplementation "org.junit.jupiter:junit-jupiter"

@@ -3,6 +3,8 @@ package com.mineberry.essentials;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.loader.api.FabricLoader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.Reader;
 import java.io.Writer;
@@ -20,6 +22,7 @@ import java.util.Map;
 /** Tiny JSON config stored in .minecraft/config/mineberry_essentials.json */
 public final class Config {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger("mineberry-essentials");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("mineberry_essentials.json");
 
@@ -152,7 +155,7 @@ public final class Config {
         // one-time migration of settings saved under the old name
         Path old = FILE.resolveSibling("peakberry_essentials.json");
         if (!Files.exists(FILE) && Files.exists(old)) {
-            try { Files.copy(old, FILE); } catch (Exception e) { MineBerryEssentials.LOGGER.warn("Could not migrate the old settings file", e); }
+            try { Files.copy(old, FILE); } catch (Exception e) { LOGGER.warn("Could not migrate the old settings file", e); }
         }
         if (!Files.exists(FILE)) { freshInstall = true; writeNow(); return; }
         boolean rewrite = false;
@@ -163,7 +166,7 @@ public final class Config {
                 normalize();
             } catch (RuntimeException e) {
                 // a bad optional value must not make the whole file count as unreadable (that would reset waypoints and profiles)
-                MineBerryEssentials.LOGGER.warn("Some settings could not be checked; keeping them as they are", e);
+                LOGGER.warn("Some settings could not be checked; keeping them as they are", e);
             }
             rewrite = true;   // write any newly added keys so they can be edited (below, once the file is closed)
         } catch (Exception e) {
@@ -171,9 +174,9 @@ public final class Config {
             Path backup = FILE.resolveSibling("mineberry_essentials.json.broken");
             try {
                 Files.move(FILE, backup, StandardCopyOption.REPLACE_EXISTING);
-                MineBerryEssentials.LOGGER.error("Settings file could not be read; it was kept as {} and defaults are used", backup, e);
+                LOGGER.error("Settings file could not be read; it was kept as {} and defaults are used", backup, e);
             } catch (Exception moveFailed) {
-                MineBerryEssentials.LOGGER.error("Settings file could not be read and could not be backed up", e);
+                LOGGER.error("Settings file could not be read and could not be backed up", e);
             }
             data = new Data();
         }
@@ -268,7 +271,7 @@ public final class Config {
             }
         } catch (Exception e) {
             dirty = true;   // try again later
-            MineBerryEssentials.LOGGER.warn("Could not save settings", e);
+            LOGGER.warn("Could not save settings", e);
         }
     }
 
@@ -592,7 +595,7 @@ public final class Config {
         return data.combatEndPattern;
     }
 
-    /** Valid player names only, no duplicates (ignoring case), at most TournamentHudModule.MAX_FRIENDS of them. */
+    /** Valid player names only, no duplicates (ignoring case), at most 30 of them. */
     private static List<String> cleanFriends(List<String> raw) {
         List<String> out = new ArrayList<>();
         if (raw == null) return out;
@@ -601,7 +604,7 @@ public final class Config {
             if (name.isEmpty()) continue;
             boolean duplicate = false;
             for (String known : out) if (known.equalsIgnoreCase(name.get())) { duplicate = true; break; }
-            if (!duplicate && out.size() < com.mineberry.essentials.modules.TournamentHudModule.MAX_FRIENDS) out.add(name.get());
+            if (!duplicate && out.size() < 30) out.add(name.get());
         }
         return out;
     }

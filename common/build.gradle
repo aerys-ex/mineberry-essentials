@@ -1,0 +1,43 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'com.mineberry.essentials'
+version = '1.9.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+    // Fabric Loader API (for FabricLoader.getConfigDir() in Config)
+    compileOnly "net.fabricmc:fabric-loader:0.20.1"
+
+    // Gson for Config
+    implementation "com.google.code.gson:gson:2.11.0"
+
+    // SLF4J for logging
+    implementation "org.slf4j:slf4j-api:2.0.13"
+
+    // Testing
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+}
+
+test {
+    useJUnitPlatform()
+}

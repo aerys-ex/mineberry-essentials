@@ -9,5 +9,7 @@ pluginManagement {
 	}
 }
 
+include ':common'
+
 // Should match your modid
 rootProject.name = 'mineberry-essentials'
