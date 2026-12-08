@@ -262,10 +262,21 @@ public final class UpdateChecker {
             int x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
             if (x != y) return x > y;
         }
+        // same core version (e.g. 1.9.0 vs 1.9.0): only newer if MC version matches and is higher
+        String latestMc = mcVersion(latest);
+        String currentMc = mcVersion(current);
+        if (!latestMc.equals(currentMc)) return false; // different MC version = not an update for this build
         // same numbers: 1.6.0 is newer than 1.6.0-beta, and beta.2 is newer than beta.1
         boolean latestPre = isPreRelease(latest), currentPre = isPreRelease(current);
         if (latestPre != currentPre) return !latestPre;
         return latestPre && comparePreRelease(preTag(latest), preTag(current)) > 0;
+    }
+
+    /** Extracts the MC version suffix after "+" (e.g. "26.2" from "1.9.0+26.2"), or empty string. */
+    private static String mcVersion(String version) {
+        String v = stripV(version);
+        int plus = v.indexOf('+');
+        return plus < 0 ? "" : v.substring(plus + 1);
     }
 
     /** The part after \"-\" and before \"+\" (\"beta.2\"), or an empty string. */
