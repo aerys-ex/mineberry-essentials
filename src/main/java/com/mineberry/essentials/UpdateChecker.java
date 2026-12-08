@@ -188,9 +188,9 @@ public final class UpdateChecker {
         int at = absolute.indexOf("/releases/tag/");
         if (!absolute.startsWith("https://github.com/") || at < 0) return null;
         String rawTag = absolute.substring(at + "/releases/tag/".length());
-        String tag = URLDecoder.decode(rawTag, StandardCharsets.UTF_8);
-        if (tag.isBlank()) return null;
-        return new String[]{stripV(tag), absolute};
+        // rawTag from URL path is not URL-encoded; don't decode (would turn + into space)
+        if (rawTag.isBlank()) return null;
+        return new String[]{stripV(rawTag), absolute};
     }
 
     private static String[] latestFromApi(HttpClient client, String current) throws Exception {
