@@ -73,6 +73,14 @@ jar {
 	}
 }
 
+// Include the :common module's classes in the mod jar - configure after all projects evaluated
+gradle.projectsEvaluated {
+	jar {
+		dependsOn project(':common').tasks.named('jar')
+		from(zipTree(project(':common').tasks.named('jar').map { it.archiveFile.get() }.get()))
+	}
+}
+
 publishing {
 	publications {
 		create("mavenJava", MavenPublication) {
