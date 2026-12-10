@@ -1,6 +1,28 @@
 {
   "versions": [
     {
+      "version": "1.9.1",
+      "title": "Bug fixes and stability",
+      "sections": {
+        "Fixed": [
+          "Update checker no longer notifies about builds for a different Minecraft version (e.g. 1.9.1+1.21.11 when you're on 1.9.0+1.21.11).",
+          "Server stats (/gc) now work correctly with Chat Extras timestamps enabled - the timestamp prefix is stripped before parsing.",
+          "Airdrop info requests no longer leave a previous request hanging when you ask twice quickly.",
+          "Switching servers or disconnecting while an airdrop request is in flight now properly cancels it instead of leaving \"...\" in chat.",
+          "Accepting a normal airdrop waypoint no longer deletes converted (Nether/End) airdrop waypoints.",
+          "Safe Logout window close hook now re-installs if the GLFW context changes (window recreated).",
+          "HUD element toggles via Aerion now automatically save to the active HUD profile.",
+          "Screenshot clipboard copy no longer has a race condition between concurrent screenshots on Linux.",
+          "Config save on Windows now retries atomic move via a second temp file before falling back to direct overwrite, preventing corruption if antivirus locks the file.",
+          "Evidence recorder now detects loading screens more reliably (also checks fully-qualified class names).",
+          "Safe Logout, the evidence recorder and the Tournament HUD now read messages correctly with chat timestamps on."
+        ],
+        "Changed": [
+          "Color Code Chat module is now OFF by default (enable it in the Control Center if you want it)."
+        ]
+      }
+    },
+    {
       "version": "1.9.0",
       "title": "Aerion understands you",
       "sections": {
