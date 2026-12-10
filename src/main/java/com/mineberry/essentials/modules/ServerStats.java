@@ -83,8 +83,18 @@ public final class ServerStats {
         mc.getConnection().sendCommand("gc");   // goes through Tournament Mode / PvP Command Lock like any other command
     }
 
+    /** A time in front of the line, like the "[14:40] " that Chat Extras adds with chat timestamps on
+     * (also "[14:40:34]", "(14:40)"). Same pattern as AirdropParser.TIME_TAG. */
+    private static final Pattern TIME_TAG = Pattern.compile("^(?:\\[\\s*\\d{1,2}:\\d{2}(?::\\d{2})?\\s*(?:[AaPp][Mm])?\\s*\\]|\\(\\s*\\d{1,2}:\\d{2}(?::\\d{2})?\\s*\\))");
+
     private static String clean(String raw) {
-        return raw == null ? "" : raw.replaceAll("^[^A-Za-z0-9]+", "").strip();
+        if (raw == null) return "";
+        String s = raw.strip();
+        // Strip leading timestamp tag first (e.g. "[14:40] ")
+        Matcher t = TIME_TAG.matcher(s);
+        if (t.find()) s = s.substring(t.end()).strip();
+        // Then strip any remaining leading non-alphanumerics (arrows, bullets)
+        return s.replaceAll("^[^A-Za-z0-9]+", "").strip();
     }
 
     private static void onLine(String raw) {
