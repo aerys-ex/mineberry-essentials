@@ -99,6 +99,7 @@ public class SafeLogoutModule extends MineBerryModule {
      * A real server notice ("You've entered PvP mode!") has neither.
      */
     public static boolean matchesServerNotice(Pattern pattern, String text) {
+        text = TournamentParser.stripTimestamp(text);
         java.util.Collection<String> names;
         try { names = nameSource.get(); } catch (RuntimeException e) { names = java.util.List.of(); }
         java.util.regex.Matcher m = pattern.matcher(text);
@@ -150,8 +151,7 @@ public class SafeLogoutModule extends MineBerryModule {
     private Pattern pvpMode, combatEnd;
     private String pvpModeSource, combatEndSource;
 
-    private boolean closeHookInstalled;
-    private GLFWWindowCloseCallback closeCallback;      // kept so it is never garbage collected
+    private final CloseHook<GLFWWindowCloseCallback> closeHook = new CloseHook<>(); // strong refs to the window and Java callback
     private Guard guard;                                // the pause menu currently open, if any
 
     /** The vanilla Disconnect button and the look-alike that stands in front of it. */
@@ -358,14 +358,21 @@ public class SafeLogoutModule extends MineBerryModule {
 
     // ---------------------------------------------------------------- window close (X button / Alt+F4)
 
-    /** Hooks the window's close request once, on the render thread. A cancelled request is undone the way GLFW intends. */
+    /** Keeps our close hook installed on the current window, without ever chaining a wrapper to itself. */
     private void installCloseHook() {
-        if (closeHookInstalled) return;
         long window = GLFW.glfwGetCurrentContext();
         if (window == 0L) return;                           // not ready yet, try again next tick
-        closeHookInstalled = true;
-        GLFWWindowCloseCallback previous = GLFW.glfwSetWindowCloseCallback(window, null);
-        closeCallback = GLFWWindowCloseCallback.create(w -> {
+
+        // LWJGL returns the currently installed Java callback. Querying also detects another mod replacing ours.
+        GLFWWindowCloseCallback current = GLFW.glfwSetWindowCloseCallback(window, null);
+        if (closeHook.isMine(current)) {
+            closeHook.installed(window, current);           // also records a recreated window using the same callback
+            GLFW.glfwSetWindowCloseCallback(window, current);
+            return;
+        }
+
+        GLFWWindowCloseCallback previous = current;         // foreign or absent: chain it exactly once
+        GLFWWindowCloseCallback callback = GLFWWindowCloseCallback.create(w -> {
             if (previous != null) previous.invoke(w);
             Minecraft mc = Minecraft.getInstance();
             if (!guarding(mc)) return;
@@ -380,7 +387,8 @@ public class SafeLogoutModule extends MineBerryModule {
                 say(mc, "You're in PvP mode! Close again within " + (ARM_MS / 1000) + "s to quit anyway", ChatFormatting.RED);
             }
         });
-        GLFW.glfwSetWindowCloseCallback(window, closeCallback);
+        closeHook.installed(window, callback);              // strong refs to the window and Java callback
+        GLFW.glfwSetWindowCloseCallback(window, callback);
     }
 
     // ---------------------------------------------------------------- HUD + helpers

@@ -73,8 +73,11 @@ jar {
 	}
 }
 
-// Include the :common module's classes in the mod jar - configure after all projects evaluated
+// Include :common classes and sources in the root artifacts after all projects are evaluated
 gradle.projectsEvaluated {
+	tasks.named('sourcesJar') {
+		from(project(':common').sourceSets.main.allJava)
+	}
 	jar {
 		dependsOn project(':common').tasks.named('jar')
 		from(zipTree(project(':common').tasks.named('jar').map { it.archiveFile.get() }.get()))

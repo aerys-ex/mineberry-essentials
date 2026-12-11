@@ -91,7 +91,7 @@
     "what version of fabric",
     "what java version"
    ],
-   "answer": "Install Fabric Loader (0.20.1 or newer) for Minecraft 26.2, put Fabric API and MineBerry - Essentials in your mods folder, make sure you run Java 25 or newer, then launch the game and join. Mod Menu is optional. Download: https://modrinth.com/mod/mineberryessentials or https://github.com/aerys-ex/mineberry-essentials/releases. Those numbers are for the current release, so check the Modrinth page for the latest.",
+   "answer": "Install Fabric Loader (0.20.1 or newer) for Minecraft 1.21.11, put Fabric API and MineBerry - Essentials in your mods folder, make sure you run Java 21 or newer, then launch the game and join. Mod Menu is optional. Download: https://modrinth.com/mod/mineberryessentials or https://github.com/aerys-ex/mineberry-essentials/releases. Those numbers are for the current release, so check the Modrinth page for the latest.",
    "title": "installing the mod"
   },
   {

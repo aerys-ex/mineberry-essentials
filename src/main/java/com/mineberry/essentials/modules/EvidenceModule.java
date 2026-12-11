@@ -1,15 +1,14 @@
 package com.mineberry.essentials.modules;
 
 import com.mineberry.essentials.Clock;
-
-import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.NativeImage;
 import com.mineberry.essentials.Config;
 import com.mineberry.essentials.MineBerryEssentials;
-import com.mineberry.essentials.Terms;
 import com.mineberry.essentials.MineBerryModule;
+import com.mineberry.essentials.Terms;
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.NativeImage;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.ChatFormatting;
@@ -18,9 +17,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import org.lwjgl.glfw.GLFW;
 
-import java.io.File;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -30,12 +28,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
-import org.lwjgl.glfw.GLFW;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
 
 /**
  * Evidence recorder for /tpahere + region PvP abuse.
@@ -49,79 +43,117 @@ import java.util.zip.ZipOutputStream;
  * (someone started hitting), a HUD box appears top-left: "possible tp kill / rg abuse detected".
  * "-" confirms (screenshot + report zip right away), "=" skips. Both keys are rebindable.
  *
- * Every sequence is also tracked as one "incident". When the kill is captured the incident is
- * bundled into screenshots/reports/<date>_<player>.zip (screenshots + evidence-log.txt +
- * HOW_TO_REPORT.txt). The panel's Export button re-builds the zip for the latest incident.
+ * Every sequence is also tracked as one "incident". Once the final capture and every earlier write have succeeded,
+ * the incident is bundled into screenshots/reports/<date>_<player>.zip. The panel can always export the latest
+ * retained incident manually, including after a disconnect or after the module has been disabled.
  */
 public class EvidenceModule extends MineBerryModule {
 
-    /** Sub-folder of screenshots/ that holds the testimony screenshots (cannot-PvP, kill, confirmed) and log.txt. */
     private static final String TESTIMONY_DIR = "testimony";
-
     private static final long REQUEST_VALID_MS = 60_000;
     private static final long WINDOW_MS = 120_000;
     private static final long PVP_COOLDOWN_MS = 3_000;
-    private static final int SCREENSHOT_DELAY_TICKS = 10;   // minimum wait after the message (20 ticks = 1 second)
-    private static final int POST_LOAD_SETTLE_TICKS = 20;   // after a loading screen closes, let the world render for 1s
-    private static final int MAX_WAIT_TICKS = 600;          // give up waiting for the world after 30s and shoot anyway
-    private static final long TPAHERE_COOLDOWN_MS = 15_000; // one screenshot per tpahere, even if the server repeats "accepted"
-    private static final long DUPLICATE_MSG_MS = 300;       // same line arriving twice (system + chat channel)
-
-    private static final Pattern REQUEST = Pattern.compile("~?(\\w{1,16}) has requested that you teleport to them", Pattern.CASE_INSENSITIVE);
-    private static final Pattern ACCEPTED = Pattern.compile("Teleport request accepted", Pattern.CASE_INSENSITIVE);
-    private static final Pattern NO_PVP = Pattern.compile("Sorry, but you can'?t PvP here", Pattern.CASE_INSENSITIVE);
-    private static final Pattern KILLED = Pattern.compile("You were killed by (\\w{1,16})", Pattern.CASE_INSENSITIVE);
-    private static final long ALERT_MS = 30_000;            // the HUD prompt disappears by itself after 30s
+    private static final int SCREENSHOT_DELAY_TICKS = 10;
+    private static final int POST_LOAD_SETTLE_TICKS = 20;
+    private static final int MAX_WAIT_TICKS = 600;
+    private static final long TPAHERE_COOLDOWN_MS = 15_000;
+    private static final long DUPLICATE_MSG_MS = 300;
+    private static final long ALERT_MS = 30_000;
     private static final Pattern PVP_MODE_END = Pattern.compile("\\b(left|ended|expired|disabled|no longer)\\b", Pattern.CASE_INSENSITIVE);
     private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH.mm.ss");
-    /** Human-readable time (with time zone) written in the evidence log. */
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");
 
-    private String requester = null;
-    private long requestTime = 0;
-    private long acceptedTime = 0;
-    private String acceptedFrom = null;
-    private long lastPvpShot = 0;
-    private long lastTpahereShot = 0;
-    private String lastText = null;
-    private long lastTextTime = 0;
+    private final Object captureLock = new Object();
+    private final EvidenceSession<Incident> session = new EvidenceSession<>();
+    private final ScreenshotFileAllocator fileAllocator = new ScreenshotFileAllocator();
+    private final List<Pending> queue = new ArrayList<>();
 
-    // abuse alert (HUD prompt)
+    private String requester;
+    private long requestTime;
+    private long acceptedTime;
+    private String acceptedFrom;
+    private long lastPvpShot;
+    private long lastTpahereShot;
+    private String lastText;
+    private long lastTextTime;
+
     private KeyMapping confirmKey, skipKey;
-    private String alertSuspect = null;       // non-null while the HUD prompt is showing
-    private Incident alertIncident = null;
-    private long alertTime = 0;
-    private boolean alertHandled = false;     // the prompt shows once per tpahere (a skip is final)
-    private Pattern pvpModePattern = null;
-    private String pvpModeSource = null;
+    private String alertSuspect;
+    private Incident alertIncident;
+    private long alertTime;
+    private boolean alertHandled;
+    private Pattern pvpModePattern;
+    private String pvpModeSource;
 
-    /** A screenshot that is waiting for the world to be visible (not loading) before it is taken. */
-    private static class Pending {
+    /** A capture and its two expected writes: the PNG and the matching global evidence-log append. */
+    private static final class Pending {
         final String folder, label, logLine;
         final Incident incident;
-        final boolean finalShot;   // the kill screenshot: bundle the incident once it is on disk
-        int waited = 0;
-        int settle = 0;
-        boolean sawLoading = false;
-        Pending(String folder, String label, String logLine, Incident incident, boolean finalShot) {
-            this.folder = folder; this.label = label; this.logLine = logLine;
-            this.incident = incident; this.finalShot = finalShot;
+        final boolean finalShot;
+        final long generation;
+        final EvidenceReportTracker.Write imageWrite;
+        final EvidenceReportTracker.Write logWrite;
+        int waited;
+        int settle;
+        boolean sawLoading;
+
+        Pending(String folder, String label, String logLine, Incident incident, boolean finalShot, long generation) {
+            this.folder = folder;
+            this.label = label;
+            this.logLine = logLine;
+            this.incident = incident;
+            this.finalShot = finalShot;
+            this.generation = generation;
+            if (incident != null) {
+                imageWrite = incident.report.expect(finalShot);
+                logWrite = incident.report.expect(false);
+            } else {
+                imageWrite = null;
+                logWrite = null;
+            }
+        }
+
+        boolean imageSucceeded(Path file, String where) {
+            return incident != null && incident.report.succeeded(imageWrite, file, null, where);
+        }
+
+        void imageFailed() {
+            if (incident != null) incident.report.failed(imageWrite);
+        }
+
+        boolean logSucceeded(String line) {
+            return incident != null && incident.report.succeeded(logWrite, null, line, null);
+        }
+
+        void logFailed() {
+            if (incident != null) incident.report.failed(logWrite);
+        }
+
+        void failWrites() {
+            if (incident == null) return;
+            incident.report.failed(imageWrite);
+            incident.report.failed(logWrite);
+        }
+
+        void cancelWrites() {
+            if (incident == null) return;
+            incident.report.cancel(imageWrite);
+            incident.report.cancel(logWrite);
         }
     }
 
-    /** One tpahere -> (can't PvP) -> kill sequence and everything captured for it. */
-    private static class Incident {
-        final String suspect;               // who sent the tpahere
+    /** One tpahere -> (can't PvP) -> kill sequence and everything successfully written for it. */
+    private static final class Incident {
+        final String suspect;
         final String stamp = LocalDateTime.now().format(STAMP);
         final String startedAt = ZonedDateTime.now().format(TIME_FMT);
-        volatile String lastWhere = null;   // player position at the latest capture
-        volatile String killer = null;      // set when the kill message arrives
-        final List<Path> files = new ArrayList<>();
-        final List<String> lines = new ArrayList<>();
-        Incident(String suspect) { this.suspect = suspect; }
+        final EvidenceReportTracker report = new EvidenceReportTracker();
+        volatile String killer;
+
+        Incident(String suspect) {
+            this.suspect = suspect;
+        }
     }
-    private Incident latest = null;
-    private final List<Pending> queue = new ArrayList<>();
 
     public EvidenceModule() {
         super("evidence", "Evidence Recorder", "Screenshots tpahere > kill, then zips a report");
@@ -130,23 +162,24 @@ public class EvidenceModule extends MineBerryModule {
     @Override
     public void init() {
         confirmKey = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.confirm_abuse",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_MINUS,
-                MineBerryEssentials.CATEGORY));
+                "key.mineberry_essentials.confirm_abuse", InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_MINUS, MineBerryEssentials.CATEGORY));
         skipKey = Terms.registerKey(new KeyMapping(
-                "key.mineberry_essentials.skip_abuse",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_EQUAL,
-                MineBerryEssentials.CATEGORY));
+                "key.mineberry_essentials.skip_abuse", InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_EQUAL, MineBerryEssentials.CATEGORY));
 
         HudElementRegistry.addLast(MineBerryEssentials.id("abuse_alert"), (g, delta) -> drawAlert(g));
 
-        ClientReceiveMessageEvents.GAME.register((msg, overlay) -> { if (!overlay) handle(msg); });
-        ClientReceiveMessageEvents.CHAT.register((msg, signed, sender, params, ts) -> handle(msg));
+        // Signed/player chat is not an evidence source. Only trusted, non-overlay server GAME text reaches the parser.
+        ClientReceiveMessageEvents.GAME.register((msg, overlay) -> handle(msg, overlay));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> resetOperationalState());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> resetOperationalState());
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (alertSuspect != null && Clock.ms() - alertTime > ALERT_MS) alertSuspect = null;
+            if (alertSuspect != null && Clock.ms() - alertTime > ALERT_MS) {
+                alertSuspect = null;
+                alertIncident = null;
+            }
             while (confirmKey.consumeClick()) {
                 if (enabled() && alertSuspect != null) confirmAlert(client);
             }
@@ -158,55 +191,60 @@ public class EvidenceModule extends MineBerryModule {
             while (it.hasNext()) {
                 Pending p = it.next();
                 p.waited++;
-
                 boolean loading = isLoading(client);
-                if (loading) { p.sawLoading = true; p.settle = 0; } else { p.settle++; }
-
-                boolean ready = !loading
-                        && p.waited >= SCREENSHOT_DELAY_TICKS
+                if (loading) {
+                    p.sawLoading = true;
+                    p.settle = 0;
+                } else {
+                    p.settle++;
+                }
+                boolean ready = !loading && p.waited >= SCREENSHOT_DELAY_TICKS
                         && (!p.sawLoading || p.settle >= POST_LOAD_SETTLE_TICKS);
-                boolean timedOut = p.waited >= MAX_WAIT_TICKS;
-
-                if (ready || timedOut) { it.remove(); capture(p); }
+                if (ready || p.waited >= MAX_WAIT_TICKS) {
+                    it.remove();
+                    capture(p);
+                }
             }
         });
     }
 
     /** True while the world is not actually visible: no level/player yet, or a loading/connecting screen is open. */
     private static boolean isLoading(Minecraft mc) {
-        if (mc.level == null || mc.player == null) return true;
-        Object screen = mc.screen;
-        if (screen == null) return false;
-        String n = screen.getClass().getSimpleName();
-        return n.contains("Loading") || n.contains("Receiving") || n.contains("Progress")
-                || n.contains("Connect") || n.contains("Download") || n.contains("Reconfig");
+        return mc.level == null || mc.player == null || EvidenceLoadingScreen.matches(mc.screen == null ? null : mc.screen.getClass());
     }
 
     private boolean hasPending(String folder) {
-        for (Pending p : queue) if (p.folder.equals(folder)) return true;
+        for (Pending p : queue) {
+            if (p.folder.equals(folder)) return true;
+        }
         return false;
     }
 
-    private void handle(Component text) {
+    private void handle(Component message, boolean overlay) {
         if (!enabled()) return;
-        String s = text.getString();
-        long now = Clock.ms();
+        EvidenceMessage.Parsed parsed = EvidenceMessage.parse(EvidenceMessage.Source.GAME, overlay, message.getString());
+        if (parsed == null) return;
+        synchronized (captureLock) {
+            if (!enabled()) return;
+            handleServerLine(parsed);
+        }
+    }
 
-        // the same line can reach us twice (system + chat channel) -> handle it once
+    private void handleServerLine(EvidenceMessage.Parsed parsed) {
+        String s = parsed.text();
+        long now = Clock.ms();
         if (s.equals(lastText) && now - lastTextTime < DUPLICATE_MSG_MS) return;
         lastText = s;
         lastTextTime = now;
 
-        Matcher m = REQUEST.matcher(s);
-        if (m.find()) {
-            requester = m.group(1);
+        if (parsed.kind() == EvidenceMessage.Kind.REQUEST) {
+            requester = parsed.actor();
             requestTime = now;
             return;
         }
 
-        if (ACCEPTED.matcher(s).find()) {
+        if (parsed.kind() == EvidenceMessage.Kind.ACCEPTED) {
             if (requester != null && now - requestTime <= REQUEST_VALID_MS) {
-                // already captured (or still waiting to capture) this tpahere -> never a second screenshot
                 if (hasPending("tpaheres") || now - lastTpahereShot < TPAHERE_COOLDOWN_MS) {
                     requester = null;
                     return;
@@ -214,11 +252,13 @@ public class EvidenceModule extends MineBerryModule {
                 lastTpahereShot = now;
                 acceptedFrom = requester;
                 acceptedTime = now;
-                latest = new Incident(acceptedFrom);
+                Incident incident = new Incident(acceptedFrom);
+                session.latest(incident);
                 alertSuspect = null;
                 alertIncident = null;
                 alertHandled = false;
-                shoot("tpaheres", "tpahere_" + acceptedFrom, "TPAHERE ACCEPTED from " + acceptedFrom + " | " + s, false);
+                shootLocked("tpaheres", "tpahere_" + acceptedFrom,
+                        "TPAHERE ACCEPTED from " + acceptedFrom + " | " + parsed.original(), incident, false);
                 requester = null;
             }
             return;
@@ -226,37 +266,65 @@ public class EvidenceModule extends MineBerryModule {
 
         if (acceptedFrom == null || now - acceptedTime > WINDOW_MS) return;
 
-        // someone started hitting -> server says PvP mode was entered -> ask the player on the HUD
         if (!alertHandled && SafeLogoutModule.matchesServerNotice(pvpMode(), s) && !PVP_MODE_END.matcher(s).find()
                 && !SafeLogoutModule.isOtherPlayerNotice(s)) {
             alertHandled = true;
             alertSuspect = acceptedFrom;
-            alertIncident = latest;
+            alertIncident = session.latest();
             alertTime = now;
             MineBerryEssentials.closePanelForDanger(Minecraft.getInstance());
             return;
         }
 
-        if (NO_PVP.matcher(s).find()) {
+        if (parsed.kind() == EvidenceMessage.Kind.NO_PVP) {
             if (now - lastPvpShot < PVP_COOLDOWN_MS) return;
             lastPvpShot = now;
-            shoot(TESTIMONY_DIR, "cannot_pvp_" + acceptedFrom, "CANNOT PVP message after tpahere from " + acceptedFrom, false);
+            shootLocked(TESTIMONY_DIR, "cannot_pvp_" + acceptedFrom,
+                    "CANNOT PVP message after tpahere from " + acceptedFrom, session.latest(), false);
             return;
         }
 
-        Matcher k = KILLED.matcher(s);
-        if (k.find()) {
-            if (latest != null) latest.killer = k.group(1);
-            copyName(Minecraft.getInstance(), k.group(1));
-            shoot(TESTIMONY_DIR, "KILL_by_" + k.group(1), "KILLED by " + k.group(1) + " (tpahere from " + acceptedFrom + ") | " + s, true);
-            acceptedFrom = null; // case closed
+        if (parsed.kind() == EvidenceMessage.Kind.KILLED) {
+            Incident incident = session.latest();
+            if (incident != null) incident.killer = parsed.actor();
+            copyName(Minecraft.getInstance(), parsed.actor(), session.generation(), incident);
+            shootLocked(TESTIMONY_DIR, "KILL_by_" + parsed.actor(),
+                    "KILLED by " + parsed.actor() + " (tpahere from " + acceptedFrom + ") | " + parsed.original(),
+                    incident, true);
+            acceptedFrom = null;
             alertSuspect = null;
+            alertIncident = null;
+        }
+    }
+
+    @Override
+    protected void onToggled(boolean nowEnabled) {
+        if (!nowEnabled) resetOperationalState();
+    }
+
+    /** Invalidates callbacks and queued work, but deliberately retains latest for manual export. Never closes an image. */
+    private void resetOperationalState() {
+        synchronized (captureLock) {
+            session.reset();
+            for (Pending pending : queue) pending.cancelWrites();
+            queue.clear();
+            requester = null;
+            requestTime = 0;
+            acceptedTime = 0;
+            acceptedFrom = null;
+            lastPvpShot = 0;
+            lastTpahereShot = 0;
+            lastText = null;
+            lastTextTime = 0;
+            alertSuspect = null;
+            alertIncident = null;
+            alertTime = 0;
+            alertHandled = false;
         }
     }
 
     // ---------------------------------------------------------------- abuse alert
 
-    /** The "PvP mode entered" pattern from the config; falls back to the default if the regex is invalid. */
     private Pattern pvpMode() {
         String src = Config.pvpModePattern();
         if (pvpModePattern == null || !src.equals(pvpModeSource)) {
@@ -271,33 +339,36 @@ public class EvidenceModule extends MineBerryModule {
     }
 
     private void confirmAlert(Minecraft mc) {
-        String who = alertSuspect;
-        Incident inc = alertIncident;
-        copyName(mc, who);
-        alertSuspect = null;
-        alertIncident = null;
-        // screenshot now + bundle the report zip (finalShot = true)
-        queue.add(new Pending(TESTIMONY_DIR, "CONFIRMED_" + who,
-                "CONFIRMED by player: possible tp kill / rg abuse (tpahere from " + who + ")", inc, true));
-        say(mc, "Abuse confirmed - capturing evidence...", ChatFormatting.GREEN);
+        synchronized (captureLock) {
+            String who = alertSuspect;
+            Incident incident = alertIncident;
+            copyName(mc, who, session.generation(), incident);
+            alertSuspect = null;
+            alertIncident = null;
+            shootLocked(TESTIMONY_DIR, "CONFIRMED_" + who,
+                    "CONFIRMED by player: possible tp kill / rg abuse (tpahere from " + who + ")", incident, true);
+            say(mc, "Abuse confirmed - capturing evidence...", ChatFormatting.GREEN);
+        }
     }
 
     private void skipAlert(Minecraft mc) {
-        alertSuspect = null;
-        alertIncident = null;
-        say(mc, "Alert skipped.", ChatFormatting.GRAY);
+        synchronized (captureLock) {
+            alertSuspect = null;
+            alertIncident = null;
+            say(mc, "Alert skipped.", ChatFormatting.GRAY);
+        }
     }
 
-    /** Copies the reported player's name to the clipboard so it can be pasted straight into a ticket. */
-    private static void copyName(Minecraft mc, String name) {
+    /** A queued clipboard action is cancelled by disable/server changes or if another incident has become latest. */
+    private void copyName(Minecraft mc, String name, long generation, Incident incident) {
         if (name == null || !Config.autoCopyReportedName()) return;
         mc.execute(() -> {
+            if (!enabled() || !session.isCurrent(generation, incident)) return;
             mc.keyboardHandler.setClipboard(name);
             say(mc, "Copied \"" + name + "\" to your clipboard", ChatFormatting.GRAY);
         });
     }
 
-    /** Player position + dimension, e.g. "X 120 Y 64 Z -33 (overworld)". */
     private static String where(Minecraft mc) {
         if (mc.player == null) return "unknown";
         return "X " + (int) Math.floor(mc.player.getX())
@@ -308,9 +379,8 @@ public class EvidenceModule extends MineBerryModule {
 
     private static void say(Minecraft mc, String text, ChatFormatting color) {
         if (mc.player == null) return;
-        mc.player.displayClientMessage(
-                Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
-                        .append(Component.literal(text).withStyle(color)), false);
+        mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+                .append(Component.literal(text).withStyle(color)), false);
     }
 
     private static String keyName(KeyMapping key) {
@@ -319,94 +389,133 @@ public class EvidenceModule extends MineBerryModule {
 
     private void drawAlert(GuiGraphics g) {
         String suspect = alertSuspect;
-        // Danger prompts always remain visible, even when the optional status HUD is hidden with Y.
         if (suspect == null || !enabled()) return;
         Minecraft mc = Minecraft.getInstance();
         var font = mc.font;
-
         long leftMs = Math.max(0, ALERT_MS - (Clock.ms() - alertTime));
         String title = "POSSIBLE TP KILL / RG ABUSE DETECTED";
         String line2 = "tpahere from " + suspect + " - PvP mode entered";
         String line3 = "[" + keyName(confirmKey) + "] Yes, confirm     [" + keyName(skipKey) + "] Skip     ("
                 + ((leftMs + 999) / 1000) + "s)";
-
         int w = Math.max(font.width(title), Math.max(font.width(line2), font.width(line3))) + 24;
-        int x = 6, y = com.mineberry.essentials.StatusStack.leftTop, h = 46;   // below the top-left HUD boxes
+        int x = 6, y = com.mineberry.essentials.StatusStack.leftTop, h = 46;
         if (!com.mineberry.essentials.Ui.toast(g, x, y, w, h, 0xFFE5243B, 1f)) {
-            g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0x66000000);
-            g.fill(x, y, x + w, y + h, 0xE0200A12);
-            g.fill(x, y, x + 4, y + h, 0xFFE5243B);
+            g.fill(x - 1, y - 1, x + w, y + h + 1, 0x66000000);
+            g.fill(x, y, x + w, y + h + 1, 0xE0200A12);
+            g.fill(x, y, x + 4, y + h + 1, 0xFFE5243B);
         }
         g.drawString(font, title, x + 12, y + 7, 0xFFFF5566, true);
         g.drawString(font, line2, x + 12, y + 20, 0xFFFFFFFF, false);
         g.drawString(font, line3, x + 12, y + 32, 0xFFDDDDDD, false);
     }
 
-    private void shoot(String folder, String label, String logLine, boolean finalShot) {
-        queue.add(new Pending(folder, label, logLine, latest, finalShot));
+    // ---------------------------------------------------------------- asynchronous capture
+
+    /** Called with captureLock held, so reset cannot slip between token creation and queue insertion. */
+    private void shootLocked(String folder, String label, String logLine, Incident incident, boolean finalShot) {
+        queue.add(new Pending(folder, label, logLine, incident, finalShot, session.generation()));
     }
 
     private void capture(Pending p) {
-        Minecraft mc = Minecraft.getInstance();
-        Path root = Path.of(mc.gameDirectory.toString(), "screenshots");
-        Path dir = root.resolve(p.folder);
-        String stamp = LocalDateTime.now().format(STAMP);
-        File file = dir.resolve(stamp + "_" + p.label + ".png").toFile();
-        String logEntry = "[" + ZonedDateTime.now().format(TIME_FMT) + "] " + p.logLine + " | at " + where(mc);
-        try {
-            Files.createDirectories(dir);
-            Files.createDirectories(root.resolve(TESTIMONY_DIR));
-            if (p.incident != null) {
-                synchronized (p.incident) {
-                    p.incident.files.add(file.toPath());
-                    p.incident.lines.add(logEntry);
-                    p.incident.lastWhere = where(mc);
+        synchronized (captureLock) {
+            if (!session.isGenerationCurrent(p.generation)) {
+                p.cancelWrites();
+                return;
+            }
+            Minecraft mc = Minecraft.getInstance();
+            Path root = Path.of(mc.gameDirectory.toString(), "screenshots");
+            Path dir = root.resolve(p.folder);
+            Path logFile = root.resolve(TESTIMONY_DIR).resolve("log.txt");
+            Path file = null;
+            try {
+                Files.createDirectories(dir);
+                Files.createDirectories(logFile.getParent());
+                String stamp = LocalDateTime.now().format(STAMP);
+                file = fileAllocator.allocate(dir, stamp + "_" + p.label);
+                String position = where(mc);
+                String logEntry = "[" + ZonedDateTime.now().format(TIME_FMT) + "] " + p.logLine + " | at " + position;
+                Path allocatedFile = file;
+                Screenshot.takeScreenshot(mc.getMainRenderTarget(), (NativeImage img) -> {
+                    Thread writer = new Thread(
+                            () -> writeCapture(p, img, allocatedFile, logFile, logEntry, position),
+                            "mineberry-evidence-writer");
+                    writer.setDaemon(true);
+                    writer.start();
+                });
+            } catch (Exception e) {
+                fileAllocator.release(file);
+                p.failWrites();
+                MineBerryEssentials.LOGGER.warn("Could not record evidence", e);
+            }
+        }
+    }
+
+    /** The writer is the sole NativeImage owner. Reset never touches img; try-with-resources closes it exactly once. */
+    private void writeCapture(Pending p, NativeImage img, Path file, Path logFile, String logEntry, String position) {
+        boolean export = false;
+        try (img) {
+            synchronized (captureLock) {
+                if (!session.isGenerationCurrent(p.generation)) {
+                    p.cancelWrites();
+                } else {
+                    try {
+                        img.writeToFile(file.toFile());
+                        export |= p.imageSucceeded(file, position);
+                    } catch (Exception e) {
+                        p.imageFailed();
+                        try {
+                            Files.deleteIfExists(file);
+                        } catch (Exception cleanup) {
+                            MineBerryEssentials.LOGGER.debug("Could not remove incomplete evidence screenshot", cleanup);
+                        }
+                        MineBerryEssentials.LOGGER.warn("Could not save evidence screenshot", e);
+                    }
+                    try {
+                        Files.writeString(logFile, logEntry + System.lineSeparator(),
+                                StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+                        export |= p.logSucceeded(logEntry);
+                    } catch (Exception e) {
+                        p.logFailed();
+                        MineBerryEssentials.LOGGER.warn("Could not append the evidence log", e);
+                    }
                 }
             }
-            Screenshot.takeScreenshot(mc.getMainRenderTarget(), (NativeImage img) -> {
-                Thread t = new Thread(() -> {
-                    try (img) { img.writeToFile(file); } catch (Exception e) { MineBerryEssentials.LOGGER.warn("Could not save evidence screenshot", e); }
-                    if (p.finalShot && p.incident != null) autoExport(p.incident);
-                }, "mineberry-evidence-writer");
-                t.setDaemon(true);
-                t.start();
-            });
-            Files.writeString(root.resolve(TESTIMONY_DIR).resolve("log.txt"),
-                    logEntry + System.lineSeparator(),
-                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (Exception e) {
-            MineBerryEssentials.LOGGER.warn("Could not record evidence", e);
+            MineBerryEssentials.LOGGER.warn("Could not finish evidence screenshot", e);
+        } finally {
+            fileAllocator.release(file);
         }
+        // This is intentionally outside both captureLock and every incident/report monitor.
+        if (export) maybeAutoExport(p.incident, p.generation);
     }
 
     // ---------------------------------------------------------------- report bundle
 
-    /** Builds the zip for the most recent incident. Returns the zip, or null if there is nothing to export. */
+    /** Builds a zip from successful, still-existing regular files. Returns null when there is nothing to export. */
     public Path exportLatest() {
-        Incident inc = latest;
-        return inc == null ? null : buildReport(inc);
+        synchronized (captureLock) {
+            Incident incident = session.latest();
+            return incident == null ? null : buildReport(incident);
+        }
     }
 
-    /** Plain-text summary of the latest incident, ready to paste into a staff ticket. Null if nothing is recorded. */
     public String latestReportText() {
-        Incident inc = latest;
-        if (inc == null) return null;
-        List<String> lines;
-        synchronized (inc) { lines = new ArrayList<>(inc.lines); }
-        if (lines.isEmpty()) return null;
+        Incident incident = session.latest();
+        if (incident == null) return null;
+        EvidenceReportTracker.Snapshot snapshot = incident.report.snapshot();
+        if (snapshot.lines().isEmpty()) return null;
         String nl = System.lineSeparator();
         StringBuilder b = new StringBuilder();
-        b.append("Reported player: ").append(inc.killer != null ? inc.killer : inc.suspect).append(nl);
-        b.append("tpahere from: ").append(inc.suspect).append(nl);
-        b.append("Killed by: ").append(inc.killer != null ? inc.killer : "(no kill recorded)").append(nl);
-        b.append("Started: ").append(inc.startedAt).append(nl);
-        if (inc.lastWhere != null) b.append("Last position: ").append(inc.lastWhere).append(nl);
+        b.append("Reported player: ").append(incident.killer != null ? incident.killer : incident.suspect).append(nl);
+        b.append("tpahere from: ").append(incident.suspect).append(nl);
+        b.append("Killed by: ").append(incident.killer != null ? incident.killer : "(no kill recorded)").append(nl);
+        b.append("Started: ").append(incident.startedAt).append(nl);
+        if (snapshot.lastWhere() != null) b.append("Last position: ").append(snapshot.lastWhere()).append(nl);
         b.append(nl).append("Evidence log:").append(nl);
-        for (String l : lines) b.append(l).append(nl);
+        for (String line : snapshot.lines()) b.append(line).append(nl);
         return b.toString();
     }
 
-    /** Copies latestReportText() to the clipboard. Returns false when there is no incident yet. */
     public boolean copyLatestReport() {
         String text = latestReportText();
         if (text == null) return false;
@@ -414,84 +523,41 @@ public class EvidenceModule extends MineBerryModule {
         return true;
     }
 
-    /** Called from the screenshot writer thread once the kill screenshot is on disk. */
-    private void autoExport(Incident inc) {
-        Path zip = buildReport(inc);
-        Minecraft mc = Minecraft.getInstance();
-        mc.execute(() -> {
-            if (mc.player == null) return;
-            if (zip != null) {
-                mc.player.displayClientMessage(
-                        Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
-                                .append(Component.literal("Report saved: ").withStyle(ChatFormatting.GRAY))
-                                .append(Component.literal("screenshots/reports/" + zip.getFileName()).withStyle(ChatFormatting.GREEN)), false);
-            }
-        });
+    private boolean autoExportCurrent(Incident incident, long generation) {
+        return enabled() && session.isCurrent(generation, incident);
     }
 
-    private Path buildReport(Incident inc) {
-        List<Path> shots;
-        List<String> lines;
-        synchronized (inc) {
-            shots = new ArrayList<>(inc.files);
-            lines = new ArrayList<>(inc.lines);
+    /**
+     * Claims export once. ZIP publication is serialized with reset/latest changes, so an automatic ZIP is either
+     * completely published before reset or not created at all. The later client announcement is validated again.
+     */
+    private void maybeAutoExport(Incident incident, long generation) {
+        if (incident == null || !autoExportCurrent(incident, generation) || !incident.report.claimAutoExport()) return;
+        synchronized (captureLock) {
+            if (!autoExportCurrent(incident, generation)) return;
+            Path zip = buildReport(incident);
+            if (zip == null) return;
+            Minecraft mc = Minecraft.getInstance();
+            mc.execute(() -> {
+                if (mc.player == null || !autoExportCurrent(incident, generation)) return;
+                mc.player.displayClientMessage(Component.literal("[MineBerry] ").withStyle(ChatFormatting.LIGHT_PURPLE)
+                        .append(Component.literal("Report saved: ").withStyle(ChatFormatting.GRAY))
+                        .append(Component.literal("screenshots/reports/" + zip.getFileName()).withStyle(ChatFormatting.GREEN)), false);
+            });
         }
-        if (shots.isEmpty()) return null;
+    }
 
-        Path dir = Path.of(Minecraft.getInstance().gameDirectory.toString(), "screenshots", "reports");
-        String who = inc.killer != null ? inc.killer : inc.suspect;
-        Path zip = dir.resolve(inc.stamp + "_" + who + ".zip");
+    /** Called with captureLock held; the report snapshot lock is released before ZIP IO or guide generation. */
+    private Path buildReport(Incident incident) {
+        EvidenceReportTracker.Snapshot snapshot = incident.report.snapshot();
+        Path directory = Path.of(Minecraft.getInstance().gameDirectory.toString(), "screenshots", "reports");
+        EvidenceReportWriter.Details details = new EvidenceReportWriter.Details(
+                incident.stamp, incident.startedAt, incident.suspect, incident.killer, snapshot.lastWhere());
         try {
-            Files.createDirectories(dir);
-            try (ZipOutputStream out = new ZipOutputStream(Files.newOutputStream(zip))) {
-                addText(out, "HOW_TO_REPORT.txt", guide(inc, shots));
-                addText(out, "evidence-log.txt", String.join(NL, lines) + NL);
-                for (Path f : shots) {
-                    if (!Files.isRegularFile(f)) continue;
-                    out.putNextEntry(new ZipEntry(f.getFileName().toString()));
-                    Files.copy(f, out);
-                    out.closeEntry();
-                }
-            }
-            return zip;
+            return EvidenceReportWriter.write(directory, details, snapshot.files(), snapshot.lines());
         } catch (Exception e) {
             MineBerryEssentials.LOGGER.warn("Could not build the evidence zip", e);
             return null;
         }
-    }
-
-    private static final String NL = "\r\n"; // CRLF so it reads correctly in Windows Notepad
-
-    private static void addText(ZipOutputStream out, String name, String text) throws java.io.IOException {
-        out.putNextEntry(new ZipEntry(name));
-        out.write(text.getBytes(StandardCharsets.UTF_8));
-        out.closeEntry();
-    }
-
-    private static String guide(Incident inc, List<Path> shots) {
-        StringBuilder b = new StringBuilder();
-        b.append("MINEBERRY - HOW TO REPORT THIS INCIDENT").append(NL);
-        b.append("======================================").append(NL).append(NL);
-        b.append("Incident:        ").append(inc.stamp).append(NL);
-        b.append("Started:         ").append(inc.startedAt).append(NL);
-        b.append("Last position:   ").append(inc.lastWhere != null ? inc.lastWhere : "(unknown)").append(NL);
-        b.append("tpahere from:    ").append(inc.suspect).append(NL);
-        b.append("Killed by:       ").append(inc.killer != null ? inc.killer : "(no kill recorded)").append(NL);
-        b.append("Screenshots:     ").append(shots.size()).append(NL).append(NL);
-        b.append("WHAT TO DO").append(NL);
-        b.append("----------").append(NL);
-        b.append("1. Go to  www.mineberry.org/discord  and join the Discord.").append(NL);
-        b.append("2. Open the #support channel and make a ticket.").append(NL);
-        b.append("3. Extract this zip (if you are reading this file, you already did).").append(NL);
-        b.append("4. In your ticket, upload the evidence files all at once:").append(NL);
-        b.append("   select every .png screenshot plus evidence-log.txt, then drag them").append(NL);
-        b.append("   into the ticket in a single message.").append(NL);
-        b.append("   (Discord allows 10 files per message. If you have more, send the rest").append(NL);
-        b.append("   in a second message right after.)").append(NL);
-        b.append("5. Write the name of the player and roughly when it happened.").append(NL).append(NL);
-        b.append("IMPORTANT: do NOT upload the .zip itself. Staff do not open zip files").append(NL);
-        b.append("from players because they can be unsafe. Only upload the loose").append(NL);
-        b.append("screenshots and evidence-log.txt. You do not need to upload this file.").append(NL);
-        return b.toString();
     }
 }

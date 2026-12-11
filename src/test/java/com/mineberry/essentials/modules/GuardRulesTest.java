@@ -4,14 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.mineberry.essentials.Config;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class GuardRulesTest {
-    // Same values as the defaults in Config. Not read from Config on purpose: loading that class needs
-    // Fabric's config folder, which a plain unit test does not have.
-    private static final List<String> WORDS = List.of("nigga", "nigger", "niger", "faggot");
-    private static final List<String> COMMANDS = List.of("suicide");
+    private static final List<String> WORDS = Config.DEFAULT_GUARDED_WORDS;
+    private static final List<String> COMMANDS = Config.DEFAULT_GUARDED_COMMANDS;
 
     @Test void guardedWordsAreFoundInAnyCaseWithPluralAndPunctuation() {
         assertTrue(GuardRules.containsGuardedWord("nigga", WORDS));
@@ -22,12 +21,12 @@ class GuardRulesTest {
         assertTrue(GuardRules.containsGuardedWord("niggaz", WORDS));
         assertTrue(GuardRules.containsGuardedWord("what a   faggot!", WORDS));
         assertTrue(GuardRules.containsGuardedWord("(nigga)", WORDS));
-        assertTrue(GuardRules.containsGuardedWord("niger", WORDS));
     }
 
     @Test void longerWordsAndStuckOnCharactersAreNotMatched() {
         assertFalse(GuardRules.containsGuardedWord("Nigeria", WORDS));
         assertFalse(GuardRules.containsGuardedWord("Nigerian", WORDS));
+        assertFalse(GuardRules.containsGuardedWord("niger", WORDS));
         assertFalse(GuardRules.containsGuardedWord("snigger", WORDS));
         assertFalse(GuardRules.containsGuardedWord("bigger", WORDS));
         assertFalse(GuardRules.containsGuardedWord("nigga123", WORDS));

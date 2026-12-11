@@ -581,20 +581,28 @@ public final class AerionActions {
         for (var c : net.fabricmc.loader.api.FabricLoader.getInstance().getAllMods()) {
             var meta = c.getMetadata();
             String id = meta.getId();
-            // Libraries and built-ins are not what the player installed. fabricloader, minecraft and java are pseudo-mods
-            // that do not use the "fabric-" prefix, so skip them by name too.
-            if (c.getContainingMod().isPresent() || "builtin".equals(meta.getType()) || id.startsWith("fabric-")
-                    || id.equals("fabricloader") || id.equals("minecraft") || id.equals("java")) continue;
+            if (!shouldScanMod(id, meta.getType(), c.getContainingMod().isPresent())) continue;
             mods++;
             ModCheck.checkMod(id, meta.getName()).ifPresent(found::add);
         }
         for (String id : Minecraft.getInstance().getResourcePackRepository().getSelectedIds()) {
-            if (id.equals("vanilla") || id.equals("fabric") || id.startsWith("mod/") || id.startsWith("fabric-")) continue;   // the game's own packs
+            if (!shouldScanResourcePack(id)) continue;
             packs++;
             String name = id.startsWith("file/") ? id.substring(5) : id;
             ModCheck.checkPack(name).ifPresent(found::add);
         }
         return ModCheck.report(mods, packs, found);
+    }
+
+    /** Excludes actual built-ins without trusting a fabric-* prefix that any third-party mod can choose. */
+    static boolean shouldScanMod(String id, String type, boolean containedInAnotherMod) {
+        if (id == null || containedInAnotherMod || "builtin".equals(type)) return false;
+        return !(id.equals("fabric-api") || id.equals("fabricloader") || id.equals("minecraft") || id.equals("java"));
+    }
+
+    /** Keeps user packs with fabric-* names visible while ignoring vanilla and mod-provided built-ins. */
+    static boolean shouldScanResourcePack(String id) {
+        return id != null && !(id.equals("vanilla") || id.equals("fabric") || id.equals("fabric-api") || id.startsWith("mod/"));
     }
 
     private static String setDefault(String id) {

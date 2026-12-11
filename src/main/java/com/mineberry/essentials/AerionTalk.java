@@ -71,6 +71,7 @@ public final class AerionTalk {
         return visible > 0 ? visible <= line.length() + 1 : start == 0;
     }
     private static final Map<String, Session> SESSIONS = new HashMap<>();
+    private static final Map<String, AerionRequestGuard> REQUESTS = new HashMap<>();
 
     private AerionTalk() {}
 
@@ -91,31 +92,69 @@ public final class AerionTalk {
         });
     }
 
+    /** Starts a conversation generation shared by the full screen, mini screen and !aerion. */
+    static AerionRequestGuard.Ticket beginRequest(String serverId) {
+        session(serverId);
+        return REQUESTS.computeIfAbsent(serverId, id -> new AerionRequestGuard()).begin();
+    }
+
+    /** Completes only the current shared request; stale and duplicate callbacks return false. */
+    static boolean completeRequest(String serverId, AerionRequestGuard.Ticket ticket) {
+        AerionRequestGuard requests = REQUESTS.get(serverId);
+        return requests != null && requests.complete(ticket);
+    }
+
+    /** Clear chat calls this so a late server answer cannot repopulate the cleared conversation. */
+    static void invalidateRequests(String serverId) {
+        session(serverId);
+        REQUESTS.computeIfAbsent(serverId, id -> new AerionRequestGuard()).invalidate();
+    }
+
     /**
      * Asks Aerion and calls back with the answer (on the game thread). Both sides are added to the conversation.
      * An airdrop question runs /airdrop in game, so that answer comes a moment later; "add the airdrop to waypoints"
      * also sets the waypoint (see AirdropModule).
      */
     public static void ask(String serverId, String text, Consumer<String> onAnswer) {
+        ask(serverId, text, onAnswer, () -> {});
+    }
+
+    /**
+     * Mini chat also supplies a cancellation hand-off. If another interface replaces its shared request, the stale
+     * answer is not appended or toasted, but that mini screen still gets to release its own waiting indicator.
+     */
+    static void ask(String serverId, String text, Consumer<String> onAnswer, Runnable onCancelled) {
         Session s = session(serverId);
+        AerionRequestGuard.Ticket request = beginRequest(serverId);
         finishTyping();   // a new question: the last answer is shown in full
         add(s, new Msg(true, text));
         Optional<String> done = AerionActions.tryHandle(text);   // "turn off compass", "remove waypoint home", "undo", yes / no
         if (done.isEmpty()) done = AirdropModule.tryAnswer(text);   // "yes" / "no" to Aerion's airdrop question
         if (done.isPresent()) {
-            reply(s, done.get(), onAnswer);
+            finishRequest(serverId, request, done.get(), onAnswer, onCancelled);
             return;
         }
         if (AirdropParser.wantsLiveInfo(text)) {   // not "what is an airdrop" or "how do I turn off the airdrop helper": those are for the guide
-            AirdropModule.requestInfo(answer -> reply(s, answer, onAnswer), AirdropParser.wantsWaypoint(text),
+            AirdropModule.requestInfo(answer -> finishRequest(serverId, request, answer, onAnswer, onCancelled),
+                    AirdropParser.wantsWaypoint(text),
                     AirdropParser.wantsConvert(text) ? com.mineberry.essentials.modules.CoordConvert.Dim.NETHER : null);
         } else if (ServerStats.asks(text)) {
-            ServerStats.requestStats(answer -> reply(s, answer, onAnswer));   // runs /gc in game, so the answer comes a moment later
+            ServerStats.requestStats(answer -> finishRequest(serverId, request, answer, onAnswer, onCancelled));   // runs /gc in game
         } else {
             String answer = s.chat().say(text);
             if (s.chat().wasUnknown()) AerionLog.unanswered(serverId, text);   // so the guide can learn what players ask
-            reply(s, answer, onAnswer);
+            finishRequest(serverId, request, answer, onAnswer, onCancelled);
         }
+    }
+
+    /** Shared-path stale callback suppression, kept separate so it can be exercised without a live Minecraft server. */
+    static void finishRequest(String serverId, AerionRequestGuard.Ticket request, String answer,
+                              Consumer<String> onAnswer, Runnable onCancelled) {
+        if (!completeRequest(serverId, request)) {
+            onCancelled.run();
+            return;
+        }
+        reply(session(serverId), answer, onAnswer);
     }
 
     /** Aerion says something on her own (an airdrop announcement): it goes into the conversation of the default Aerion. */

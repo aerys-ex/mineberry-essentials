@@ -46,6 +46,7 @@ public class AerionScreen extends Screen {
     private final AerionBrain brain;
     private final List<Msg> messages;
     private final AerionBrain.Chat chat;
+    private final AerionRequestGuard requests = new AerionRequestGuard();
     private final List<VLine> lines = new ArrayList<>();
     private final List<AbstractWidget> widgets = new ArrayList<>();
     private EditBox input;
@@ -156,14 +157,19 @@ public class AerionScreen extends Screen {
         commitPending();   // a new message while Aerion is still "typing" shows the old answer first
         AerionTalk.finishTyping();
         messages.add(new Msg(true, text));
+        AerionRequestGuard.Ticket request = requests.begin();
+        AerionRequestGuard.Ticket sharedRequest = AerionTalk.beginRequest(serverId);
+        waiting = false;   // a newer question, including an offline one, supersedes the old wait indicator
         Optional<String> done = AerionActions.tryHandle(text);   // "turn off compass", "convert 800 -1600 to nether", "undo", yes / no
         if (done.isPresent()) {
             pendingText = done.get();
             pendingAt = System.currentTimeMillis() + Math.min(TYPING_MAX_MS, TYPING_BASE_MS + TYPING_PER_CHAR_MS * pendingText.length());
-        } else if (AirdropParser.asksAboutAirdrop(text)) {
-            askServerAboutAirdrop(AirdropParser.wantsWaypoint(text));   // runs /airdrop in game, the answer comes from the server
+        } else if (AirdropParser.wantsLiveInfo(text)) {
+            askServerAboutAirdrop(AirdropParser.wantsWaypoint(text),
+                    AirdropParser.wantsConvert(text) ? com.mineberry.essentials.modules.CoordConvert.Dim.NETHER : null,
+                    request, sharedRequest);   // runs /airdrop in game, the answer comes from the server
         } else if (ServerStats.asks(text)) {
-            askServerStats();   // runs /gc in game
+            askServerStats(request, sharedRequest);   // runs /gc in game
         } else {
             pendingText = chat.say(text);
             if (chat.wasUnknown()) AerionLog.unanswered(serverId, text);
@@ -177,35 +183,32 @@ public class AerionScreen extends Screen {
     }
 
     /** "airdrop info": Aerion runs /airdrop and answers with what the server says. */
-    private void askServerAboutAirdrop(boolean addWaypoint) {
+    private void askServerAboutAirdrop(boolean addWaypoint, com.mineberry.essentials.modules.CoordConvert.Dim convertTo,
+                                       AerionRequestGuard.Ticket request, AerionRequestGuard.Ticket sharedRequest) {
         waiting = true;
-        AirdropModule.requestInfo(answer -> {
-            waiting = false;
-            Msg reply = new Msg(false, answer);
-            messages.add(reply);
-            AerionTalk.startTyping(reply);
-            while (messages.size() > MAX_MESSAGES) messages.remove(0);
-            if (this.minecraft != null && this.minecraft.screen == this) {
-                rebuildLines();
-                if (stickToBottom) scrollToBottom();
-            }
-        }, addWaypoint);
+        AirdropModule.requestInfo(answer -> serverAnswer(request, sharedRequest, answer), addWaypoint, convertTo);
     }
 
     /** "server stats": Aerion runs /gc and answers with what the server says (or that a higher rank is needed). */
-    private void askServerStats() {
+    private void askServerStats(AerionRequestGuard.Ticket request, AerionRequestGuard.Ticket sharedRequest) {
         waiting = true;
-        ServerStats.requestStats(answer -> {
-            waiting = false;
+        ServerStats.requestStats(answer -> serverAnswer(request, sharedRequest, answer));
+    }
+
+    /** A stale callback may release this screen's old wait, but cannot clear a newer wait or append stale text. */
+    private void serverAnswer(AerionRequestGuard.Ticket request, AerionRequestGuard.Ticket sharedRequest, String answer) {
+        if (!requests.complete(request)) return;
+        waiting = false;
+        if (AerionTalk.completeRequest(serverId, sharedRequest)) {
             Msg reply = new Msg(false, answer);
             messages.add(reply);
             AerionTalk.startTyping(reply);
             while (messages.size() > MAX_MESSAGES) messages.remove(0);
-            if (this.minecraft != null && this.minecraft.screen == this) {
-                rebuildLines();
-                if (stickToBottom) scrollToBottom();
-            }
-        });
+        }
+        if (this.minecraft != null && this.minecraft.screen == this) {
+            rebuildLines();
+            if (stickToBottom) scrollToBottom();
+        }
     }
 
     /** Puts the answer that was being "typed" into the conversation. */
@@ -222,6 +225,8 @@ public class AerionScreen extends Screen {
 
     private void clearChat() {
         AerionTalk.finishTyping();
+        requests.invalidate();
+        AerionTalk.invalidateRequests(serverId);
         pendingText = null;
         waiting = false;
         chat.reset();

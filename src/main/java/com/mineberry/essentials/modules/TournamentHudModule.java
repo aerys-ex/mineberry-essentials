@@ -187,7 +187,7 @@ public class TournamentHudModule extends MineBerryModule {
      */
     private void onMessage(Component message, boolean system) {
         if (!enabled()) return;
-        String text = message.getString().strip();
+        String text = TournamentParser.stripTimestamp(message.getString().strip());
         if (text.isEmpty()) return;
         List<String> friends = List.copyOf(Config.tournamentFriends());
         long now = Clock.ms();
