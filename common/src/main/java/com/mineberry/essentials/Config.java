@@ -24,10 +24,13 @@ public final class Config {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("mineberry-essentials");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("mineberry_essentials.json");
+
+    private static Path configFile() {
+        return FabricLoader.getInstance().getConfigDir().resolve("mineberry_essentials.json");
+    }
 
     private static class Data {
-        Map<String, Boolean> modules = new HashMap<>();
+        Map<String, Boolean> modules = ConfigModuleDefaults.fresh();
         String clanCommand = "cc";
         String adminChatCommand = "ac";
         String partyCommand = "pc";
@@ -144,22 +147,29 @@ public final class Config {
 
     private static Data data = new Data();
     private static boolean freshInstall = false;
-    private static volatile boolean dirty;
-    private static volatile long dirtySince;
+    private static final ConfigSaveState SAVE = new ConfigSaveState();
     /** Changes are written to disk this long after the first one, so dragging a HUD widget doesn't hit the disk every tick. */
     private static final long SAVE_DELAY_MS = 500;
 
     private Config() {}
 
     public static void load() {
+        load(configFile());
+    }
+
+    /** Package-visible for isolated tests: unlike load(), this never consults Fabric's real config directory. */
+    static void load(Path file) {
+        data = new Data();
+        freshInstall = false;
+        SAVE.reset();
         // one-time migration of settings saved under the old name
-        Path old = FILE.resolveSibling("peakberry_essentials.json");
-        if (!Files.exists(FILE) && Files.exists(old)) {
-            try { Files.copy(old, FILE); } catch (Exception e) { LOGGER.warn("Could not migrate the old settings file", e); }
+        Path old = file.resolveSibling("peakberry_essentials.json");
+        if (!Files.exists(file) && Files.exists(old)) {
+            try { Files.copy(old, file); } catch (Exception e) { LOGGER.warn("Could not migrate the old settings file", e); }
         }
-        if (!Files.exists(FILE)) { freshInstall = true; writeNow(); return; }
+        if (!Files.exists(file)) { freshInstall = true; normalize(); writeNow(file); return; }
         boolean rewrite = false;
-        try (Reader r = Files.newBufferedReader(FILE, StandardCharsets.UTF_8)) {
+        try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
             Data loaded = GSON.fromJson(r, Data.class);
             if (loaded != null) data = loaded;
             try {
@@ -171,9 +181,9 @@ public final class Config {
             rewrite = true;   // write any newly added keys so they can be edited (below, once the file is closed)
         } catch (Exception e) {
             // never overwrite a file we could not read: keep it as a backup so the player's waypoints and profiles are not lost
-            Path backup = FILE.resolveSibling("mineberry_essentials.json.broken");
+            Path backup = file.resolveSibling("mineberry_essentials.json.broken");
             try {
-                Files.move(FILE, backup, StandardCopyOption.REPLACE_EXISTING);
+                Files.move(file, backup, StandardCopyOption.REPLACE_EXISTING);
                 LOGGER.error("Settings file could not be read; it was kept as {} and defaults are used", backup, e);
             } catch (Exception moveFailed) {
                 LOGGER.error("Settings file could not be read and could not be backed up", e);
@@ -182,12 +192,13 @@ public final class Config {
         }
         // Not inside the try above: that block keeps the file open for reading, and Windows refuses to replace a file
         // that is still open (AccessDeniedException on every launch).
-        if (rewrite) writeNow();
+        if (rewrite) writeNow(file);
     }
 
     /** Makes every value usable: fills in what is missing and fixes what is out of range. */
     private static void normalize() {
-        if (data.modules == null) data.modules = new HashMap<>();
+        if (data.modules == null) data.modules = ConfigModuleDefaults.fresh();
+        else ConfigModuleDefaults.normalize(data.modules);
         if (data.clanCommand == null || data.clanCommand.isBlank()) data.clanCommand = "cc";
         if (data.adminChatCommand == null || data.adminChatCommand.isBlank()) data.adminChatCommand = "ac";
         if (data.partyCommand == null || data.partyCommand.isBlank()) data.partyCommand = "pc";
@@ -237,51 +248,42 @@ public final class Config {
 
     /** Marks the settings as changed. They are written shortly after (see flush), not immediately. */
     public static void save() {
-        if (!dirty) dirtySince = Clock.ms();
-        dirty = true;
+        SAVE.mark(Clock.ms());
     }
 
-    /** Called every client tick: writes pending changes once they are SAVE_DELAY_MS old. */
+    /** Called every client tick: writes pending changes once they are SAVE_DELAY_MS old and a retry is due. */
     public static void flush() {
-        if (dirty && Clock.ms() - dirtySince >= SAVE_DELAY_MS) writeNow();
+        if (SAVE.shouldWrite(Clock.ms(), SAVE_DELAY_MS, false)) writeNow();
     }
 
-    /** Writes pending changes right now (used when the game closes). */
+    /** Makes one immediate attempt when the game closes, even if a previous failure is still backing off. */
     public static void flushNow() {
-        if (dirty) writeNow();
+        if (SAVE.shouldWrite(Clock.ms(), SAVE_DELAY_MS, true)) writeNow();
     }
 
     /** Writes to a temp file first and then swaps it in, so a crash mid-write can't leave a half-written config. */
     private static synchronized void writeNow() {
-        dirty = false;
-        Path tmp = FILE.resolveSibling("mineberry_essentials.json.tmp");
+        writeNow(configFile());
+    }
+
+    private static synchronized void writeNow(Path file) {
         try {
-            try (Writer w = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
-                GSON.toJson(data, w);
-            }
-            try {
-                Files.move(tmp, FILE, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException e) {
-                Files.move(tmp, FILE, StandardCopyOption.REPLACE_EXISTING);
-            } catch (AccessDeniedException e) {
-                // Windows: something (antivirus, a launcher, a backup tool) has the file open for a moment and it can't be
-                // replaced. Overwrite it in place instead. If that fails too, the outer catch tries again later.
-                Files.write(FILE, Files.readAllBytes(tmp));
-                Files.deleteIfExists(tmp);
-            }
+            ConfigFileWriter.write(file, GSON.toJson(data));
+            SAVE.succeeded();
         } catch (Exception e) {
-            dirty = true;   // try again later
+            SAVE.failed(Clock.ms());   // keep the original dirty age and retry only when its bounded backoff expires
             LOGGER.warn("Could not save settings", e);
         }
     }
 
     public static boolean isEnabled(String moduleId) {
-        return data.modules.getOrDefault(moduleId, true);
+        return isEnabled(moduleId, !"color_code_chat".equals(moduleId));
     }
 
     /** Like isEnabled(id), but with the value to use when the module was never switched (some HUD mods start off). */
     public static boolean isEnabled(String moduleId, boolean fallback) {
-        return data.modules.getOrDefault(moduleId, fallback);
+        Boolean enabled = data.modules.get(moduleId);
+        return enabled == null ? fallback : enabled;
     }
 
     public static void setEnabled(String moduleId, boolean enabled) {
@@ -642,5 +644,126 @@ public final class Config {
     /** The radial menu slices. They are fixed and can't be changed. */
     public static List<RadialSlice> radialSlices() {
         return defaultRadialSlices();
+    }
+}
+
+/** Module switches that must be explicit even on an upgrade, kept apart so tests need no Fabric or user config. */
+final class ConfigModuleDefaults {
+    private ConfigModuleDefaults() {}
+
+    static Map<String, Boolean> fresh() {
+        Map<String, Boolean> modules = new HashMap<>();
+        modules.put("color_code_chat", false);
+        return modules;
+    }
+
+    static void normalize(Map<String, Boolean> modules) {
+        // Map.getOrDefault returns an explicitly mapped null; both Config.isEnabled overloads would then unbox it.
+        modules.values().removeIf(java.util.Objects::isNull);
+        modules.putIfAbsent("color_code_chat", false);   // off for old configs too, but never overwrite an explicit choice
+    }
+}
+
+/** Dirty age and bounded exponential retry timing for Config, using the caller's monotonic clock value. */
+final class ConfigSaveState {
+    private static final long FIRST_RETRY_MS = 1_000;
+    private static final long MAX_RETRY_MS = 30_000;
+    private boolean dirty;
+    private long dirtySince;
+    private long retryAt;
+    private int failures;
+
+    synchronized void reset() {
+        dirty = false;
+        dirtySince = 0;
+        retryAt = 0;
+        failures = 0;
+    }
+
+    synchronized void mark(long now) {
+        if (!dirty) dirtySince = now;
+        dirty = true;
+    }
+
+    synchronized boolean shouldWrite(long now, long saveDelayMs, boolean immediate) {
+        if (!dirty) return false;
+        if (immediate) return true;                      // flushNow: one attempt, not a retry loop
+        return now - dirtySince >= saveDelayMs && now >= retryAt;
+    }
+
+    synchronized void succeeded() {
+        reset();
+    }
+
+    synchronized void failed(long now) {
+        dirty = true;                                   // do not touch dirtySince: it still describes the oldest unsaved change
+        failures = Math.min(failures + 1, 30);
+        retryAt = now + retryDelayMs(failures);
+    }
+
+    static long retryDelayMs(int failures) {
+        if (failures <= 0) return 0;
+        int shift = Math.min(failures - 1, 20);
+        return Math.min(MAX_RETRY_MS, FIRST_RETRY_MS << shift);
+    }
+
+    synchronized long dirtySince() { return dirtySince; }
+    synchronized long retryAt() { return retryAt; }
+    synchronized int failures() { return failures; }
+}
+
+/** Replacement-only JSON persistence. No failure path ever opens or renames the last good config. */
+final class ConfigFileWriter {
+    @FunctionalInterface
+    interface Move {
+        void apply(Path source, Path target, java.nio.file.CopyOption... options) throws java.io.IOException;
+    }
+
+    private ConfigFileWriter() {}
+
+    static void write(Path file, String json) throws java.io.IOException {
+        Path tmp = sibling(file, ".tmp");
+        Path retry = sibling(file, ".tmp2");
+        try {
+            writeTemp(tmp, json);
+            try {
+                moveReplacing(tmp, file, Files::move);
+            } catch (AccessDeniedException denied) {
+                // A second complete temp file retries a transient Windows destination lock. The original is never moved,
+                // truncated or opened for writing; if this also fails, ConfigSaveState retries with bounded backoff.
+                writeTemp(retry, json);
+                moveReplacing(retry, file, Files::move);
+            }
+        } finally {
+            Files.deleteIfExists(tmp);
+            Files.deleteIfExists(retry);
+        }
+    }
+
+    /** Package-visible with injected moves so Windows lock branches can be checked without locking a real file. */
+    static void replace(Path tmp, Path file, Path retry, Move move) throws java.io.IOException {
+        try {
+            moveReplacing(tmp, file, move);
+        } catch (AccessDeniedException denied) {
+            moveReplacing(retry, file, move);
+        }
+    }
+
+    private static void writeTemp(Path file, String json) throws java.io.IOException {
+        try (Writer w = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+            w.write(json);
+        }
+    }
+
+    private static void moveReplacing(Path source, Path target, Move move) throws java.io.IOException {
+        try {
+            move.apply(source, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        } catch (AtomicMoveNotSupportedException unsupported) {
+            move.apply(source, target, StandardCopyOption.REPLACE_EXISTING);
+        }
+    }
+
+    private static Path sibling(Path file, String suffix) {
+        return file.resolveSibling(file.getFileName() + suffix);
     }
 }

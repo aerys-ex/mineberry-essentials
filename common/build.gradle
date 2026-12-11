@@ -3,12 +3,9 @@ plugins {
 }
 
 group = 'com.mineberry.essentials'
-version = '1.9.1+26.3'
+version = rootProject.version
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
     withSourcesJar()
 }
 

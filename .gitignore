@@ -38,3 +38,13 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# opencode deepwork state
+.slim/deepwork/
+
+# python
+__pycache__/
+*.py[cod]
+
+# runtime/test logs
+logs/

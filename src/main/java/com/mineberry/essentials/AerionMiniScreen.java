@@ -29,6 +29,7 @@ public class AerionMiniScreen extends Screen {
 
     private final String serverId = AerionTalk.currentServerId();
     private final AerionTalk.Session session = AerionTalk.session(serverId);
+    private final AerionRequestGuard requests = new AerionRequestGuard();
     private final List<VLine> lines = new ArrayList<>();
     private EditBox input;
     private String draft = "";
@@ -111,11 +112,18 @@ public class AerionMiniScreen extends Screen {
         if (text.isEmpty()) return;
         input.setValue("");
         draft = "";
-        waiting = AirdropParser.asksAboutAirdrop(text) || ServerStats.asks(text);   // /airdrop and /gc take a moment, the rest answers at once
+        AerionRequestGuard.Ticket request = requests.begin();
+        waiting = AirdropParser.wantsLiveInfo(text) || ServerStats.asks(text);   // /airdrop and /gc take a moment, the rest answers at once
         scrollUp = 0;
         AerionTalk.ask(serverId, text, answer -> {
+            if (!requests.complete(request)) return;
             waiting = false;
+            builtFor = -1;
             AerionMiniChatModule.toast(answer);   // read it on the HUD even if you already closed this
+        }, () -> {
+            if (!requests.complete(request)) return;
+            waiting = false;   // replaced in another interface: no stale text, but no stuck "..." either
+            builtFor = -1;
         });
         builtFor = -1;
     }

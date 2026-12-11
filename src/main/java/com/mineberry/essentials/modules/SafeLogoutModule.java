@@ -97,6 +97,7 @@ public class SafeLogoutModule extends MineBerryModule {
      * A real server notice ("You've entered PvP mode!") has neither.
      */
     public static boolean matchesServerNotice(Pattern pattern, String text) {
+        text = TournamentParser.stripTimestamp(text);
         java.util.Collection<String> names;
         try { names = nameSource.get(); } catch (RuntimeException e) { names = java.util.List.of(); }
         java.util.regex.Matcher m = pattern.matcher(text);
@@ -148,8 +149,7 @@ public class SafeLogoutModule extends MineBerryModule {
     private Pattern pvpMode, combatEnd;
     private String pvpModeSource, combatEndSource;
 
-    private boolean closeHookInstalled;
-    private Runnable closeCallback;      // kept so it is never garbage collected
+    private final CloseHook<Runnable> closeHook = new CloseHook<>(); // strong refs to the window handle and Java callback
     private Guard guard;                                // the pause menu currently open, if any
 
     /** The vanilla Disconnect button and the look-alike that stands in front of it. */
@@ -356,27 +356,33 @@ public class SafeLogoutModule extends MineBerryModule {
 
     // ---------------------------------------------------------------- window close (X button / Alt+F4)
 
-    /** Hooks the window's close request once, on the render thread. */
+    /** Reasserts one stored callback on the current window; the 26.3 void setter offers no query or callback chaining. */
     private void installCloseHook() {
-        if (closeHookInstalled) return;
         var window = Minecraft.getInstance().getWindow();
         if (window == null) return;                         // not ready yet, try again next tick
-        closeHookInstalled = true;
-        closeCallback = () -> {
-            Minecraft mc = Minecraft.getInstance();
-            if (!guarding(mc)) return;
-            long now = Clock.ms();
-            boolean block = Config.safeLogoutMode().equals("block");
-            if (!block && closeArmedUntil > now) return;    // second try in time: let it close
-            window.shouldClose = false;                     // cancel this close request
-            if (block) {
-                say(mc, "You're in PvP mode - can't close the game until the server says you're out (or press Esc and click \"I'm safe - unlock\")", ChatFormatting.RED);
-            } else {
-                closeArmedUntil = now + ARM_MS;
-                say(mc, "You're in PvP mode! Close again within " + (ARM_MS / 1000) + "s to quit anyway", ChatFormatting.RED);
-            }
-        };
-        window.setWindowCloseCallback(closeCallback);
+        long handle = window.handle();
+        if (handle == 0L) return;
+
+        Runnable callback = closeHook.callback();
+        if (callback == null) {
+            callback = () -> {
+                Minecraft mc = Minecraft.getInstance();
+                if (!guarding(mc)) return;
+                long now = Clock.ms();
+                boolean block = Config.safeLogoutMode().equals("block");
+                if (!block && closeArmedUntil > now) return; // second try in time: let it close
+                var currentWindow = mc.getWindow();
+                if (currentWindow != null) currentWindow.shouldClose = false; // cancel this close request
+                if (block) {
+                    say(mc, "You're in PvP mode - can't close the game until the server says you're out (or press Esc and click \"I'm safe - unlock\")", ChatFormatting.RED);
+                } else {
+                    closeArmedUntil = now + ARM_MS;
+                    say(mc, "You're in PvP mode! Close again within " + (ARM_MS / 1000) + "s to quit anyway", ChatFormatting.RED);
+                }
+            };
+        }
+        closeHook.installed(handle, callback);              // also handles a recreated window with the same Runnable
+        window.setWindowCloseCallback(callback);
     }
 
     // ---------------------------------------------------------------- HUD + helpers

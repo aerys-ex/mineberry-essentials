@@ -42,7 +42,10 @@ class AerionGuidesTest {
         assertAnswer("my message wasnt sent", "Send Guard");
         assertAnswer("how do i take a screenshot", "F2", "clipboard");
         assertAnswer("how do i convert coordinates to nether", "divided by 8");
-        assertAnswer("how do i install the mod", "Fabric Loader", "modrinth.com");
+        assertAnswer("how do i install the mod", "Fabric Loader", "Minecraft 26.3", "Java 25", "modrinth.com");
+        String installAnswer = brain.answer("how do i install the mod");
+        assertFalse(installAnswer.contains("Minecraft 1.21.11"), installAnswer);
+        assertFalse(installAnswer.contains("Java 21"), installAnswer);
         assertAnswer("what is an airdrop", "Airdrop Helper");
     }
 

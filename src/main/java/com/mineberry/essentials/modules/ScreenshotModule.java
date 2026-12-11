@@ -7,7 +7,6 @@ import com.mineberry.essentials.ScreenshotScreen;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
@@ -17,7 +16,6 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
@@ -52,13 +50,14 @@ public class ScreenshotModule extends MineBerryModule {
     public static final String FOLDER = "mineberry";
     private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH.mm.ss");
     private static final int MAX_LISTED = 200;
+    private static final ScreenshotFileAllocator FILE_ALLOCATOR = new ScreenshotFileAllocator();
 
     private KeyMapping shotKey, menuKey;
 
-    // the little popup: set from any thread, drawn on the render thread
+    // One immutable snapshot prevents concurrent completions from mixing success, failure reason and timeout.
     private static final long POPUP_MS = 2500;
-    private static volatile boolean popupOk;
-    private static volatile long popupUntil;
+    private record PopupState(boolean ok, boolean toolMissing, long until) {}
+    private static volatile PopupState popup;
 
     public ScreenshotModule() {
         super("screenshot", "Screenshot", "Press F2 to screenshot and copy it to the clipboard");
@@ -138,7 +137,7 @@ public class ScreenshotModule extends MineBerryModule {
             Thread.sleep(150);
         }
         Minecraft mc = Minecraft.getInstance();
-        copyAsync(file, ok -> notifyCopied(mc, ok));
+        copyAsyncDetailed(file, result -> notifyCopied(mc, result));
     }
 
     // ---------------------------------------------------------------- taking one
@@ -148,38 +147,41 @@ public class ScreenshotModule extends MineBerryModule {
         return Path.of(mc.gameDirectory.toString(), "screenshots", FOLDER);
     }
 
-    private static Path nextFile(Path dir) {
-        String stamp = LocalDateTime.now().format(STAMP);
-        Path file = dir.resolve(stamp + ".png");
-        for (int i = 2; Files.exists(file); i++) file = dir.resolve(stamp + "_" + i + ".png");
-        return file;
-    }
-
     /** Takes the screenshot of the game as it is now, saves it and copies it to the clipboard. */
     public static void capture(Minecraft mc) {
         Path dir = folder(mc);
-        File file;
+        Path file;
         try {
             Files.createDirectories(dir);
-            file = nextFile(dir).toFile();
-        } catch (IOException e) {
+            String stamp = LocalDateTime.now().format(STAMP);
+            file = FILE_ALLOCATOR.allocate(dir, stamp);
+        } catch (Exception e) {
             say(mc, "Couldn't create the screenshots folder", ChatFormatting.RED);
             return;
         }
-        Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), (NativeImage img) -> {
-            Thread t = new Thread(() -> {
-                try (img) {
-                    img.writeToFile(file);
-                } catch (Exception e) {
-                    MineBerryEssentials.LOGGER.warn("Could not save screenshot", e);
-                    say(mc, "Couldn't save the screenshot", ChatFormatting.RED);
-                    return;
-                }
-                copyAsync(file.toPath(), ok -> notifyCopied(mc, ok));
-            }, "mineberry-screenshot-writer");
-            t.setDaemon(true);
-            t.start();
-        });
+        try {
+            Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), (NativeImage img) -> {
+                Thread t = new Thread(() -> {
+                    boolean saved = false;
+                    try (img) {
+                        img.writeToFile(file.toFile());
+                        saved = true;
+                    } catch (Exception e) {
+                        MineBerryEssentials.LOGGER.warn("Could not save screenshot", e);
+                        say(mc, "Couldn't save the screenshot", ChatFormatting.RED);
+                    } finally {
+                        FILE_ALLOCATOR.release(file);
+                    }
+                    if (saved) copyAsyncDetailed(file, result -> notifyCopied(mc, result));
+                }, "mineberry-screenshot-writer");
+                t.setDaemon(true);
+                t.start();
+            });
+        } catch (Exception e) {
+            FILE_ALLOCATOR.release(file);
+            MineBerryEssentials.LOGGER.warn("Could not take screenshot", e);
+            say(mc, "Couldn't save the screenshot", ChatFormatting.RED);
+        }
     }
 
     // ---------------------------------------------------------------- listing (for the Screenshots screen)
@@ -217,25 +219,23 @@ public class ScreenshotModule extends MineBerryModule {
     private static final long[] RETRY_PAUSES_MS = {500, 1000, 2000};
 
     public static void copyAsync(Path file, Consumer<Boolean> done) {
+        copyAsyncDetailed(file, result -> {
+            if (done != null) done.accept(result.success());
+        });
+    }
+
+    private static void copyAsyncDetailed(Path file, Consumer<ClipboardCopyOperation.Result> done) {
         Thread t = new Thread(() -> {
-            // Windows lets only one program have the clipboard open at a time, so this fails ("Access is denied") while
-            // another app is using it. That is usually brief, so try a few times with growing pauses before giving up.
-            toolMissing = false;
-            boolean ok = copyImage(file);
-            for (int i = 0; !ok && !toolMissing && i < RETRY_PAUSES_MS.length; i++) {   // retrying cannot help when the tool is not installed
-                try { Thread.sleep(RETRY_PAUSES_MS[i]); } catch (InterruptedException e) { Thread.currentThread().interrupt(); break; }
-                ok = copyImage(file);
-            }
-            if (done != null) done.accept(ok);
+            // Every invocation owns its attempts and missing-tool result; another Linux copy cannot clear or set them.
+            ClipboardCopyOperation.Result result = ClipboardCopyOperation.execute(
+                    () -> copyImage(file), RETRY_PAUSES_MS, Thread::sleep);
+            if (done != null) done.accept(result);
         }, "mineberry-screenshot-clipboard");
         t.setDaemon(true);
         t.start();
     }
 
-    /** Set by copyImage when the clipboard program itself could not be started (xclip / wl-copy / powershell missing). */
-    private static volatile boolean toolMissing;
-
-    private static boolean copyImage(Path file) {
+    private static ClipboardCopyOperation.Outcome copyImage(Path file) {
         String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
         String path = file.toAbsolutePath().toString();
         try {
@@ -263,20 +263,20 @@ public class ScreenshotModule extends MineBerryModule {
             Process p = pb.start();
             if (!p.waitFor(20, TimeUnit.SECONDS)) {
                 p.destroyForcibly();
-                return false;
+                return ClipboardCopyOperation.Outcome.RETRYABLE_FAILURE;
             }
-            return p.exitValue() == 0;
+            return p.exitValue() == 0
+                    ? ClipboardCopyOperation.Outcome.SUCCESS : ClipboardCopyOperation.Outcome.RETRYABLE_FAILURE;
         } catch (java.io.IOException e) {
-            toolMissing = true;
             MineBerryEssentials.LOGGER.warn("Could not start the clipboard program ({}): {}", e.getMessage(),
                     "install xclip (X11) or wl-clipboard (Wayland) to copy screenshots");
-            return false;
+            return ClipboardCopyOperation.Outcome.TOOL_MISSING;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            return false;
+            return ClipboardCopyOperation.Outcome.INTERRUPTED;
         } catch (Exception e) {
             MineBerryEssentials.LOGGER.warn("Could not copy the screenshot to the clipboard", e);
-            return false;
+            return ClipboardCopyOperation.Outcome.RETRYABLE_FAILURE;
         }
     }
 
@@ -317,25 +317,25 @@ public class ScreenshotModule extends MineBerryModule {
     // ---------------------------------------------------------------- "copied" popup
 
     /** Shows the popup (and a chat line when the copy failed, so it is not missed with the HUD hidden). Any thread. */
-    private static void notifyCopied(Minecraft mc, boolean ok) {
-        popupOk = ok;
-        popupUntil = System.currentTimeMillis() + POPUP_MS;
-        if (!ok) say(mc, toolMissing
+    private static void notifyCopied(Minecraft mc, ClipboardCopyOperation.Result result) {
+        popup = new PopupState(result.success(), result.toolMissing(), System.currentTimeMillis() + POPUP_MS);
+        if (!result.success()) say(mc, result.toolMissing()
                 ? "Screenshot saved, but no clipboard program was found (Linux needs xclip or wl-clipboard), so it wasn't copied"
                 : "Screenshot saved, but the clipboard is busy (another app is using it), so the image couldn't be copied. Try again", ChatFormatting.YELLOW);
     }
 
     private static void drawPopup(GuiGraphicsExtractor g) {
-        if (System.currentTimeMillis() >= popupUntil || MineBerryEssentials.hudHidden()) return;
+        PopupState state = popup;
+        if (state == null || System.currentTimeMillis() >= state.until() || MineBerryEssentials.hudHidden()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        boolean ok = popupOk;
         var font = mc.font;
-        String title = ok ? "COPIED TO CLIPBOARD" : "COPY FAILED";
-        String subtitle = ok ? "Press Ctrl+V to paste it" : toolMissing ? "No clipboard program found" : "Clipboard is busy, try again";
-        int accent = ok ? 0xFF55FF8A : 0xFFFFD24D;
-        int bg = ok ? 0xE0122A1A : 0xE0332A10;
-        int titleColor = ok ? 0xFF7DFFA6 : 0xFFFFE08A;
+        String title = state.ok() ? "COPIED TO CLIPBOARD" : "COPY FAILED";
+        String subtitle = state.ok() ? "Press Ctrl+V to paste it"
+                : state.toolMissing() ? "No clipboard program found" : "Clipboard is busy, try again";
+        int accent = state.ok() ? 0xFF55FF8A : 0xFFFFD24D;
+        int bg = state.ok() ? 0xE0122A1A : 0xE0332A10;
+        int titleColor = state.ok() ? 0xFF7DFFA6 : 0xFFFFE08A;
         int w = Math.max(font.width(title), font.width(subtitle)) + 18;
         int x = mc.getWindow().getGuiScaledWidth() - w - 6;
         int y = com.mineberry.essentials.StatusStack.take(g, 29);
