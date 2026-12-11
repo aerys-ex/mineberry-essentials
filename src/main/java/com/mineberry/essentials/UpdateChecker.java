@@ -257,15 +257,15 @@ public final class UpdateChecker {
 
     /** True when {@code latest} is a higher version than {@code current}, comparing 1.2.0 style numbers part by part. */
     static boolean isNewer(String latest, String current) {
+        String latestMc = mcVersion(latest), currentMc = mcVersion(current);
+        // Two explicit, different MC builds are never updates for each other, even when their core numbers differ.
+        // An empty suffix is deliberately compatible: changelog entries are core-only while installed/seen builds have +MC.
+        if (!latestMc.isEmpty() && !currentMc.isEmpty() && !latestMc.equals(currentMc)) return false;
         int[] a = parts(latest), b = parts(current);
         for (int i = 0; i < Math.max(a.length, b.length); i++) {
             int x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
             if (x != y) return x > y;
         }
-        // same core version (e.g. 1.9.0 vs 1.9.0): only newer if MC version matches and is higher
-        String latestMc = mcVersion(latest);
-        String currentMc = mcVersion(current);
-        if (!latestMc.equals(currentMc)) return false; // different MC version = not an update for this build
         // same numbers: 1.6.0 is newer than 1.6.0-beta, and beta.2 is newer than beta.1
         boolean latestPre = isPreRelease(latest), currentPre = isPreRelease(current);
         if (latestPre != currentPre) return !latestPre;

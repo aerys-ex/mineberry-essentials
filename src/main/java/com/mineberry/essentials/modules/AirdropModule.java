@@ -35,7 +35,7 @@ import java.util.regex.Pattern;
 public class AirdropModule extends MineBerryModule {
 
     /** Waypoint names start with this. A new accepted airdrop replaces the old one, so they do not pile up. */
-    public static final String WAYPOINT_PREFIX = "Airdrop";
+    public static final String WAYPOINT_PREFIX = AirdropWaypointRules.PREFIX;
     private static final int WAYPOINT_COLOR = 0xFFFFDD57;
 
     /** Lines like "Level:" only count this long after an announcement / header line (renewed by each line that fits). */
@@ -62,11 +62,24 @@ public class AirdropModule extends MineBerryModule {
     private boolean promptAnnounce;    // the prompt just opened: the tick says it in the mini chat
     private boolean promptPinned;      // the mini chat message is up (game thread only)
 
-    // a pending "airdrop info" request from Aerion (guarded by lock)
-    private Consumer<String> infoCallback;
-    private long infoAskedAt, infoLastLineAt;
-    private boolean infoGotLine, infoWaypoint;
-    private CoordConvert.Dim infoConvert;   // convert the airdrop to this dimension when the answer comes (null = no)
+    // a pending "airdrop info" request from Aerion (the tracker and request are guarded by lock)
+    private final RequestTracker<InfoRequest> infoRequests = new RequestTracker<>();
+
+    private static final class InfoRequest {
+        private final Consumer<String> callback;
+        private final long askedAt;
+        private final boolean waypoint;
+        private final CoordConvert.Dim convert;   // target dimension, or null for an ordinary answer
+        private long lastLineAt;
+        private boolean gotLine;
+
+        private InfoRequest(Consumer<String> callback, long askedAt, boolean waypoint, CoordConvert.Dim convert) {
+            this.callback = callback;
+            this.askedAt = askedAt;
+            this.waypoint = waypoint;
+            this.convert = convert;
+        }
+    }
 
     private KeyMapping yesKey, noKey;
 
@@ -90,13 +103,17 @@ public class AirdropModule extends MineBerryModule {
     }
 
     private void reset() {
+        RequestTracker.Entry<InfoRequest> cancelled;
         synchronized (lock) {
             promptActive = false;
             promptAnnounce = false;
             promptHandled = false;
             promptedCoords = "";
             contextUntil = 0;
-            infoCallback = null;
+            cancelled = infoRequests.cancel();
+        }
+        if (cancelled != null) {
+            cancelled.value().callback.accept("Cancelled: you disconnected before the server answered /airdrop.");
         }
     }
 
@@ -137,13 +154,14 @@ public class AirdropModule extends MineBerryModule {
             callback.accept("Join the server first, then ask me again. I run /airdrop for you while you are in game.");
             return;
         }
+        long now = Clock.ms();
+        RequestTracker.Start<InfoRequest> started;
         synchronized (m.lock) {
-            m.infoCallback = callback;
-            m.infoAskedAt = Clock.ms();
-            m.infoGotLine = false;
-            m.infoWaypoint = addWaypoint;
-            m.infoConvert = convertTo;
-            m.contextUntil = m.infoAskedAt + INFO_TIMEOUT_MS;   // the answer's lines are accepted even without a header
+            started = m.infoRequests.start(new InfoRequest(callback, now, addWaypoint, convertTo));
+            m.contextUntil = now + INFO_TIMEOUT_MS;   // the answer's lines are accepted even without a header
+        }
+        if (started.previous() != null) {
+            started.previous().value().callback.accept("Cancelled: you asked about the airdrop again.");
         }
         mc.getConnection().sendCommand("airdrop");   // goes through Tournament Mode / PvP Command Lock like any other command
     }
@@ -163,7 +181,11 @@ public class AirdropModule extends MineBerryModule {
             contextUntil = now + CONTEXT_MS;
 
             state.apply(fact, now);
-            if (infoCallback != null) { infoGotLine = true; infoLastLineAt = now; }
+            RequestTracker.Entry<InfoRequest> pending = infoRequests.active();
+            if (pending != null) {
+                pending.value().gotLine = true;
+                pending.value().lastLineAt = now;
+            }
 
             if (fact.kind() == AirdropParser.Kind.ANNOUNCE) {   // a new airdrop: ask again, even for the same spot
                 promptHandled = false;
@@ -192,7 +214,7 @@ public class AirdropModule extends MineBerryModule {
 
     private static boolean hasWaypointAt(int x, int y, int z) {
         for (Config.Waypoint wp : Config.waypoints()) {
-            if (wp.name.startsWith(WAYPOINT_PREFIX) && wp.x == x && wp.y == y && wp.z == z) return true;
+            if (AirdropWaypointRules.sameNormalAt(wp.name, wp.dim, wp.x, wp.y, wp.z, x, y, z)) return true;
         }
         return false;
     }
@@ -201,12 +223,8 @@ public class AirdropModule extends MineBerryModule {
 
     private void tick(Minecraft client) {
         long now = Clock.ms();
-        Consumer<String> done = null;
-        String answer = null;
-        boolean mark = false, markNow = false;
-        CoordConvert.Dim convertTo = null;
-        int cx = 0, cy = 0, cz = 0;
-        String clevel = "";
+        RequestTracker.Entry<InfoRequest> done = null;
+        AirdropResponse response = null;
         boolean accept = false, skip = false, announce = false, showing;
         synchronized (lock) {
             if (promptActive && !enabled()) promptActive = false;
@@ -217,21 +235,16 @@ public class AirdropModule extends MineBerryModule {
             announce = promptAnnounce && promptActive;
             promptAnnounce = false;
             showing = promptActive;
-            if (infoCallback != null) {
-                boolean quiet = infoGotLine && now - infoLastLineAt > INFO_QUIET_MS;
-                boolean timedOut = now - infoAskedAt > INFO_TIMEOUT_MS;
+            RequestTracker.Entry<InfoRequest> pending = infoRequests.active();
+            if (pending != null) {
+                InfoRequest request = pending.value();
+                boolean quiet = request.gotLine && now - request.lastLineAt > INFO_QUIET_MS;
+                boolean timedOut = now - request.askedAt > INFO_TIMEOUT_MS;
                 if (quiet || timedOut) {
-                    done = infoCallback;
-                    infoCallback = null;
-                    answer = infoGotLine ? state.summary(now)
-                            : "The server did not answer /airdrop. Are you on the right game mode? Tournament Mode also blocks commands.";
-                    mark = infoWaypoint && infoGotLine;
-                    infoWaypoint = false;
-                    markNow = mark && state.live(now);
-                    convertTo = infoConvert;
-                    infoConvert = null;
-                    cx = state.x; cy = state.y; cz = state.z;
-                    clevel = state.level;
+                    done = infoRequests.complete(pending.id());
+                    if (done != null) {
+                        response = AirdropResponse.capture(pending.id(), state, now, request.waypoint, request.convert, request.gotLine);
+                    }
                 }
             }
         }
@@ -246,61 +259,59 @@ public class AirdropModule extends MineBerryModule {
         } else if (skip) {
             say(client, "Okay, no waypoint.", ChatFormatting.GRAY);
         }
-        if (done != null && convertTo != null) {
-            boolean live;
-            synchronized (lock) { live = infoGotLineSnapshot(now); }
-            if (live) {
+        if (done == null) return;
+
+        String answer = response.answer();
+        CoordConvert.Dim convertTo = response.convertTo();
+        if (convertTo != null) {
+            if (response.live()) {
                 // Airdrops are always announced in the Overworld, so that is the source dimension. The request names the
                 // target, and convert() takes the source from it (target.other()); OVERWORLD here is the unused fallback.
-                CoordConvert.Result res = CoordConvert.convert(new CoordConvert.Request(convertTo, cx, cy, cz, false, false),
-                        CoordConvert.Dim.OVERWORLD, cx, cy, cz);
-                answer += "\n" + convertTo.label + ": " + res.toX() + ", " + cy + ", " + res.toZ() + "  " + res.how();
-                if (mark) {
-                    addConvertedWaypoint(client, res, cy, clevel);
+                CoordConvert.Result res = CoordConvert.convert(
+                        new CoordConvert.Request(convertTo, response.x(), response.y(), response.z(), false, false),
+                        CoordConvert.Dim.OVERWORLD, response.x(), response.y(), response.z());
+                answer += "\n" + convertTo.label + ": " + res.toX() + ", " + response.y() + ", " + res.toZ() + "  " + res.how();
+                if (response.shouldMark()) {
+                    addConvertedWaypoint(client, response, res);
                     answer += "\nDone, the " + convertTo.label + " spot is on your waypoints."
                             + (Config.isEnabled("waypoints") ? " It shows when you're in the " + convertTo.label + "." : " Switch on the Waypoints module to see it in the world.");
                 }
             } else {
                 answer += "\nThere is no airdrop to convert right now.";
             }
-            done.accept(answer);
-        } else if (done != null) {
-            if (markNow) {
-                addWaypoint(client);
-                answer += "\nDone, the airdrop is on your waypoints."
-                        + (Config.isEnabled("waypoints") ? "" : " Switch on the Waypoints module to see it in the world.");
-            } else if (mark) {
-                answer += "\nThere is no airdrop to put on your waypoints right now.";
-            }
-            done.accept(answer);
+        } else if (response.live() && response.shouldMark()) {
+            addNormalWaypoint(client, response.normalWaypoint());
+            answer += "\nDone, the airdrop is on your waypoints."
+                    + (Config.isEnabled("waypoints") ? "" : " Switch on the Waypoints module to see it in the world.");
+        } else if (response.shouldMark()) {
+            answer += "\nThere is no airdrop to put on your waypoints right now.";
         }
+        done.value().callback.accept(answer);
     }
 
-    /** Whether the last answer was a live airdrop with a location. Call with the lock held. */
-    private boolean infoGotLineSnapshot(long now) {
-        return state.hasLocation && state.live(now);
-    }
-
-    /** The airdrop's converted spot as a waypoint in the dimension it was converted to. Replaces the previous one. */
-    private void addConvertedWaypoint(Minecraft mc, CoordConvert.Result res, int y, String level) {
-        String name = WAYPOINT_PREFIX + " " + res.to().label + (level.isEmpty() ? "" : " (" + level + ")");
-        Config.waypoints().removeIf(wp -> wp.name.startsWith(WAYPOINT_PREFIX + " " + res.to().label));
-        Config.Waypoint wp = WaypointsModule.add(mc, name, res.toX(), y, res.toZ());
-        wp.dim = res.to().id;   // add() uses the dimension you are in
+    /** The airdrop's converted spot as a waypoint in the dimension it was converted to. Replaces the same kind/dimension. */
+    private static void addConvertedWaypoint(Minecraft mc, AirdropResponse response, CoordConvert.Result res) {
+        AirdropWaypointRules.Target target = response.convertedWaypoint(res);
+        Config.waypoints().removeIf(wp -> AirdropWaypointRules.removesConverted(wp.name, wp.dim, res.to()));
+        Config.Waypoint wp = WaypointsModule.add(mc, target.name(), target.x(), target.y(), target.z());
+        wp.dim = target.dimension();   // add() uses the dimension you are in
         wp.color = WAYPOINT_COLOR;
-        Config.save();           // add() saved before dim/color were set, so save the overrides too
+        Config.save();                 // add() saved before dim/color were set, so save the overrides too
     }
 
+    /** Prompt acceptance takes its own immutable target while locked, then does no further state reads. */
     private void addWaypoint(Minecraft mc) {
-        int x, y, z;
-        String level, name;
+        AirdropWaypointRules.Target target;
         synchronized (lock) {
-            x = state.x; y = state.y; z = state.z;
-            level = state.level;
+            target = AirdropWaypointRules.normal(state.x, state.y, state.z, state.level);
         }
-        name = WAYPOINT_PREFIX + (level.isEmpty() ? "" : " (" + level + ")");
-        Config.waypoints().removeIf(wp -> wp.name.startsWith(WAYPOINT_PREFIX));   // the old airdrop is gone
-        Config.Waypoint wp = WaypointsModule.add(mc, name, x, y, z);
+        addNormalWaypoint(mc, target);
+    }
+
+    private static void addNormalWaypoint(Minecraft mc, AirdropWaypointRules.Target target) {
+        Config.waypoints().removeIf(wp -> AirdropWaypointRules.removesNormal(wp.name));
+        Config.Waypoint wp = WaypointsModule.add(mc, target.name(), target.x(), target.y(), target.z());
+        wp.dim = target.dimension();   // ordinary airdrops are Overworld locations, even when asked from the Nether
         wp.color = WAYPOINT_COLOR;
         Config.save();
     }
