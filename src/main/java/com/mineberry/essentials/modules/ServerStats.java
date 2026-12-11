@@ -3,6 +3,7 @@ package com.mineberry.essentials.modules;
 import com.mineberry.essentials.Terms;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
@@ -36,21 +37,39 @@ public final class ServerStats {
     private static final Pattern STAT = Pattern.compile("(?i)^(?:uptime|tps|mspt|used memory|memory|ram|entities(?: on server)?|loaded chunks|chunks|players(?: online)?|online|worlds?|threads|cpu)\\b.*");
     private static final Pattern DENIED = Pattern.compile("(?i)no permission|don't have permission|do not have permission|not allowed|unknown(?: or incomplete)? command|insufficient permission|not authori[sz]ed|higher rank|requires? (?:the )?rank");
     private static final Pattern TPS = Pattern.compile("(?i)^tps\\W*(\\d+(?:[.,]\\d+)?)");
+    private static final Pattern CHAT_TIME = Pattern.compile(
+            "^\\[\\s*\\d{1,2}:\\d{2}(?::\\d{2})?\\s*(?:[AaPp][Mm])?\\s*\\]\\s*");
 
-    /** \"Steve: ...\" or \"<Steve> ...\": a player talking, never the server answering /gc. */
-    private static final Pattern PLAYER_CHAT = Pattern.compile("^<?[A-Za-z0-9_.]{1,16}>?\\s*[:>\u00bb]\\s");
+    /** "Steve: ..." or "<Steve> ...": a player talking, never the server answering /gc. */
+    private static final Pattern PLAYER_CHAT = Pattern.compile(
+            "^(?:<[A-Za-z0-9_.]{1,16}>|[A-Za-z0-9_.]{1,16}\\s*[:>»])\\s*");
+
+    enum LineKind { STAT, DENIAL, IGNORE }
+    record ParsedLine(LineKind kind, String text) {}
+    private static final ParsedLine IGNORE = new ParsedLine(LineKind.IGNORE, "");
+
+    private static final class StatsRequest {
+        private final Consumer<String> callback;
+        private final long askedAt;
+        private final List<String> lines = new ArrayList<>();
+        private long lastAt;
+        private boolean denied;
+
+        private StatsRequest(Consumer<String> callback, long askedAt) {
+            this.callback = callback;
+            this.askedAt = askedAt;
+        }
+    }
 
     private static final Object LOCK = new Object();
-    private static final List<String> lines = new ArrayList<>();
-    private static Consumer<String> callback;
-    private static long askedAt, lastAt;
-    private static boolean denied;
+    private static final RequestTracker<StatsRequest> REQUESTS = new RequestTracker<>();
 
     private ServerStats() {}
 
     /** Call once from the client initializer. */
     public static void init() {
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> { if (!overlay) onLine(message.getString()); });
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> disconnect());
         ClientTickEvents.END_CLIENT_TICK.register(client -> tick());
     }
 
@@ -70,76 +89,92 @@ public final class ServerStats {
             done.accept("Join the server first, then ask me again. I run /gc for you while you are in game.");
             return;
         }
-        Consumer<String> replaced;
+        RequestTracker.Start<StatsRequest> started;
         synchronized (LOCK) {
-            replaced = callback;     // an unanswered earlier request must still be completed, or its chat shows "..." forever
-            callback = done;
-            askedAt = System.currentTimeMillis();
-            lastAt = 0;
-            denied = false;
-            lines.clear();
+            started = REQUESTS.start(new StatsRequest(done, System.currentTimeMillis()));
         }
-        if (replaced != null) replaced.accept("Cancelled: you asked for the server stats again.");
+        if (started.previous() != null) {
+            started.previous().value().callback.accept("Cancelled: you asked for the server stats again.");
+        }
         mc.getConnection().sendCommand("gc");   // goes through Tournament Mode / PvP Command Lock like any other command
     }
 
-    /** A time in front of the line, like the "[14:40] " that Chat Extras adds with chat timestamps on
-     * (also "[14:40:34]", "(14:40)"). Same pattern as AirdropParser.TIME_TAG. */
-    private static final Pattern TIME_TAG = Pattern.compile("^(?:\\[\\s*\\d{1,2}:\\d{2}(?::\\d{2})?\\s*(?:[AaPp][Mm])?\\s*\\]|\\(\\s*\\d{1,2}:\\d{2}(?::\\d{2})?\\s*\\))");
+    /** Disconnect completion uses the same identity hand-off as timeout, so they cannot both answer. */
+    private static void disconnect() {
+        RequestTracker.Entry<StatsRequest> cancelled;
+        synchronized (LOCK) {
+            cancelled = REQUESTS.cancel();
+        }
+        if (cancelled != null) {
+            cancelled.value().callback.accept("Cancelled: you disconnected before the server answered /gc.");
+        }
+    }
 
-    private static String clean(String raw) {
+    /** Remove Chat Extras' timestamp before either player-chat detection or parsing the /gc content. */
+    private static String withoutTimestamp(String raw) {
         if (raw == null) return "";
-        String s = raw.strip();
-        // Strip leading timestamp tag first (e.g. "[14:40] ")
-        Matcher t = TIME_TAG.matcher(s);
-        if (t.find()) s = s.substring(t.end()).strip();
-        // Then strip any remaining leading non-alphanumerics (arrows, bullets)
-        return s.replaceAll("^[^A-Za-z0-9]+", "").strip();
+        return CHAT_TIME.matcher(raw.strip()).replaceFirst("");
+    }
+
+    /** Parses a system-chat line without trusting a timestamped player message as a /gc response. */
+    static ParsedLine parseLine(String raw) {
+        String timestamped = withoutTimestamp(raw);
+        String s = AirdropParser.clean(timestamped);
+        if (s.isEmpty() || s.length() > 160) return IGNORE;
+        // A real "TPS: 20" also looks like a player named TPS. Its anchored stat keyword is unambiguous; a player
+        // line such as "<Steve> TPS: 20" still starts with Steve after cleaning and cannot pass this check.
+        if (s.length() <= 90 && STAT.matcher(s).matches()) return new ParsedLine(LineKind.STAT, s);
+        if (PLAYER_CHAT.matcher(timestamped).find() || PLAYER_CHAT.matcher(s).find()) return IGNORE;
+        if (s.length() <= 100 && DENIED.matcher(s).find()) return new ParsedLine(LineKind.DENIAL, s);
+        return IGNORE;
     }
 
     private static void onLine(String raw) {
+        ParsedLine parsed = parseLine(raw);
+        if (parsed.kind() == LineKind.IGNORE) return;
+        long now = System.currentTimeMillis();
         synchronized (LOCK) {
-            if (callback == null) return;
-            String s = clean(raw);
-            if (s.isEmpty() || s.length() > 160) return;
-            long now = System.currentTimeMillis();
-            if (s.length() <= 90 && STAT.matcher(s).matches()) {
-                if (!lines.contains(s)) lines.add(s);
-                lastAt = now;
-            } else if (s.length() <= 100 && lines.isEmpty() && !PLAYER_CHAT.matcher(s).find() && DENIED.matcher(s).find()) {
-                denied = true;
-                lastAt = now;
+            RequestTracker.Entry<StatsRequest> pending = REQUESTS.active();
+            if (pending == null) return;
+            StatsRequest request = pending.value();
+            if (parsed.kind() == LineKind.STAT) {
+                if (!request.lines.contains(parsed.text())) request.lines.add(parsed.text());
+                request.lastAt = now;
+            } else if (request.lines.isEmpty()) {
+                request.denied = true;
+                request.lastAt = now;
             }
         }
     }
 
     private static void tick() {
-        Consumer<String> done;
-        String answer;
+        RequestTracker.Entry<StatsRequest> done;
         synchronized (LOCK) {
-            if (callback == null) return;
+            RequestTracker.Entry<StatsRequest> pending = REQUESTS.active();
+            if (pending == null) return;
+            StatsRequest request = pending.value();
             long now = System.currentTimeMillis();
-            boolean got = !lines.isEmpty() || denied;
-            boolean quiet = got && now - lastAt > QUIET_MS;
-            boolean timedOut = now - askedAt > TIMEOUT_MS;
+            boolean got = !request.lines.isEmpty() || request.denied;
+            boolean quiet = got && now - request.lastAt > QUIET_MS;
+            boolean timedOut = now - request.askedAt > TIMEOUT_MS;
             if (!quiet && !timedOut) return;
-            done = callback;
-            callback = null;
-            answer = build();
+            done = REQUESTS.complete(pending.id());
+            if (done == null) return;
         }
-        done.accept(answer);
+        StatsRequest request = done.value();
+        request.callback.accept(build(request));
     }
 
-    private static String build() {
-        if (lines.isEmpty()) {
-            return denied
+    private static String build(StatsRequest request) {
+        if (request.lines.isEmpty()) {
+            return request.denied
                     ? "The server won't let you run /gc. You need a higher rank in-game to see server stats."
                     : "The server didn't answer /gc. It needs a higher rank in-game, so you may not have access to it yet. "
                     + "(Tournament Mode and PvP Command Lock also block commands.)";
         }
         StringBuilder sb = new StringBuilder("Server stats (from /gc):");
         double tps = -1;
-        for (String l : lines) {
+        for (String l : request.lines) {
             sb.append('\n').append(l);
             Matcher m = TPS.matcher(l);
             if (tps < 0 && m.find()) {

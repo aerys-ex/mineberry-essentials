@@ -30,4 +30,17 @@ class UpdateCheckerTest {
         assertFalse(UpdateChecker.isNewer("1.8.0-beta.1", "1.8.0-beta.2"));
         assertFalse(UpdateChecker.isNewer("1.8.0-beta", "1.8.0-beta"));
     }
+
+    @Test void differentExplicitMinecraftBuildsAreNeverUpdates() {
+        assertFalse(UpdateChecker.isNewer("1.9.2+26.2", "1.9.1+1.21.11"), "higher core, different MC");
+        assertFalse(UpdateChecker.isNewer("1.9.1+26.2", "1.9.1+1.21.11"), "same core, different MC");
+        assertFalse(UpdateChecker.isNewer("1.9.0+26.2", "1.9.1+1.21.11"), "lower core, different MC");
+        assertTrue(UpdateChecker.isNewer("1.9.2+1.21.11", "1.9.1+1.21.11"), "higher core, same MC");
+    }
+
+    @Test void coreOnlyChangelogEntriesRemainCompatible() {
+        assertTrue(UpdateChecker.isNewer("1.9.2", "1.9.1+1.21.11"));
+        assertTrue(UpdateChecker.isNewer("1.9.2+1.21.11", "1.9.1"));
+        assertFalse(UpdateChecker.isNewer("1.9.1", "1.9.1+1.21.11"));
+    }
 }

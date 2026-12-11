@@ -74,4 +74,14 @@ class TournamentParserTest {
         assertTrue(TournamentParser.looksLikePlayerChat("Bob: round started"));
         assertFalse(TournamentParser.looksLikePlayerChat("The round has started!"));
     }
+
+    @Test void chatExtrasTimestampsDoNotChangeTournamentParsing() {
+        assertEquals("Steve|gg", chat("[14:40] Steve: gg"));
+        assertEquals("Steve", death("[14:40] Steve was slain by Bob"));
+        assertEquals(Optional.of("Steve"), TournamentParser.leftAndKilled(
+                "[14:40] Player Steve has left the game while in PvP mode and was killed", FRIENDS));
+        assertTrue(TournamentParser.looksLikePlayerChat("[14:40] Bob: round started"));
+        assertFalse(TournamentParser.looksLikePlayerChat("[14:40] The round has started!"));
+        assertEquals(null, death("[14:40] Bob: Steve died"));
+    }
 }

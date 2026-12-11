@@ -21,6 +21,14 @@ public final class TournamentParser {
 
     /** A valid player name: 1-16 letters, digits or underscores, with an optional leading dot (Bedrock players). */
     private static final Pattern VALID_NAME = Pattern.compile("\\.?[A-Za-z0-9_]{1,16}");
+    private static final Pattern CHAT_TIMESTAMP = Pattern.compile("^\\s*\\[(?:[01]\\d|2[0-3]):[0-5]\\d]\\s*");
+
+    /** Removes the optional prefix added by Chat Extras without changing the sender/system structure after it. */
+    public static String stripTimestamp(String line) {
+        if (line == null) return null;
+        Matcher timestamp = CHAT_TIMESTAMP.matcher(line);
+        return timestamp.find() ? line.substring(timestamp.end()) : line;
+    }
 
     /** Characters that separate a sender from the message: "name: msg", "<name> msg", "name » msg", "name ⇨ msg"... */
     private static final String SEPARATORS = ":>\u00bb\u203a\u27a4\u2192\u27eb\u21e8\u21d2\u279c\u2794\u27a1\u25b6\u25ba\u226b\u2022";
@@ -77,7 +85,7 @@ public final class TournamentParser {
      */
     public static Optional<Said> chatFrom(String line, List<String> friends) {
         if (line == null || friends.isEmpty()) return Optional.empty();
-        String text = line.strip();
+        String text = stripTimestamp(line.strip());
         if (text.isEmpty()) return Optional.empty();
         for (String friend : friends) {
             Pattern p = senderPattern(friend);
@@ -108,7 +116,7 @@ public final class TournamentParser {
     /** The friend a death or elimination line is about, if the line is one. Lines that look like player chat never match. */
     public static Optional<String> deathOf(String line, List<String> friends) {
         if (line == null || friends.isEmpty()) return Optional.empty();
-        String text = stripLead(line.strip());
+        String text = stripLead(stripTimestamp(line.strip()));
         if (text.isEmpty()) return Optional.empty();
         // a death line is a server notice that starts with the name; a chat line has a separator after the name and never matches
         Matcher left = LEFT_AND_KILLED.matcher(text);
@@ -124,7 +132,7 @@ public final class TournamentParser {
     /** The friend named in a "left the game while in PvP mode and was killed" line (they are dead and gone), if any. */
     public static Optional<String> leftAndKilled(String line, List<String> friends) {
         if (line == null || friends.isEmpty()) return Optional.empty();
-        Matcher m = LEFT_AND_KILLED.matcher(stripLead(line.strip()));
+        Matcher m = LEFT_AND_KILLED.matcher(stripLead(stripTimestamp(line.strip())));
         return m.find() ? friendNamed(m.group(1), friends) : Optional.empty();
     }
 
@@ -152,7 +160,7 @@ public final class TournamentParser {
     /** True if the line looks like something a player typed (a separator such as ":" or ">" within the first 40 characters). */
     public static boolean looksLikePlayerChat(String line) {
         if (line == null) return false;
-        return CHATLIKE.matcher(line.strip()).find();
+        return CHATLIKE.matcher(stripTimestamp(line.strip())).find();
     }
 
     private static final Pattern CHATLIKE = Pattern.compile("^.{0,40}?[" + SEPARATORS + "]\\s");

@@ -16,13 +16,13 @@ Chat shortcuts, safety tools, tournament mode, evidence reports, waypoints, a gr
 
 <br>
 
-![Version](https://img.shields.io/badge/version-1.9.0-e76f00)
+![Version](https://img.shields.io/badge/version-1.9.2-e76f00)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.1-62b47a)
 ![Loader](https://img.shields.io/badge/Fabric-0.20.1%2B-dbd0b4)
 ![Java](https://img.shields.io/badge/Java-25%2B-e76f00)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-blue)
 
-<a href="#whats-new-in-190">What's New</a> &nbsp;·&nbsp;
+<a href="#whats-new-in-192">What's New</a> &nbsp;·&nbsp;
 <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
 <a href="#features">Features</a> &nbsp;·&nbsp;
 <a href="#default-keybinds">Keybinds</a> &nbsp;·&nbsp;
@@ -53,7 +53,25 @@ Chat shortcuts, safety tools, tournament mode, evidence reports, waypoints, a gr
 
 ---
 
-## What's New in 1.9.0
+## What's New in 1.9.2
+
+**Bug fixes and stability.** Evidence capture, Aerion airdrop handling, config saving, Safe Logout and update checking are more reliable.
+
+<details>
+<summary><b>Read the full 1.9.2 notes</b></summary>
+
+- **Evidence you can trust:** player chat can no longer fabricate evidence; pending state resets on disconnect or when the recorder is disabled; failed captures no longer produce false successful reports. Loading-screen detection also checks fully-qualified class names
+- **Aerion and airdrops:** the full Aerion screen requests live airdrop info only when intended and preserves Nether conversion. Airdrop callbacks, repeated requests, disconnect handling and waypoint acceptance are fixed
+- **Safer config saving:** atomic moves retry with a second temp file followed by bounded backoff, preserving the last good config. Null values are handled safely
+- **Safety and scanning:** the Safe Logout window-close hook is more reliable and re-installs after a GLFW context change. The mod scanner no longer blanket-skips `fabric-*` mod IDs
+- **Update checker:** builds for a different Minecraft version no longer trigger an update notification
+- **Existing fixes:** server stats (`/gc`) strip Chat Extras timestamp prefixes before parsing; Aerion HUD toggles save to the active profile; concurrent Linux screenshot copies no longer race; Safe Logout, evidence and Tournament HUD messages work with chat timestamps
+- **Changed:** Color Code Chat is off by default and can be enabled in the Control Center
+
+</details>
+
+<details>
+<summary><b>Previously in 1.9.0: Aerion understands you</b></summary>
 
 **Aerion understands you.** She now reads the whole sentence instead of reacting to a keyword, so `don't turn off the compass` leaves the compass alone and `could you possibly hide the compass for me` just works.
 
@@ -61,9 +79,6 @@ Chat shortcuts, safety tools, tournament mode, evidence reports, waypoints, a gr
 |---|---|
 | **Knows what you mean**<br>Questions, how-tos, polite requests and negation are told apart. Typos, plurals and extra words are fine. | **Asks when unsure**<br>`the compass is annoying` gets `Do you want me to turn off Compass?`. Safety modules always ask on a guess. |
 | **Text-speak and chains**<br>`wat is ur ip`, `cud u hide my fps`, `hide the compass and where am i`. | **Follows the conversation**<br>`and the clock too`, `which is cheapest`, `the second one`, `is it bannable?`, `what does it give`. |
-
-<details>
-<summary><b>Read the full 1.9.0 notes</b></summary>
 
 - **Join our Discord card:** the title screen and the pause menu get a dark card with the Discord logo and `JOIN OUR DISCORD, CLICK HERE`. It sits in the bottom-left corner, lifted above the Minecraft version text, so it never overlaps it or a launcher's own Discord card (FastClient puts its card in the bottom-right). Turn it off with `"showDiscordButton": false` in the config. It stays hidden until the Terms are accepted
 - **Aerion is a she, and funny:** she answers `are you a boy or girl` (she/her), `will you marry me`, `are you single`, `punishment for being cute`, `are you cute` and a few more with a joke. These are only answers in `common.json`, so you can add your own
